@@ -1,0 +1,1057 @@
+<screen>
+	<styles>
+		<style name="calc_btn_press" opa="180" />
+	</styles>
+
+	<view
+		scrollbar_mode="off"
+		scrollable="false"
+		style_bg_color="0x07131d"
+		style_bg_opa="255"
+		style_flex_flow="column"
+		style_layout="flex"
+		style_pad_all="10"
+		style_pad_row="10"
+		style_text_color="0xe8f2f8"
+	>
+		<remove_theme selector="main" />
+		<remove_theme selector="scrollbar" />
+
+		<!-- TABVIEW CHÍNH CỦA MÁY TÍNH (STANDARD & PROGRAMMER) -->
+		<lv_tabview
+			name="calc_tabview"
+			width="100%"
+			height="100%"
+			tab_bar_position="top"
+			style_bg_color="0x07131d"
+			style_bg_opa="255"
+			style_radius="14"
+			style_clip_corner="true"
+			style_border_color="0x263852"
+			style_border_width="1"
+		>
+			<lv_tabview-tab_bar
+				style_bg_color="0x0b1726"
+				style_bg_opa="255"
+				style_text_color="0x8ea4b8"
+			>
+				<style
+					selector="checked"
+					style_text_color="0x54dfff"
+					style_border_color="0x54dfff"
+					style_border_width="3"
+					style_border_side="bottom"
+				/>
+			</lv_tabview-tab_bar>
+
+			<!-- ========================================================== -->
+			<!-- TAB 1: STANDARD CALCULATOR                                 -->
+			<!-- ========================================================== -->
+			<lv_tabview-tab
+				text="+/- Standard"
+				scrollable="false"
+				style_layout="flex"
+				style_flex_flow="column"
+				style_pad_all="12"
+				style_pad_row="12"
+			>
+				<!-- 1. MÀN HÌNH HIỂN THỊ BIỂU THỨC & KẾT QUẢ (PHÓNG TO BẰNG SCALE) -->
+				<lv_obj
+					width="100%"
+					height="128"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="18"
+					style_pad_top="16"
+					style_pad_bottom="18"
+					style_pad_left="22"
+					style_pad_right="22"
+				>
+					<remove_theme selector="main" />
+
+					<!-- Dòng trên: Biểu thức phóng to 1.4x (scale = 360) -->
+					<lv_label
+						name="lbl_calc_expr"
+						width="70%"
+						align="top_right"
+						long_mode="dots"
+						text="1250 x 3.3 ="
+						style_text_align="right"
+						style_text_color="0x8ea4b8"
+						style_transform_pivot_x="100%"
+						style_transform_pivot_y="0%"
+					/>
+
+					<!-- Dòng dưới: Kết quả phóng to 2.5x (scale = 640) -->
+					<lv_label
+						name="lbl_calc_result"
+						width="40%"
+						align="bottom_right"
+						long_mode="dots"
+						text="4,125"
+						style_text_align="right"
+						style_text_color="0x54dfff"
+						style_transform_pivot_x="100%"
+						style_transform_pivot_y="100%"
+					/>
+				</lv_obj>
+
+				<!-- 2. BÀN PHÍM 5 HÀNG x 4 CỘT (TẤT CẢ NÚT BO TRÒN RADIUS="50") -->
+				<lv_obj
+					width="100%"
+					style_flex_grow="1"
+					scrollable="false"
+					style_bg_opa="0"
+					style_border_width="0"
+					style_pad_all="0"
+					style_pad_row="10"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<!-- HÀNG 1: C | DEL | % | / -->
+					<lv_obj
+						width="100%"
+						style_flex_grow="1"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="10"
+						style_layout="flex"
+						style_flex_flow="row"
+					>
+						<lv_button
+							name="btn_calc_clear"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0xf07178"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="calc_btn_press" selector="pressed" />
+							<lv_label
+								text="C"
+								align="center"
+								style_text_color="0xf07178"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_calc_del"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0xffc16e"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="calc_btn_press" selector="pressed" />
+							<lv_label
+								text="DEL"
+								align="center"
+								style_text_color="0xffc16e"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_calc_pct"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0xffc16e"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="calc_btn_press" selector="pressed" />
+							<lv_label
+								text="%"
+								align="center"
+								style_text_color="0xffc16e"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_calc_div"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x54dfff"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="calc_btn_press" selector="pressed" />
+							<lv_label
+								text="/"
+								align="center"
+								style_text_color="0x54dfff"
+							/>
+						</lv_button>
+					</lv_obj>
+
+					<!-- HÀNG 2: 7 | 8 | 9 | x -->
+					<lv_obj
+						width="100%"
+						style_flex_grow="1"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="10"
+						style_layout="flex"
+						style_flex_flow="row"
+					>
+						<lv_button
+							name="btn_calc_7"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x0b1726"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="calc_btn_press" selector="pressed" />
+							<lv_label
+								text="7"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_calc_8"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x0b1726"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="calc_btn_press" selector="pressed" />
+							<lv_label
+								text="8"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_calc_9"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x0b1726"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="calc_btn_press" selector="pressed" />
+							<lv_label
+								text="9"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_calc_mul"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x54dfff"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="calc_btn_press" selector="pressed" />
+							<lv_label
+								text="x"
+								align="center"
+								style_text_color="0x54dfff"
+							/>
+						</lv_button>
+					</lv_obj>
+
+					<!-- HÀNG 3: 4 | 5 | 6 | - -->
+					<lv_obj
+						width="100%"
+						style_flex_grow="1"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="10"
+						style_layout="flex"
+						style_flex_flow="row"
+					>
+						<lv_button
+							name="btn_calc_4"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x0b1726"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="calc_btn_press" selector="pressed" />
+							<lv_label
+								text="4"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_calc_5"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x0b1726"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="calc_btn_press" selector="pressed" />
+							<lv_label
+								text="5"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_calc_6"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x0b1726"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="calc_btn_press" selector="pressed" />
+							<lv_label
+								text="6"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_calc_sub"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x54dfff"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="calc_btn_press" selector="pressed" />
+							<lv_label
+								text="-"
+								align="center"
+								style_text_color="0x54dfff"
+							/>
+						</lv_button>
+					</lv_obj>
+
+					<!-- HÀNG 4: 1 | 2 | 3 | + -->
+					<lv_obj
+						width="100%"
+						style_flex_grow="1"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="10"
+						style_layout="flex"
+						style_flex_flow="row"
+					>
+						<lv_button
+							name="btn_calc_1"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x0b1726"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="calc_btn_press" selector="pressed" />
+							<lv_label
+								text="1"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_calc_2"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x0b1726"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="calc_btn_press" selector="pressed" />
+							<lv_label
+								text="2"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_calc_3"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x0b1726"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="calc_btn_press" selector="pressed" />
+							<lv_label
+								text="3"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_calc_add"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x54dfff"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="calc_btn_press" selector="pressed" />
+							<lv_label
+								text="+"
+								align="center"
+								style_text_color="0x54dfff"
+							/>
+						</lv_button>
+					</lv_obj>
+					<lv_obj
+						width="100%"
+						style_flex_grow="1"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="10"
+						style_layout="flex"
+						style_flex_flow="row"
+					>
+						<lv_button
+							name="btn_calc_sign"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x0b1726"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<lv_label
+								text="+/-"
+								align="center"
+								style_text_color="0x8ea4b8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_calc_0"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x0b1726"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<lv_label
+								text="0"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_calc_dot"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x0b1726"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<lv_label
+								text="."
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_calc_eq"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x54dfff"
+							style_bg_opa="255"
+							style_border_width="0"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<lv_label
+								text="="
+								align="center"
+								style_text_color="0x07131d"
+							/>
+						</lv_button>
+					</lv_obj>
+				</lv_obj>
+			</lv_tabview-tab>
+			<lv_tabview-tab
+				text="HEX Programmer"
+				scrollable="false"
+				style_layout="flex"
+				style_flex_flow="column"
+				style_pad_all="12"
+				style_pad_row="12"
+			>
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="18"
+					style_pad_all="14"
+					style_pad_row="8"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_obj
+						width="100%"
+						height="36"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_color="0x54dfff"
+						style_border_width="1"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="HEX"
+							style_text_color="0x54dfff"
+						/>
+						<lv_label
+							name="lbl_prog_hex"
+							align="right_mid"
+							text="0x0000 00FF"
+							style_text_color="0x54dfff"
+						/>
+					</lv_obj>
+					<lv_obj
+						width="100%"
+						height="36"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="DEC"
+							style_text_color="0x75e3b0"
+						/>
+						<lv_label
+							name="lbl_prog_dec"
+							align="right_mid"
+							text="255"
+							style_text_color="0xe8f2f8"
+						/>
+					</lv_obj>
+					<lv_obj
+						width="100%"
+						height="36"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="BIN"
+							style_text_color="0xffc16e"
+						/>
+						<lv_label
+							name="lbl_prog_bin"
+							align="right_mid"
+							text="0000 0000 1111 1111"
+							style_text_color="0xffc16e"
+						/>
+					</lv_obj>
+				</lv_obj>
+				<lv_obj
+					width="100%"
+					style_flex_grow="1"
+					scrollable="false"
+					style_bg_opa="0"
+					style_border_width="0"
+					style_pad_all="0"
+					style_pad_row="10"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_obj
+						width="100%"
+						style_flex_grow="1"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="8"
+						style_layout="flex"
+						style_flex_flow="row"
+					>
+						<lv_button
+							name="btn_hex_a"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x54dfff"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="A"
+								align="center"
+								style_text_color="0x54dfff"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_hex_b"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x54dfff"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="B"
+								align="center"
+								style_text_color="0x54dfff"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_hex_c"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x54dfff"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="C"
+								align="center"
+								style_text_color="0x54dfff"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_bit_and"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0xffc16e"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="AND"
+								align="center"
+								style_text_color="0xffc16e"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_hex_clr"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0xf07178"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="CLR"
+								align="center"
+								style_text_color="0xf07178"
+							/>
+						</lv_button>
+					</lv_obj>
+					<lv_obj
+						width="100%"
+						style_flex_grow="1"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="8"
+						style_layout="flex"
+						style_flex_flow="row"
+					>
+						<lv_button
+							name="btn_hex_d"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x54dfff"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="D"
+								align="center"
+								style_text_color="0x54dfff"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_hex_e"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x54dfff"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="E"
+								align="center"
+								style_text_color="0x54dfff"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_hex_f"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x54dfff"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="F"
+								align="center"
+								style_text_color="0x54dfff"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_bit_or"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0xffc16e"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="OR"
+								align="center"
+								style_text_color="0xffc16e"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_bit_xor"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0xffc16e"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="XOR"
+								align="center"
+								style_text_color="0xffc16e"
+							/>
+						</lv_button>
+					</lv_obj>
+					<lv_obj
+						width="100%"
+						style_flex_grow="1"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="8"
+						style_layout="flex"
+						style_flex_flow="row"
+					>
+						<lv_button
+							name="btn_hex_7"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x0b1726"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="7"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_hex_8"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x0b1726"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="8"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_hex_9"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x0b1726"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="9"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_bit_lsh"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x75e3b0"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="LSH"
+								align="center"
+								style_text_color="0x75e3b0"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_bit_rsh"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x75e3b0"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="RSH"
+								align="center"
+								style_text_color="0x75e3b0"
+							/>
+						</lv_button>
+					</lv_obj>
+					<lv_obj
+						width="100%"
+						style_flex_grow="1"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="8"
+						style_layout="flex"
+						style_flex_flow="row"
+					>
+						<lv_button
+							name="btn_hex_0"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x0b1726"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="0"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_hex_1"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x0b1726"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="1"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_hex_2"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x0b1726"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="2"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_bit_not"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x75e3b0"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="NOT"
+								align="center"
+								style_text_color="0x75e3b0"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_hex_eq"
+							height="100%"
+							style_flex_grow="1"
+							style_bg_color="0x54dfff"
+							style_bg_opa="255"
+							style_border_width="0"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="="
+								align="center"
+								style_text_color="0x07131d"
+							/>
+						</lv_button>
+					</lv_obj>
+				</lv_obj>
+			</lv_tabview-tab>
+		</lv_tabview>
+		<event_cb callback="ui_theme_screen_loaded" trigger="screen_loaded" />
+	</view>
+</screen>

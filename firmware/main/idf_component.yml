@@ -1,0 +1,9 @@
+dependencies:
+  lvgl/lvgl: "^9.6.0"
+  espressif/esp_lvgl_port: "^2.0.0"
+  espressif/esp_codec_dev: "^1.5.0"
+  joltwallet/littlefs: "^1.0.0"
+  # ESP32-C6 hosted Wi-Fi over SDIO (enabled via CONFIG_BSP_WIFI_C6_HOSTED).
+  # If your IDF/registry combination cannot resolve this version, pin the
+  # version matching your board support package here.
+  espressif/esp_hosted: "^2.0.0"

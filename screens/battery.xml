@@ -1,0 +1,688 @@
+<screen>
+	<styles>
+		<style name="bat_btn_press" opa="180" />
+	</styles>
+
+	<view
+		scrollbar_mode="off"
+		scrollable="false"
+		style_bg_color="0x07131d"
+		style_bg_opa="255"
+		style_flex_flow="column"
+		style_layout="flex"
+		style_pad_all="10"
+		style_pad_row="10"
+		style_text_color="0xe8f2f8"
+	>
+		<remove_theme selector="main" />
+		<remove_theme selector="scrollbar" />
+
+		<!-- TABVIEW CHÍNH CỦA MÀN HÌNH BATTERY / POWER -->
+		<lv_tabview
+			name="battery_tabview"
+			width="100%"
+			height="100%"
+			tab_bar_position="top"
+			style_bg_color="0x07131d"
+			style_bg_opa="255"
+			style_radius="20"
+			style_clip_corner="true"
+			style_border_color="0x263852"
+			style_border_width="1"
+		>
+			<lv_tabview-tab_bar
+				style_bg_color="0x0b1726"
+				style_bg_opa="255"
+				style_text_color="0x8ea4b8"
+			>
+				<style
+					selector="checked"
+					style_text_color="0x54dfff"
+					style_border_color="0x54dfff"
+					style_border_width="3"
+					style_border_side="bottom"
+				/>
+			</lv_tabview-tab_bar>
+
+			<!-- ========================================================== -->
+			<!-- TAB 1: BATTERY (Dung lượng Pin + Chỉ số + Chế độ nguồn)    -->
+			<!-- ========================================================== -->
+			<lv_tabview-tab
+				text=" Battery"
+				scrollable="false"
+				style_layout="flex"
+				style_flex_flow="column"
+				style_pad_all="12"
+				style_pad_row="12"
+			>
+				<!-- 1. KHỐI TỔNG QUAN PIN (Viên pin trực quan + % + 3 chỉ số đo) -->
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_row="14"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<!-- Hàng trên: Viên pin tự vẽ + Phần trăm lớn + Trạng thái sạc -->
+					<lv_obj
+						width="100%"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="14"
+						style_layout="flex"
+						style_flex_flow="row"
+						style_flex_cross_place="center"
+					>
+						<!-- Biểu tượng viên pin trực quan -->
+						<lv_obj
+							width="86"
+							height="42"
+							scrollable="false"
+							style_bg_opa="0"
+							style_border_width="0"
+							style_pad_all="0"
+						>
+							<remove_theme selector="main" />
+							<!-- Thân pin -->
+							<lv_obj
+								width="78"
+								height="42"
+								align="left_mid"
+								scrollable="false"
+								style_bg_color="0x14212e"
+								style_bg_opa="255"
+								style_border_color="0x75e3b0"
+								style_border_width="2"
+								style_radius="8"
+								style_pad_all="4"
+							>
+								<remove_theme selector="main" />
+								<!-- Mức pin 84% -->
+								<lv_obj
+									name="bat_fill_bar"
+									width="84%"
+									height="100%"
+									align="left_mid"
+									scrollable="false"
+									style_bg_color="0x75e3b0"
+									style_bg_opa="255"
+									style_border_width="0"
+									style_radius="4"
+								>
+									<remove_theme selector="main" />
+								</lv_obj>
+							</lv_obj>
+							<!-- Cực dương đầu pin -->
+							<lv_obj
+								width="5"
+								height="16"
+								align="right_mid"
+								scrollable="false"
+								style_bg_color="0x75e3b0"
+								style_bg_opa="255"
+								style_border_width="0"
+								style_radius="2"
+							>
+								<remove_theme selector="main" />
+							</lv_obj>
+						</lv_obj>
+
+						<!-- Thông tin chữ bên cạnh viên pin -->
+						<lv_obj
+							height="content"
+							scrollable="false"
+							style_flex_grow="1"
+							style_bg_opa="0"
+							style_border_width="0"
+							style_pad_all="0"
+							style_pad_row="4"
+							style_layout="flex"
+							style_flex_flow="column"
+						>
+							<lv_label
+								name="lbl_bat_percent"
+								text="84%"
+								style_text_color="0x75e3b0"
+							/>
+							<lv_label
+								name="lbl_bat_status"
+								text="Charging - USB-C (5V)"
+								style_text_color="0xe8f2f8"
+							/>
+							<lv_label
+								name="lbl_bat_remain"
+								text="Est. 35 mins until full"
+								style_text_color="0x8ea4b8"
+							/>
+						</lv_obj>
+					</lv_obj>
+
+					<!-- Hàng dưới: 3 thẻ chỉ số thực tế (Voltage / Current / Temp) -->
+					<lv_obj
+						width="100%"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="8"
+						style_layout="flex"
+						style_flex_flow="row"
+					>
+						<!-- Voltage -->
+						<lv_obj
+							height="54"
+							style_flex_grow="1"
+							scrollable="false"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_width="0"
+							style_radius="50"
+							style_pad_top="6"
+							style_pad_bottom="6"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								width="100%"
+								align="top_mid"
+								text="Voltage"
+								style_text_align="center"
+								style_text_color="0x8ea4b8"
+							/>
+							<lv_label
+								name="lbl_bat_volt"
+								width="100%"
+								align="bottom_mid"
+								text="4.12 V"
+								style_text_align="center"
+								style_text_color="0x54dfff"
+							/>
+						</lv_obj>
+
+						<!-- Current -->
+						<lv_obj
+							height="54"
+							style_flex_grow="1"
+							scrollable="false"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_width="0"
+							style_radius="50"
+							style_pad_top="6"
+							style_pad_bottom="6"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								width="100%"
+								align="top_mid"
+								text="Current"
+								style_text_align="center"
+								style_text_color="0x8ea4b8"
+							/>
+							<lv_label
+								name="lbl_bat_curr"
+								width="100%"
+								align="bottom_mid"
+								text="+650 mA"
+								style_text_align="center"
+								style_text_color="0x75e3b0"
+							/>
+						</lv_obj>
+
+						<!-- Temp -->
+						<lv_obj
+							height="54"
+							style_flex_grow="1"
+							scrollable="false"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_width="0"
+							style_radius="50"
+							style_pad_top="6"
+							style_pad_bottom="6"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								width="100%"
+								align="top_mid"
+								text="Temp"
+								style_text_align="center"
+								style_text_color="0x8ea4b8"
+							/>
+							<lv_label
+								name="lbl_bat_temp"
+								width="100%"
+								align="bottom_mid"
+								text="34.5 C"
+								style_text_align="center"
+								style_text_color="0xffc16e"
+							/>
+						</lv_obj>
+					</lv_obj>
+				</lv_obj>
+
+				<!-- 2. KHỐI POWER MODE (3 chế độ hiệu năng CPU ESP32-P4) -->
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_row="12"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_obj
+						width="100%"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_layout="flex"
+						style_flex_flow="row"
+						style_flex_main_place="space_between"
+					>
+						<lv_label
+							text="Power Profile"
+							style_text_color="0xe8f2f8"
+						/>
+						<lv_label
+							name="lbl_pwr_freq"
+							text="CPU: 360 MHz"
+							style_text_color="0x54dfff"
+						/>
+					</lv_obj>
+
+					<lv_obj
+						width="100%"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="10"
+						style_layout="flex"
+						style_flex_flow="row"
+					>
+						<!-- Power Save -->
+						<lv_button
+							name="btn_pwr_save"
+							height="54"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+							style_pad_top="6"
+							style_pad_bottom="6"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="bat_btn_press" selector="pressed" />
+							<lv_label
+								width="100%"
+								align="top_mid"
+								text="Eco"
+								style_text_align="center"
+								style_text_color="0x75e3b0"
+							/>
+							<lv_label
+								width="100%"
+								align="bottom_mid"
+								text="160 MHz"
+								style_text_align="center"
+								style_text_color="0x8ea4b8"
+							/>
+						</lv_button>
+
+						<!-- Balanced (Đang chọn) -->
+						<lv_button
+							name="btn_pwr_bal"
+							height="54"
+							style_flex_grow="1"
+							style_bg_color="0x54dfff"
+							style_bg_opa="255"
+							style_border_width="0"
+							style_radius="50"
+							style_pad_top="6"
+							style_pad_bottom="6"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="bat_btn_press" selector="pressed" />
+							<lv_label
+								width="100%"
+								align="top_mid"
+								text="Balanced"
+								style_text_align="center"
+								style_text_color="0x07131d"
+							/>
+							<lv_label
+								width="100%"
+								align="bottom_mid"
+								text="360 MHz"
+								style_text_align="center"
+								style_text_color="0x07131d"
+							/>
+						</lv_button>
+
+						<!-- Performance -->
+						<lv_button
+							name="btn_pwr_perf"
+							height="54"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+							style_pad_top="6"
+							style_pad_bottom="6"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="bat_btn_press" selector="pressed" />
+							<lv_label
+								width="100%"
+								align="top_mid"
+								text="Turbo"
+								style_text_align="center"
+								style_text_color="0xffc16e"
+							/>
+							<lv_label
+								width="100%"
+								align="bottom_mid"
+								text="400 MHz"
+								style_text_align="center"
+								style_text_color="0x8ea4b8"
+							/>
+						</lv_button>
+					</lv_obj>
+				</lv_obj>
+
+				<!-- 3. KHỐI TÙY CHỌN PIN (2 công tắc bật/tắt) -->
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_row="10"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_obj
+						width="100%"
+						height="30"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+					>
+						<lv_label
+							align="left_mid"
+							text="Show Battery Percentage"
+							style_text_color="0xe8f2f8"
+						/>
+						<lv_switch
+							name="sw_bat_pct"
+							align="right_mid"
+							width="52"
+							height="26"
+							checked="true"
+							style_bg_color="0x263852"
+							style_bg_opa="255"
+						/>
+					</lv_obj>
+
+					<lv_obj
+						width="100%"
+						height="1"
+						style_bg_color="0x263852"
+						style_border_width="0"
+					/>
+
+					<lv_obj
+						width="100%"
+						height="30"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+					>
+						<lv_label
+							align="left_mid"
+							text="Auto Eco Mode below 20%"
+							style_text_color="0xe8f2f8"
+						/>
+						<lv_switch
+							name="sw_bat_auto_eco"
+							align="right_mid"
+							width="52"
+							height="26"
+							checked="true"
+							style_bg_color="0x263852"
+							style_bg_opa="255"
+						/>
+					</lv_obj>
+				</lv_obj>
+			</lv_tabview-tab>
+			<lv_tabview-tab
+				text=" Power Rails"
+				scrollable="false"
+				style_layout="flex"
+				style_flex_flow="column"
+				style_pad_all="12"
+				style_pad_row="12"
+			>
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_row="8"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_label
+						text="Board Power Rails - LDO"
+						style_text_color="0x54dfff"
+					/>
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="USB VBUS Input"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="5.04 V (Active)"
+							style_text_color="0x75e3b0"
+						/>
+					</lv_obj>
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="System 3V3 LDO"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="3.31 V (Normal)"
+							style_text_color="0xe8f2f8"
+						/>
+					</lv_obj>
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="MIPI DSI / CSI Rail"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="1.80 V (Enabled)"
+							style_text_color="0xe8f2f8"
+						/>
+					</lv_obj>
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="ESP32-P4 Core VDD"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="1.10 V (360 MHz)"
+							style_text_color="0x54dfff"
+						/>
+					</lv_obj>
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="Battery ADC Sense"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="ADC1_CH6 (GPIO 22)"
+							style_text_color="0xffc16e"
+						/>
+					</lv_obj>
+				</lv_obj>
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_column="12"
+					style_layout="flex"
+					style_flex_flow="row"
+				>
+					<lv_button
+						name="btn_sys_sleep"
+						height="46"
+						style_flex_grow="1"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_color="0x54dfff"
+						style_border_width="1"
+						style_radius="50"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+
+						<lv_label
+							text="Deep Sleep"
+							align="center"
+							style_text_color="0x54dfff"
+						/>
+					</lv_button>
+					<lv_button
+						name="btn_sys_reboot"
+						height="46"
+						style_flex_grow="1"
+						style_bg_color="0xf07178"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+
+						<lv_label
+							text="Restart System"
+							align="center"
+							style_text_color="0x07131d"
+						/>
+					</lv_button>
+				</lv_obj>
+			</lv_tabview-tab>
+		</lv_tabview>
+		<event_cb callback="ui_theme_screen_loaded" trigger="screen_loaded" />
+	</view>
+</screen>

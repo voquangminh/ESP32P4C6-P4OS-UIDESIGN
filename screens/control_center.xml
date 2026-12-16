@@ -1,0 +1,691 @@
+<screen>
+	<styles>
+		<style
+			name="cc_btn_off"
+			bg_color="0x14212e"
+			bg_opa="255"
+			border_color="0x0b1622"
+			border_width="3"
+			border_side="bottom"
+			outline_color="0x3d5a7a"
+			outline_width="1"
+			shadow_color="0x02060a"
+			shadow_width="16"
+			shadow_offset_y="6"
+			shadow_opa="140"
+			text_color="0xe8f2f8"
+		/>
+
+		<style
+			name="cc_btn_on"
+			bg_color="0x54dfff"
+			bg_opa="255"
+			border_color="0x0277b8"
+			border_width="3"
+			border_side="bottom"
+			outline_color="0x9beaff"
+			outline_width="1"
+			shadow_color="0x02060a"
+			shadow_width="16"
+			shadow_offset_y="6"
+			shadow_opa="140"
+			text_color="0x07131d"
+		/>
+
+		<style name="cc_btn_press" opa="220" border_width="0" outline_width="0" shadow_width="8" shadow_offset_y="2" shadow_opa="110" translate_y="3" />
+
+		<style
+			name="cc_slider_knob"
+			bg_color="0xffffff"
+			bg_opa="255"
+			border_color="0x54dfff"
+			border_width="3"
+			pad_all="4"
+			radius="14"
+		/>
+		<style
+			name="cc_slider_ind"
+			bg_color="0x54dfff"
+			bg_opa="255"
+			radius="8"
+		>
+		</style>
+		<!-- Ẩn indicator tĩnh của slider; thanh fill động là thứ hiển thị mức -->
+		<style name="cc_slider_ind_off" bg_opa="0" />
+	</styles>
+
+	<animations>
+
+
+		<!-- Click 1 lần các nút đang bật: fill loang từ giữa ra toàn bộ nút + hiệu ứng nhấn -->
+		<timeline name="tl_btn_click" repeat_count="1">
+			<!-- Wi-Fi: fill trắng 0 -> 220px (width nút), delay 240ms -->
+			<animation
+				prop="width"
+				target="cc_click_wifi"
+				start="0"
+				end="220"
+				duration="260"
+				delay="240"
+				easing="ease_out"
+			/>
+			<animation
+				prop="translate_y"
+				target="cc_tgl_wifi"
+				start="0"
+				end="2"
+				duration="120"
+				delay="240"
+			/>
+			<animation
+				prop="translate_y"
+				target="cc_tgl_wifi"
+				start="2"
+				end="0"
+				duration="120"
+				delay="360"
+			/>
+			<!-- Bluetooth: trễ thêm 130ms -->
+			<animation
+				prop="width"
+				target="cc_click_bt"
+				start="0"
+				end="220"
+				duration="260"
+				delay="370"
+				easing="ease_out"
+			/>
+			<animation
+				prop="translate_y"
+				target="cc_tgl_bt"
+				start="0"
+				end="2"
+				duration="120"
+				delay="370"
+			/>
+			<animation
+				prop="translate_y"
+				target="cc_tgl_bt"
+				start="2"
+				end="0"
+				duration="120"
+				delay="490"
+			/>
+			<!-- Fade fill di de khong phu nut (nhan click qua) -->
+			<animation prop="opa" target="cc_click_wifi" start="255" end="0" duration="200" delay="500" easing="ease_in" />
+			<animation prop="opa" target="cc_click_bt" start="255" end="0" duration="200" delay="630" easing="ease_in" />
+		</timeline>
+	</animations>
+
+	<subjects>
+		<int name="cc_bright_subj" value="80" min_value="5" max_value="100" />
+		<int name="cc_vol_subj" value="75" min_value="0" max_value="100" />
+	</subjects>
+
+	<view
+		name="cc_overlay_bg"
+		scrollbar_mode="off"
+		scrollable="false"
+		style_bg_color="0x03080d"
+		style_bg_opa="220"
+		style_pad_all="0"
+		style_text_color="0xe8f2f8"
+	>
+		<remove_theme selector="main" />
+		<remove_theme selector="scrollbar" />
+
+		<!-- Tự phát timeline ngay khi screen xuất hiện (Editor 2.1+ / LVGL 9.6) -->
+		<play_timeline_event
+			timeline="tl_btn_click"
+			target="self"
+			trigger="{true}"
+		/>
+
+		<!-- ========================================================== -->
+		<!-- BẢNG CONTROL CENTER THẢ TỪ ĐỈNH MÀN HÌNH XUỐNG             -->
+		<!-- ========================================================== -->
+		<lv_obj
+			name="cc_panel"
+			width="100%"
+			height="460"
+			align="top_mid"
+			scrollable="false"
+			style_bg_color="0x0b1726"
+			style_bg_opa="255"
+			style_border_color="0x263852"
+			style_border_width="1"
+			style_radius="26"
+			style_pad_top="14"
+			style_pad_bottom="10"
+			style_pad_left="16"
+			style_pad_right="16"
+			style_pad_row="12"
+			style_layout="flex"
+			style_flex_flow="column"
+		>
+			<remove_theme selector="main" />
+
+			<!-- 1. HEADER: GIỜ + THÔNG SỐ REALTIME (FPS, CPU %, RAM %, TEMP) + NÚT ĐÓNG -->
+			<lv_obj
+				width="100%"
+				height="36"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_all="0"
+			>
+				<remove_theme selector="main" />
+
+				<lv_obj
+					width="content"
+					height="content"
+					align="left_mid"
+					scrollable="false"
+					style_bg_opa="0"
+					style_border_width="0"
+					style_pad_all="0"
+					style_pad_column="8"
+					style_layout="flex"
+					style_flex_flow="row"
+					style_flex_cross_place="center"
+				>
+					<lv_label
+						name="lbl_cc_time"
+						text="23:38"
+						style_text_color="0xe8f2f8"
+					/>
+					<lv_label text="|" style_text_color="0x263852" />
+					<lv_label
+						name="lbl_cc_fps"
+						text="FPS: 60"
+						style_text_color="0x75e3b0"
+					/>
+					<lv_label text="|" style_text_color="0x263852" />
+					<lv_label
+						name="lbl_cc_cpu"
+						text="CPU: 24%"
+						style_text_color="0x54dfff"
+					/>
+					<lv_label text="|" style_text_color="0x263852" />
+					<lv_label
+						name="lbl_cc_ram"
+						text="RAM: 41%"
+						style_text_color="0xb49aff"
+					/>
+					<lv_label text="|" style_text_color="0x263852" />
+					<lv_label
+						name="lbl_cc_temp"
+						text="34.5°C"
+						style_text_color="0xffc16e"
+					/>
+				</lv_obj>
+
+				<lv_button
+					name="btn_cc_close"
+					width="36"
+					height="36"
+					align="right_mid"
+					style_bg_color="0x14212e"
+					style_bg_opa="255"
+					style_radius="50"
+				>
+					<remove_theme selector="main" />
+					<remove_theme selector="pressed" />
+					<style name="cc_btn_off" />
+					<style name="cc_btn_press" selector="pressed" />
+					<lv_label
+						text=""
+						align="center"
+						style_text_color="0xe8f2f8"
+					/>
+				</lv_button>
+				<lv_button
+					name="btn_cc_theme"
+					width="76"
+					height="36"
+					align="right_mid"
+					x="-48"
+					style_radius="50"
+				>
+					<remove_theme selector="main" />
+					<remove_theme selector="pressed" />
+					<style name="cc_btn_off" />
+					<style name="cc_btn_press" selector="pressed" />
+					<event_cb callback="ui_toggle_theme_cb" trigger="clicked" />
+					<lv_label
+						name="lbl_cc_theme"
+						text="Light"
+						align="center"
+						style_text_color="0xe8f2f8"
+					/>
+				</lv_button>
+			</lv_obj>
+
+			<!-- 2. LƯỚI 6 NÚT BẬT/TẮT NHANH (2 HÀNG x 3 CỘT) -->
+			<lv_obj
+				width="100%"
+				height="content"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_top="2"
+				style_pad_bottom="4"
+				style_pad_left="2"
+				style_pad_right="2"
+				style_pad_row="12"
+				style_layout="flex"
+				style_flex_flow="column"
+			>
+				<!-- Hàng 1: Wi-Fi (Bật) | Bluetooth (Bật) | Auto Bright (Tắt) -->
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_opa="0"
+					style_border_width="0"
+					style_pad_all="0"
+					style_pad_column="12"
+					style_layout="flex"
+					style_flex_flow="row"
+				>
+					<lv_button
+						name="cc_tgl_wifi"
+						checkable="true"
+						checked="true"
+						height="58"
+						style_flex_grow="1"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="14"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<remove_theme selector="checked" />
+						<style name="cc_btn_off" />
+						<style name="cc_btn_on" selector="checked" />
+						<style name="cc_btn_press" selector="pressed" />
+						<!-- Fill click: width 0 -> 220, align center = loang từ giữa ra 2 bên -->
+						<lv_obj
+							name="cc_click_wifi" clickable="false"
+							width="0"
+							height="100%"
+							align="center"
+							scrollable="false"
+							style_bg_color="0xffffff"
+							style_bg_opa="130"
+							style_radius="26"
+						>
+							<remove_theme selector="main" />
+						</lv_obj>
+						<lv_label align="left_mid" text="" />
+						<lv_label align="center" x="8" text="Wi-Fi" />
+					</lv_button>
+
+					<lv_button
+						name="cc_tgl_bt"
+						checkable="true"
+						checked="true"
+						height="58"
+						style_flex_grow="1"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="14"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<remove_theme selector="checked" />
+						<style name="cc_btn_off" />
+						<style name="cc_btn_on" selector="checked" />
+						<style name="cc_btn_press" selector="pressed" />
+						<!-- Fill click: width 0 -> 220, align center = loang từ giữa ra 2 bên -->
+						<lv_obj
+							name="cc_click_bt" clickable="false"
+							width="0"
+							height="100%"
+							align="center"
+							scrollable="false"
+							style_bg_color="0xffffff"
+							style_bg_opa="130"
+							style_radius="26"
+						>
+							<remove_theme selector="main" />
+						</lv_obj>
+						<lv_label align="left_mid" text="" />
+						<lv_label align="center" x="8" text="Bluetooth" />
+					</lv_button>
+
+					<lv_button
+						name="cc_tgl_autobright"
+						checkable="true"
+						checked="false"
+						height="58"
+						style_flex_grow="1"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="14"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<remove_theme selector="checked" />
+						<style name="cc_btn_off" />
+						<style name="cc_btn_on" selector="checked" />
+						<style name="cc_btn_press" selector="pressed" />
+						<lv_label align="left_mid" text="" />
+						<lv_label align="center" x="8" text="Auto Bright" />
+					</lv_button>
+				</lv_obj>
+
+				<!-- Hàng 2: Eye Care (Tắt) | Silent (Tắt) | Eco Mode (Tắt) -->
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_opa="0"
+					style_border_width="0"
+					style_pad_all="0"
+					style_pad_column="12"
+					style_layout="flex"
+					style_flex_flow="row"
+				>
+					<lv_button
+						name="cc_tgl_eyecare"
+						checkable="true"
+						checked="false"
+						height="58"
+						style_flex_grow="1"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="14"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<remove_theme selector="checked" />
+						<style name="cc_btn_off" />
+						<style name="cc_btn_on" selector="checked" />
+						<style name="cc_btn_press" selector="pressed" />
+						<lv_label align="left_mid" text="" />
+						<lv_label align="center" x="8" text="Eye Care" />
+					</lv_button>
+
+					<lv_button
+						name="cc_tgl_silent"
+						checkable="true"
+						checked="false"
+						height="58"
+						style_flex_grow="1"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="14"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<remove_theme selector="checked" />
+						<style name="cc_btn_off" />
+						<style name="cc_btn_on" selector="checked" />
+						<style name="cc_btn_press" selector="pressed" />
+						<lv_label align="left_mid" text="" />
+						<lv_label align="center" x="8" text="Silent" />
+					</lv_button>
+
+					<lv_button
+						name="cc_tgl_eco"
+						checkable="true"
+						checked="false"
+						height="58"
+						style_flex_grow="1"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="14"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<remove_theme selector="checked" />
+						<style name="cc_btn_off" />
+						<style name="cc_btn_on" selector="checked" />
+						<style name="cc_btn_press" selector="pressed" />
+						<lv_label align="left_mid" text="" />
+						<lv_label align="center" x="8" text="Eco Mode" />
+					</lv_button>
+				</lv_obj>
+			</lv_obj>
+
+			<!-- 3. HAI THANH KÉO NHANH: BRIGHTNESS & VOLUME -->
+			<lv_obj
+				width="100%"
+				height="content"
+				scrollable="false"
+				style_bg_color="0x14212e"
+				style_bg_opa="255"
+				style_border_color="0x263852"
+				style_border_width="1"
+				style_radius="18"
+				style_pad_top="14"
+				style_pad_bottom="14"
+				style_pad_left="18"
+				style_pad_right="18"
+				style_pad_row="16"
+				style_layout="flex"
+				style_flex_flow="column"
+			>
+				<remove_theme selector="main" />
+
+				<!-- Thanh 1: Brightness -->
+				<lv_obj
+					width="100%"
+					height="26"
+					scrollable="false"
+					style_bg_opa="0"
+					style_border_width="0"
+					style_pad_all="0"
+				>
+					<remove_theme selector="main" />
+					<lv_label
+						align="left_mid"
+						text="Brightness"
+						style_text_color="0x8ea4b8"
+					/>
+					<!-- Track + fill: fill là con của track, align left nên trượt từ trái sang phải -->
+					<lv_canvas
+						
+name="canvas_cc_bright"
+						
+width="450"
+						
+height="14"
+						
+x="22"
+						
+align="center"
+						
+style_radius="7"
+					>
+						<remove_theme selector="main" />
+						<!-- Fallback preview: track+fill tinh theo subject (C an khi canvas ve that) -->
+						<lv_obj name="ccfb_bright" width="100%" height="100%" align="left_mid" x="0" scrollable="false" style_bg_color="0x0b1726" style_bg_opa="255" style_radius="7" style_border_width="0" clickable="false">
+							<remove_theme selector="main" />
+							<lv_obj name="ccfb_bright_fill" width="{(cc_bright_subj - 5) * 450 / 95}" height="100%" align="left_mid" scrollable="false" style_bg_color="0x54dfff" style_bg_opa="255" style_radius="7" style_border_width="0" clickable="false"><remove_theme selector="main" /></lv_obj>
+						</lv_obj>
+					</lv_canvas>
+					<lv_slider
+						name="cc_slider_bright"
+						width="450"
+						height="14"
+						x="22"
+						align="center"
+						min_value="5"
+						max_value="100"
+						value="80"
+						bind_value="cc_bright_subj"
+						style_bg_opa="0"
+						style_radius="7"
+					>
+						<remove_theme selector="main" />
+						<style name="cc_slider_ind_off" selector="indicator" />
+						<style name="cc_slider_knob" selector="knob" />
+					</lv_slider>
+					<lv_label
+						name="lbl_cc_bright"
+						align="right_mid"
+						text="80%"
+						bind_text="cc_bright_subj"
+						bind_text-fmt="%d %%"
+						style_text_color="0x54dfff"
+					/>
+				</lv_obj>
+
+				<!-- Thanh 2: Volume -->
+				<lv_obj
+					width="100%"
+					height="26"
+					scrollable="false"
+					style_bg_opa="0"
+					style_border_width="0"
+					style_pad_all="0"
+				>
+					<remove_theme selector="main" />
+					<lv_label
+						align="left_mid"
+						text="Volume"
+						style_text_color="0x8ea4b8"
+					/>
+					<lv_canvas
+						
+name="canvas_cc_vol"
+						
+width="450"
+						
+height="14"
+						
+x="22"
+						
+align="center"
+						
+style_radius="7"
+					>
+						<remove_theme selector="main" />
+						<!-- Fallback preview: track+fill tinh theo subject (C an khi canvas ve that) -->
+						<lv_obj name="ccfb_vol" width="100%" height="100%" align="left_mid" x="0" scrollable="false" style_bg_color="0x0b1726" style_bg_opa="255" style_radius="7" style_border_width="0" clickable="false">
+							<remove_theme selector="main" />
+							<lv_obj name="ccfb_vol_fill" width="{cc_vol_subj * 450 / 100}" height="100%" align="left_mid" scrollable="false" style_bg_color="0x54dfff" style_bg_opa="255" style_radius="7" style_border_width="0" clickable="false"><remove_theme selector="main" /></lv_obj>
+						</lv_obj>
+					</lv_canvas>
+					<lv_slider
+						name="cc_slider_vol"
+						width="450"
+						height="14"
+						x="22"
+						align="center"
+						min_value="0"
+						max_value="100"
+						value="75"
+						bind_value="cc_vol_subj"
+						style_bg_opa="0"
+						style_radius="7"
+					>
+						<remove_theme selector="main" />
+						<style name="cc_slider_ind_off" selector="indicator" />
+						<style name="cc_slider_knob" selector="knob" />
+					</lv_slider>
+					<lv_label
+						name="lbl_cc_vol"
+						align="right_mid"
+						text="75%"
+						bind_text="cc_vol_subj"
+						bind_text-fmt="%d %%"
+						style_text_color="0x54dfff"
+					/>
+				</lv_obj>
+			</lv_obj>
+
+			<!-- 4. HÀNG 3 NÚT LỆNH HỆ THỐNG -->
+			<lv_obj
+				width="100%"
+				height="content"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_top="2"
+				style_pad_bottom="4"
+				style_pad_column="12"
+				style_layout="flex"
+				style_flex_flow="row"
+			>
+				<lv_button
+					name="cc_btn_shot"
+					height="44"
+					style_flex_grow="1"
+					style_bg_color="0x14212e"
+					style_bg_opa="255"
+					style_radius="50"
+				>
+					<remove_theme selector="main" />
+					<remove_theme selector="pressed" />
+					<lv_label
+						text="  Screenshot"
+						align="center"
+						style_text_color="0xe8f2f8"
+					/>
+				</lv_button>
+				<lv_button
+					name="cc_btn_sleep"
+					height="44"
+					style_flex_grow="1"
+					style_bg_color="0x14212e"
+					style_bg_opa="255"
+					style_radius="50"
+				>
+					<remove_theme selector="main" />
+					<remove_theme selector="pressed" />
+
+					<lv_label
+						text="  Sleep"
+						align="center"
+						style_text_color="0x54dfff"
+					/>
+				</lv_button>
+				<lv_button
+					name="cc_btn_reboot"
+					height="44"
+					style_flex_grow="1"
+					style_bg_color="0x14212e"
+					style_bg_opa="255"
+					style_radius="50"
+				>
+					<remove_theme selector="main" />
+					<remove_theme selector="pressed" />
+
+					<lv_label
+						text="  Restart"
+						align="center"
+						style_text_color="0xf07178"
+					/>
+				</lv_button>
+			</lv_obj>
+			<lv_obj
+				width="100%"
+				height="14"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_all="0"
+			>
+				<remove_theme selector="main" />
+				<lv_obj
+					width="64"
+					height="5"
+					align="center"
+					scrollable="false"
+					style_bg_color="0x334c6e"
+					style_bg_opa="255"
+					style_border_width="0"
+					style_radius="50"
+				>
+					<remove_theme selector="main" />
+				</lv_obj>
+			</lv_obj>
+		</lv_obj>
+	<!-- Bat dau loop fill slider theo diem keo that (mydesign.c) -->
+	<event_cb callback="cc_slider_init" trigger="{true}" />
+		<event_cb callback="ui_theme_screen_loaded" trigger="screen_loaded" />
+	</view>
+</screen>

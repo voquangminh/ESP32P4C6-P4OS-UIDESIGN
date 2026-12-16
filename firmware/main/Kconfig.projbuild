@@ -1,0 +1,64 @@
+menu "Board / UI options"
+
+config BSP_REAL_DISPLAY
+    bool "Real MIPI-DSI display (ST7703 720x720)"
+    default n
+    help
+        Enable the real MIPI-DSI panel path in bsp_display.c.
+        Requires a validated ST7703 panel init sequence for this board;
+        when disabled a dummy LVGL display (720x720, PSRAM framebuffer)
+        is used so the firmware still boots and runs the UI logic.
+
+config BSP_REAL_TOUCH
+    bool "Real GT911 capacitive touch (I2C)"
+    default n
+    help
+        Enable GT911 touch over the shared I2C bus. Requires the
+        esp_lcd_touch_gt911 component and the INT/RST wiring from the
+        schematic; a no-touch dummy indev is used otherwise.
+
+config BSP_REAL_AUDIO
+    bool "Real I2S + ES8311 audio codec"
+    default n
+    help
+        Enable I2S0 + ES8311 via esp_codec_dev. Audio calls become
+        no-ops keeping demo state when disabled.
+
+config BSP_REAL_SDMMC
+    bool "Real TF/SDMMC card"
+    default n
+    help
+        Mount the TF card over SDMMC (4-bit). LittleFS on internal
+        flash is always mounted and used when no card is present.
+
+config BSP_WIFI_C6_HOSTED
+    bool "ESP32-C6 hosted Wi-Fi over SDIO"
+    default n
+    help
+        Initialize ESP32-C6 via esp_hosted/esp_wifi_remote over the
+        SDIO link. Simulated scan/RSSI/CSI data is used otherwise.
+
+config BSP_REAL_CAMERA
+    bool "Real MIPI-CSI camera"
+    default n
+    help
+        Enable the MIPI-CSI camera path (esp_video). Demo stub otherwise.
+
+config BSP_REAL_BATTERY_ADC
+    bool "Real battery ADC (ADC1_CH6 / GPIO22)"
+    default n
+    help
+        Read battery voltage from ADC1_CH6 (GPIO22, sense divider per
+        schematic). A demo voltage is reported otherwise.
+
+config UI_RUNTIME_XML
+    bool "Load screens from XML files at runtime (LVGL Pro runtime)"
+    default n
+    help
+        Create screens with lv_xml_create_screen() from XML files in
+        the littlefs "storage" partition. Requires the LVGL Pro
+        runtime XML engine. When disabled, screens are expected to be
+        exported C code from LVGL Pro Editor (screens/*_gen.c), which
+        ui_runtime.c picks up automatically when present.
+
+endmenu

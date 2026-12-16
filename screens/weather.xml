@@ -1,0 +1,772 @@
+<screen>
+	<styles>
+		<style name="weather_btn_press" opa="180" />
+		<style name="arc_sec_ind" arc_color="0x54dfff" arc_width="2" />
+		<style
+			name="arc_sec_knob"
+			bg_color="0x75e3b0"
+			bg_opa="255"
+			border_color="0xffffff"
+			border_width="2"
+			pad_all="4"
+			radius="10"
+		/>
+	</styles>
+
+	<styles>
+		<style name="weather_btn_press" opa="180" />
+	</styles>
+
+	<view
+		scrollbar_mode="off"
+		scrollable="false"
+		style_bg_color="0x07131d"
+		style_bg_opa="255"
+		style_flex_flow="column"
+		style_layout="flex"
+		style_flex_main_place="space_between"
+		style_pad_top="14"
+		style_pad_bottom="14"
+		style_pad_left="14"
+		style_pad_right="14"
+		style_text_color="0xe8f2f8"
+	>
+		<remove_theme selector="main" />
+		<remove_theme selector="scrollbar" />
+
+		<!-- ========================================================== -->
+		<!-- CỤM TRÊN CÙNG: KHUNG ĐỒNG HỒ + DẤU CHẤM XOAY QUANH VIỀN   -->
+		<!-- ========================================================== -->
+		<lv_obj
+			width="100%"
+			height="230"
+			scrollable="false"
+			style_bg_opa="0"
+			style_border_width="0"
+			style_pad_all="0"
+		>
+			<remove_theme selector="main" />
+
+			<!-- 1. KHUNG BAO QUANH ĐỒNG HỒ & NGÀY THÁNG (KÈM VÒNG ARC DẤU CHẤM XOAY) -->
+			<lv_obj
+				width="151"
+				height="150"
+				y="0"
+				align="top_mid"
+				scrollable="false"
+				style_bg_color="0x0b1726"
+				style_bg_opa="240"
+				style_border_color="0x263852"
+				style_border_width="1"
+				style_radius="50"
+				style_pad_all="0"
+			>
+				<remove_theme selector="main" />
+
+				<!-- Vòng cung ẩn thân, chỉ hiện viền mảnh + 1 DẤU CHẤM TRÒN CHẠY XOAY QUANH VIỀN -->
+				<lv_arc
+					name="arc_sec_orbit"
+					width="155"
+					height="155"
+					align="center"
+					min_value="0"
+					max_value="60"
+					value="34"
+					bg_start_angle="0"
+					bg_end_angle="360"
+					rotation="270"
+					clickable="false"
+					style_arc_color="0x1c2e44"
+					style_arc_width="2"
+					style_pad_all="6"
+					x="0"
+					y="-3"
+				>
+					<style name="arc_sec_ind" selector="indicator" />
+					<style name="arc_sec_knob" selector="knob" />
+				</lv_arc>
+
+				<!-- Nội dung Đồng hồ & Ngày tháng nằm chính tâm bên trong khung -->
+				<lv_obj
+					width="content"
+					height="content"
+					align="center"
+					scrollable="false"
+					style_bg_opa="0"
+					style_border_width="0"
+					style_pad_all="0"
+					style_pad_row="6"
+					style_layout="flex"
+					style_flex_flow="column"
+					style_flex_cross_place="center"
+				>
+					<remove_theme selector="main" />
+
+					<!-- Giờ:Phút + Giây -->
+					<lv_obj
+						width="content"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="8"
+						style_layout="flex"
+						style_flex_flow="row"
+						style_flex_cross_place="end"
+					>
+						<lv_label
+							name="lbl_w_time"
+							text="14:31"
+							style_text_color="0xe8f2f8"
+							style_text_align="center"
+							width="55"
+							height="30"
+						/>
+						<lv_label
+							name="lbl_w_sec"
+							text="34"
+							style_text_color="0x75e3b0"
+						/>
+					</lv_obj>
+
+					<!-- Đường kẻ ngăn cách nhỏ -->
+					<lv_obj
+						width="110"
+						height="1"
+						style_bg_color="0x263852"
+						style_border_width="0"
+					>
+						<remove_theme selector="main" />
+					</lv_obj>
+
+					<!-- Ngày Tháng Năm -->
+					<lv_label
+						name="lbl_w_date"
+						text="Sun, 13 Dec 2026"
+						style_text_color="0x54dfff"
+					/>
+				</lv_obj>
+			</lv_obj>
+
+			<!-- 2. VÒNG TRÒN ICON MÂY + MÔ TẢ THỜI TIẾT -->
+			<lv_obj
+				width="content"
+				height="content"
+				y="162"
+				align="top_mid"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_all="0"
+				style_pad_column="10"
+				style_layout="flex"
+				style_flex_flow="row"
+				style_flex_cross_place="center"
+			>
+				<lv_obj
+					width="34"
+					height="34"
+					scrollable="false"
+					style_bg_color="0x2d8cf0"
+					style_bg_opa="255"
+					style_border_width="0"
+					style_radius="17"
+				>
+					<remove_theme selector="main" />
+					<lv_obj
+						width="18"
+						height="9"
+						y="2"
+						align="center"
+						scrollable="false"
+						style_bg_color="0xffffff"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="4"
+					>
+						<remove_theme selector="main" />
+					</lv_obj>
+					<lv_obj
+						width="11"
+						height="11"
+						x="-2"
+						y="-2"
+						align="center"
+						scrollable="false"
+						style_bg_color="0xffffff"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="5"
+					>
+						<remove_theme selector="main" />
+					</lv_obj>
+				</lv_obj>
+
+				<lv_label
+					name="lbl_w_cond"
+					text="Overcast Clouds 35°"
+					style_text_color="0xe8f2f8"
+				/>
+			</lv_obj>
+
+			<!-- 3. DÒNG TRẠNG THÁI CẬP NHẬT -->
+			<lv_label
+				name="lbl_w_status"
+				y="204"
+				align="top_mid"
+				text="Weather updated"
+				style_text_color="0x75e3b0"
+			/>
+		</lv_obj>
+
+		<!-- ========================================================== -->
+		<!-- 3. THẺ CHẤT LƯỢNG KHÔNG KHÍ (AQI / PM2.5 / PM10)           -->
+		<!-- ========================================================== -->
+		<lv_obj
+			width="100%"
+			height="72"
+			scrollable="false"
+			style_bg_color="0x0b1726"
+			style_bg_opa="240"
+			style_border_color="0x263852"
+			style_border_width="1"
+			style_radius="50"
+			style_pad_top="10"
+			style_pad_bottom="10"
+			style_pad_left="12"
+			style_pad_right="12"
+			style_layout="flex"
+			style_flex_flow="row"
+		>
+			<remove_theme selector="main" />
+
+			<lv_obj
+				height="100%"
+				style_flex_grow="1"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_all="0"
+			>
+				<lv_label
+					width="100%"
+					align="top_mid"
+					text="AQI"
+					style_text_align="center"
+					style_text_color="0x8ea4b8"
+				/>
+				<lv_label
+					name="lbl_w_aqi"
+					width="100%"
+					align="bottom_mid"
+					text="68"
+					style_text_align="center"
+					style_text_color="0xffc16e"
+				/>
+			</lv_obj>
+
+			<lv_obj
+				height="100%"
+				style_flex_grow="1"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_all="0"
+			>
+				<lv_label
+					width="100%"
+					align="top_mid"
+					text="PM2.5"
+					style_text_align="center"
+					style_text_color="0x8ea4b8"
+				/>
+				<lv_label
+					name="lbl_w_pm25"
+					width="100%"
+					align="bottom_mid"
+					text="10.4"
+					style_text_align="center"
+					style_text_color="0x75e3b0"
+				/>
+			</lv_obj>
+
+			<lv_obj
+				height="100%"
+				style_flex_grow="1"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_all="0"
+			>
+				<lv_label
+					width="100%"
+					align="top_mid"
+					text="PM10"
+					style_text_align="center"
+					style_text_color="0x8ea4b8"
+				/>
+				<lv_label
+					name="lbl_w_pm10"
+					width="100%"
+					align="bottom_mid"
+					text="13.1"
+					style_text_align="center"
+					style_text_color="0x54dfff"
+				/>
+			</lv_obj>
+		</lv_obj>
+
+		<!-- Nhãn nguồn dữ liệu căn giữa -->
+		<lv_label
+			name="lbl_w_source"
+			width="100%"
+			text="TP.HCM - Open-Meteo"
+			style_text_align="center"
+			style_text_color="0x8ea4b8"
+		/>
+
+		<!-- ========================================================== -->
+		<!-- 4. THẺ CHỈ SỐ MÔI TRƯỜNG (WIND / HUMIDITY / FEELS LIKE)    -->
+		<!-- ========================================================== -->
+		<lv_obj
+			width="100%"
+			height="72"
+			scrollable="false"
+			style_bg_color="0x0b1726"
+			style_bg_opa="240"
+			style_border_color="0x263852"
+			style_border_width="1"
+			style_radius="50"
+			style_pad_top="10"
+			style_pad_bottom="10"
+			style_pad_left="12"
+			style_pad_right="12"
+			style_layout="flex"
+			style_flex_flow="row"
+		>
+			<remove_theme selector="main" />
+
+			<lv_obj
+				height="100%"
+				style_flex_grow="1"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_all="0"
+			>
+				<lv_label
+					width="100%"
+					align="top_mid"
+					text="Wind"
+					style_text_align="center"
+					style_text_color="0x8ea4b8"
+				/>
+				<lv_label
+					name="lbl_w_wind"
+					width="100%"
+					align="bottom_mid"
+					text="11 km/h"
+					style_text_align="center"
+					style_text_color="0xffc16e"
+				/>
+			</lv_obj>
+
+			<lv_obj
+				height="100%"
+				style_flex_grow="1"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_all="0"
+			>
+				<lv_label
+					width="100%"
+					align="top_mid"
+					text="Humidity"
+					style_text_align="center"
+					style_text_color="0x8ea4b8"
+				/>
+				<lv_label
+					name="lbl_w_hum"
+					width="100%"
+					align="bottom_mid"
+					text="44%"
+					style_text_align="center"
+					style_text_color="0x75e3b0"
+				/>
+			</lv_obj>
+
+			<lv_obj
+				height="100%"
+				style_flex_grow="1"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_all="0"
+			>
+				<lv_label
+					width="100%"
+					align="top_mid"
+					text="Feels Like"
+					style_text_align="center"
+					style_text_color="0x8ea4b8"
+				/>
+				<lv_label
+					name="lbl_w_feel"
+					width="100%"
+					align="bottom_mid"
+					text="38°"
+					style_text_align="center"
+					style_text_color="0x54dfff"
+				/>
+			</lv_obj>
+		</lv_obj>
+
+		<!-- Khung bọc thu gọn vừa khít nội dung, chừa khoảng trống thoáng trên & dưới -->
+		<lv_obj
+			width="100%"
+			height="content"
+			scrollable="false"
+			style_bg_color="0x0b1726"
+			style_bg_opa="240"
+			style_border_color="0x263852"
+			style_border_width="1"
+			style_radius="50"
+			style_pad_top="12"
+			style_pad_bottom="12"
+			style_pad_left="6"
+			style_pad_right="6"
+			style_layout="flex"
+			style_flex_flow="row"
+			style_flex_main_place="space_evenly"
+			style_flex_cross_place="center"
+		>
+			<remove_theme selector="main" />
+
+			<!-- Mốc 1: 14h -->
+			<lv_obj
+				height="content"
+				style_flex_grow="1"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_all="0"
+				style_pad_row="8"
+				style_layout="flex"
+				style_flex_flow="column"
+				style_flex_main_place="center"
+				style_flex_cross_place="center"
+			>
+				<lv_obj
+					width="40"
+					height="40"
+					scrollable="false"
+					style_bg_color="0x2d8cf0"
+					style_bg_opa="255"
+					style_border_width="0"
+					style_radius="20"
+				>
+					<remove_theme selector="main" />
+					<lv_obj
+						width="20"
+						height="10"
+						y="3"
+						align="center"
+						style_bg_color="0xffffff"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="5"
+					>
+						<remove_theme selector="main" />
+					</lv_obj>
+					<lv_obj
+						width="12"
+						height="12"
+						x="-2"
+						y="-2"
+						align="center"
+						style_bg_color="0xffffff"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="6"
+					>
+						<remove_theme selector="main" />
+					</lv_obj>
+				</lv_obj>
+				<lv_label
+					name="lbl_fc_1"
+					width="100%"
+					text="14h 35° 46%"
+					style_text_align="center"
+					style_text_color="0xe8f2f8"
+				/>
+			</lv_obj>
+
+			<!-- Mốc 2: 15h -->
+			<lv_obj
+				height="content"
+				style_flex_grow="1"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_all="0"
+				style_pad_row="8"
+				style_layout="flex"
+				style_flex_flow="column"
+				style_flex_main_place="center"
+				style_flex_cross_place="center"
+			>
+				<lv_obj
+					width="40"
+					height="40"
+					scrollable="false"
+					style_bg_color="0x2d8cf0"
+					style_bg_opa="255"
+					style_border_width="0"
+					style_radius="20"
+				>
+					<remove_theme selector="main" />
+					<lv_obj
+						width="20"
+						height="10"
+						y="3"
+						align="center"
+						style_bg_color="0xffffff"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="5"
+					>
+						<remove_theme selector="main" />
+					</lv_obj>
+					<lv_obj
+						width="12"
+						height="12"
+						x="-2"
+						y="-2"
+						align="center"
+						style_bg_color="0xffffff"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="6"
+					>
+						<remove_theme selector="main" />
+					</lv_obj>
+				</lv_obj>
+				<lv_label
+					name="lbl_fc_2"
+					width="100%"
+					text="15h 35° 53%"
+					style_text_align="center"
+					style_text_color="0xe8f2f8"
+				/>
+			</lv_obj>
+
+			<!-- Mốc 3: 16h (Mưa rào) -->
+			<lv_obj
+				height="content"
+				style_flex_grow="1"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_all="0"
+				style_pad_row="8"
+				style_layout="flex"
+				style_flex_flow="column"
+				style_flex_main_place="center"
+				style_flex_cross_place="center"
+			>
+				<lv_obj
+					width="40"
+					height="40"
+					scrollable="false"
+					style_bg_color="0x2d8cf0"
+					style_bg_opa="255"
+					style_border_width="0"
+					style_radius="20"
+				>
+					<remove_theme selector="main" />
+					<lv_obj
+						width="20"
+						height="10"
+						y="1"
+						align="center"
+						style_bg_color="0xffffff"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="5"
+					>
+						<remove_theme selector="main" />
+					</lv_obj>
+					<lv_obj
+						width="12"
+						height="12"
+						x="-2"
+						y="-3"
+						align="center"
+						style_bg_color="0xffffff"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="6"
+					>
+						<remove_theme selector="main" />
+					</lv_obj>
+					<lv_obj
+						width="4"
+						height="6"
+						y="9"
+						align="center"
+						style_bg_color="0x54dfff"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="2"
+					>
+						<remove_theme selector="main" />
+					</lv_obj>
+				</lv_obj>
+				<lv_label
+					name="lbl_fc_3"
+					width="100%"
+					text="16h 34° 53%"
+					style_text_align="center"
+					style_text_color="0xe8f2f8"
+				/>
+			</lv_obj>
+
+			<!-- Mốc 4: 17h (Mưa rào) -->
+			<lv_obj
+				height="content"
+				style_flex_grow="1"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_all="0"
+				style_pad_row="8"
+				style_layout="flex"
+				style_flex_flow="column"
+				style_flex_main_place="center"
+				style_flex_cross_place="center"
+			>
+				<lv_obj
+					width="40"
+					height="40"
+					scrollable="false"
+					style_bg_color="0x2d8cf0"
+					style_bg_opa="255"
+					style_border_width="0"
+					style_radius="20"
+				>
+					<remove_theme selector="main" />
+					<lv_obj
+						width="20"
+						height="10"
+						y="1"
+						align="center"
+						style_bg_color="0xffffff"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="5"
+					>
+						<remove_theme selector="main" />
+					</lv_obj>
+					<lv_obj
+						width="12"
+						height="12"
+						x="-2"
+						y="-3"
+						align="center"
+						style_bg_color="0xffffff"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="6"
+					>
+						<remove_theme selector="main" />
+					</lv_obj>
+					<lv_obj
+						width="4"
+						height="6"
+						y="9"
+						align="center"
+						style_bg_color="0x54dfff"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="2"
+					>
+						<remove_theme selector="main" />
+					</lv_obj>
+				</lv_obj>
+				<lv_label
+					name="lbl_fc_4"
+					width="100%"
+					text="17h 32° 41%"
+					style_text_align="center"
+					style_text_color="0xe8f2f8"
+				/>
+			</lv_obj>
+
+			<!-- Mốc 5: 18h (Chiều tối) -->
+			<lv_obj
+				height="content"
+				style_flex_grow="1"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_all="0"
+				style_pad_row="8"
+				style_layout="flex"
+				style_flex_flow="column"
+				style_flex_main_place="center"
+				style_flex_cross_place="center"
+			>
+				<lv_obj
+					width="40"
+					height="40"
+					scrollable="false"
+					style_bg_color="0x2d8cf0"
+					style_bg_opa="255"
+					style_border_width="0"
+					style_radius="20"
+				>
+					<remove_theme selector="main" />
+					<lv_obj
+						width="16"
+						height="16"
+						align="center"
+						style_bg_color="0xffc16e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="8"
+					>
+						<remove_theme selector="main" />
+					</lv_obj>
+				</lv_obj>
+				<lv_label
+					name="lbl_fc_5"
+					width="100%"
+					text="18h 30° 58%"
+					style_text_align="center"
+					style_text_color="0xe8f2f8"
+				/>
+			</lv_obj>
+		</lv_obj>
+		<lv_obj
+			width="100%"
+			height="38"
+			scrollable="false"
+			style_bg_color="0x0b1726"
+			style_bg_opa="255"
+			style_border_color="0x263852"
+			style_border_width="1"
+			style_radius="50"
+		>
+			<remove_theme selector="main" />
+			<lv_label
+				name="lbl_w_sys"
+				align="center"
+				text="FPS 60  |  Uptime 00:01:52"
+				style_text_color="0xe8f2f8"
+			/>
+		</lv_obj>
+		<event_cb callback="ui_theme_screen_loaded" trigger="screen_loaded" />
+	</view>
+</screen>

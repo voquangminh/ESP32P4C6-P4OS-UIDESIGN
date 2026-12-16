@@ -1,0 +1,58 @@
+<globals>
+	<consts>
+		<color name="c_bg" value="0x07131d" />
+		<color name="c_panel" value="0x0b1726" />
+		<color name="c_alt" value="0x14212e" />
+		<color name="c_border" value="0x263852" />
+		<color name="c_text" value="0xe8f2f8" />
+		<color name="c_muted" value="0xaabad0" />
+		<color name="c_accent" value="0x54dfff" />
+		<color name="c_good" value="0x06d6a0" />
+		<color name="c_warn" value="0xe9c46a" />
+		<color name="c_bad" value="0xe63946" />
+		<!-- Light theme tokens (mirror of ui_pal_light in screens/mydesign.c; runtime switch via ui_apply_theme) -->
+		<color name="c_bg_l" value="0xf3f7fa" />
+		<color name="c_panel_l" value="0xffffff" />
+		<color name="c_alt_l" value="0xf8fafc" />
+		<color name="c_border_l" value="0xdbe4ee" />
+		<color name="c_text_l" value="0x0f172a" />
+		<color name="c_muted_l" value="0x475569" />
+		<color name="c_accent_l" value="0x0284c7" />
+		<color name="c_good_l" value="0x059669" />
+		<color name="c_warn_l" value="0xd97706" />
+		<color name="c_bad_l" value="0xdc2626" />
+		<color name="c_grid_l" value="0xe2e8f0" />
+		<color name="c_template_l" value="0xcbd5e1" />
+		<color name="c_amber_l" value="0xea580c" />
+		<color name="c_mint_l" value="0x059669" />
+		<color name="c_dot_l" value="0x0369a1" />
+		<color name="c_btn_blue_l" value="0x0284c7" />
+		<color name="c_btn_amber_l" value="0xd97706" />
+		<color name="c_btn_mint_l" value="0x059669" />
+	</consts>
+	<styles>
+		<style
+			name="panel"
+			bg_color="0x0b1726"
+			bg_opa="230"
+			border_color="0x263852"
+			border_width="2"
+			radius="12"
+			pad_all="10"
+			text_color="0xe8f2f8"
+		/>
+		<style name="tab_sel" bg_color="0x54dfff" text_color="0x07131d" />
+		<style
+			name="row"
+			bg_color="0x14212e"
+			bg_opa="255"
+			border_color="0x263852"
+			border_width="1"
+			radius="10"
+			pad_all="8"
+		/>
+		<style name="bar" bg_color="0x54dfff" bg_opa="255" radius="3" />
+		<style name="cell" bg_color="0x0b1726" bg_opa="255" />
+		<style name="muted" text_color="0xaabad0" />
+	</styles>
+</globals>

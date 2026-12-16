@@ -1,0 +1,1245 @@
+<screen>
+	<styles>
+		<style
+			name="btn_3d_checked"
+			bg_color="0x54dfff"
+			bg_opa="255"
+			border_width="0"
+			shadow_width="16"
+			shadow_offset_y="5"
+			shadow_color="0x54dfff"
+			shadow_opa="110"
+		/>
+		<style name="disp_btn_press" opa="180" />
+		<style
+			name="disp_slider_knob"
+			bg_color="0xffffff"
+			bg_opa="255"
+			border_color="0x54dfff"
+			border_width="3"
+			pad_all="4"
+			radius="14"
+		/>
+		<style
+			name="disp_slider_ind"
+			bg_color="0x54dfff"
+			bg_opa="255"
+			radius="8"
+		/>
+		<!-- Style cho nút thường (Nổi nhẹ + đổ bóng tối bên dưới) -->
+		<style
+			name="btn_3d_dark"
+			shadow_width="12"
+			shadow_offset_y="4"
+			shadow_color="0x02060a"
+			shadow_opa="220"
+			border_color="0x334c6e"
+			border_width="1"
+		/>
+
+		<!-- Style cho nút đang chọn màu xanh Cyan (Nhô cao + phát sáng nhẹ) -->
+		<style
+			name="btn_3d_active"
+			shadow_width="16"
+			shadow_offset_y="5"
+			shadow_color="0x54dfff"
+			shadow_opa="110"
+		/>
+
+		<!-- Hiệu ứng khi nhấn xuống: Tắt bóng và dịch nút xuống 2px tạo cảm giác lún -->
+		<style
+			name="disp_btn_press"
+			opa="220"
+			shadow_width="2"
+			shadow_offset_y="1"
+			translate_y="2"
+		/>
+
+		<style
+			name="disp_slider_knob"
+			bg_color="0xffffff"
+			bg_opa="255"
+			border_color="0x54dfff"
+			border_width="3"
+			pad_all="4"
+			radius="14"
+			shadow_color="0x02060a"
+			shadow_opa="200"
+		/>
+		<style
+			name="disp_slider_ind"
+			bg_color="0x54dfff"
+			bg_opa="255"
+			radius="8"
+		/>
+	</styles>
+
+	<view
+		scrollbar_mode="off"
+		scrollable="false"
+		style_bg_color="0x07131d"
+		style_bg_opa="255"
+		style_flex_flow="column"
+		style_layout="flex"
+		style_pad_all="10"
+		style_pad_row="10"
+		style_text_color="0xe8f2f8"
+	>
+		<remove_theme selector="main" />
+		<remove_theme selector="scrollbar" />
+
+		<!-- TABVIEW CHÍNH CỦA MÀN HÌNH DISPLAY -->
+		<lv_tabview
+			name="display_tabview"
+			width="100%"
+			height="100%"
+			tab_bar_position="top"
+			style_bg_color="0x07131d"
+			style_bg_opa="255"
+			style_radius="20"
+			style_clip_corner="true"
+			style_border_color="0x263852"
+			style_border_width="1"
+		>
+			<lv_tabview-tab_bar
+				style_bg_color="0x0b1726"
+				style_bg_opa="255"
+				style_text_color="0x8ea4b8"
+			>
+				<style
+					selector="checked"
+					style_text_color="0x54dfff"
+					style_border_color="0x54dfff"
+					style_border_width="3"
+					style_border_side="bottom"
+				/>
+			</lv_tabview-tab_bar>
+
+			<!-- ========================================================== -->
+			<!-- TAB 1: DISPLAY                                             -->
+			<!-- ========================================================== -->
+			<lv_tabview-tab
+				text=" Display"
+				scrollable="false"
+				style_layout="flex"
+				style_flex_flow="column"
+				style_pad_all="12"
+				style_pad_row="12"
+			>
+				<!-- 1. KHỐI BRIGHTNESS -->
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_row="14"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<!-- Tiêu đề Brightness & % -->
+					<lv_obj
+						width="100%"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_layout="flex"
+						style_flex_flow="row"
+						style_flex_main_place="space_between"
+						style_flex_cross_place="center"
+					>
+						<lv_obj
+							width="content"
+							height="content"
+							scrollable="false"
+							style_bg_opa="0"
+							style_border_width="0"
+							style_pad_all="0"
+							style_pad_column="8"
+							style_layout="flex"
+							style_flex_flow="row"
+							style_flex_cross_place="center"
+						>
+							<!-- Icon Độ sáng (Vòng tròn mặt trời) -->
+							<lv_obj
+								width="content"
+								height="content"
+								scrollable="false"
+								style_bg_opa="0"
+								style_border_width="0"
+								style_pad_all="0"
+								style_pad_column="8"
+								style_layout="flex"
+								style_flex_flow="row"
+								style_flex_cross_place="center"
+							>
+								<!-- Icon Mặt trời 24x24 rõ nét (Có đầy đủ style_bg_opa="255") -->
+								<lv_obj
+									width="24"
+									height="24"
+									scrollable="false"
+									style_bg_opa="0"
+									style_border_width="0"
+									style_pad_all="0"
+								>
+									<remove_theme selector="main" />
+									<!-- Lõi mặt trời -->
+									<lv_obj
+										width="10"
+										height="10"
+										align="center"
+										scrollable="false"
+										style_bg_color="0x54dfff"
+										style_bg_opa="255"
+										style_border_width="0"
+										style_radius="5"
+									>
+										<remove_theme selector="main" />
+									</lv_obj>
+									<!-- 4 tia chính: Trên, Dưới, Trái, Phải -->
+									<lv_obj
+										width="2"
+										height="4"
+										align="top_mid"
+										style_bg_color="0x54dfff"
+										style_bg_opa="255"
+										style_border_width="0"
+									>
+										<remove_theme selector="main" />
+									</lv_obj>
+									<lv_obj
+										width="2"
+										height="4"
+										align="bottom_mid"
+										style_bg_color="0x54dfff"
+										style_bg_opa="255"
+										style_border_width="0"
+									>
+										<remove_theme selector="main" />
+									</lv_obj>
+									<lv_obj
+										width="4"
+										height="2"
+										align="left_mid"
+										style_bg_color="0x54dfff"
+										style_bg_opa="255"
+										style_border_width="0"
+									>
+										<remove_theme selector="main" />
+									</lv_obj>
+									<lv_obj
+										width="4"
+										height="2"
+										align="right_mid"
+										style_bg_color="0x54dfff"
+										style_bg_opa="255"
+										style_border_width="0"
+									>
+										<remove_theme selector="main" />
+									</lv_obj>
+									<!-- 4 tia góc chéo -->
+									<lv_obj
+										width="3"
+										height="3"
+										x="3"
+										y="3"
+										align="top_left"
+										style_bg_color="0x54dfff"
+										style_bg_opa="255"
+										style_border_width="0"
+									>
+										<remove_theme selector="main" />
+									</lv_obj>
+									<lv_obj
+										width="3"
+										height="3"
+										x="-3"
+										y="3"
+										align="top_right"
+										style_bg_color="0x54dfff"
+										style_bg_opa="255"
+										style_border_width="0"
+									>
+										<remove_theme selector="main" />
+									</lv_obj>
+									<lv_obj
+										width="3"
+										height="3"
+										x="3"
+										y="-3"
+										align="bottom_left"
+										style_bg_color="0x54dfff"
+										style_bg_opa="255"
+										style_border_width="0"
+									>
+										<remove_theme selector="main" />
+									</lv_obj>
+									<lv_obj
+										width="3"
+										height="3"
+										x="-3"
+										y="-3"
+										align="bottom_right"
+										style_bg_color="0x54dfff"
+										style_bg_opa="255"
+										style_border_width="0"
+									>
+										<remove_theme selector="main" />
+									</lv_obj>
+								</lv_obj>
+
+								<lv_label
+									text="Brightness"
+									style_text_color="0xe8f2f8"
+								/>
+							</lv_obj>
+						</lv_obj>
+						<lv_label
+							name="lbl_disp_bright"
+							text="80%"
+							style_text_color="0x54dfff"
+						/>
+					</lv_obj>
+
+					<!-- Nút (-) + Slider + Nút (+) -->
+					<lv_obj
+						width="100%"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="14"
+						style_layout="flex"
+						style_flex_flow="row"
+						style_flex_cross_place="center"
+					>
+						<lv_button
+							name="btn_bright_minus"
+							width="42"
+							height="42"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="21"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="disp_btn_press" selector="pressed" />
+							<lv_label
+								text=""
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+
+						<lv_slider
+							name="slider_brightness"
+							style_flex_grow="1"
+							height="14"
+							min_value="5"
+							max_value="100"
+							value="80"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_radius="7"
+						>
+							<style
+								name="disp_slider_ind"
+								selector="indicator"
+							/>
+							<style name="disp_slider_knob" selector="knob" />
+						</lv_slider>
+
+						<lv_button
+							name="btn_bright_plus"
+							width="42"
+							height="42"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="21"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="disp_btn_press" selector="pressed" />
+							<lv_label
+								text=""
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+					</lv_obj>
+
+					<!-- Công tắc Adaptive Brightness -->
+					<lv_obj
+						width="100%"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_top="4"
+						style_pad_bottom="0"
+						style_pad_left="0"
+						style_pad_right="0"
+						style_layout="flex"
+						style_flex_flow="row"
+						style_flex_main_place="space_between"
+						style_flex_cross_place="center"
+					>
+						<lv_label
+							text="Adaptive Brightness"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_switch
+							name="sw_auto_bright"
+							width="52"
+							height="26"
+							checked="false"
+							style_bg_color="0x263852"
+							style_bg_opa="255"
+						/>
+					</lv_obj>
+				</lv_obj>
+
+				<!-- 2. KHỐI COLOR MODE (Dark / Light / Eye Care) -->
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_row="12"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_obj
+						width="content"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="8"
+						style_layout="flex"
+						style_flex_flow="row"
+						style_flex_cross_place="center"
+					>
+						<!-- Icon tròn nửa sáng / nửa tối (Contrast) -->
+						<lv_obj
+							width="18"
+							height="18"
+							scrollable="false"
+							style_bg_color="0x07131d"
+							style_bg_opa="255"
+							style_border_color="0x54dfff"
+							style_border_width="2"
+							style_radius="9"
+							style_clip_corner="true"
+							style_pad_all="0"
+						>
+							<remove_theme selector="main" />
+							<!-- Nửa bên trái tô sáng màu cyan -->
+							<lv_obj
+								width="9"
+								height="18"
+								align="left_mid"
+								scrollable="false"
+								style_bg_color="0x54dfff"
+								style_bg_opa="255"
+								style_border_width="0"
+								style_radius="0"
+							>
+								<remove_theme selector="main" />
+							</lv_obj>
+						</lv_obj>
+
+						<lv_label
+							text="Color Mode"
+							style_text_color="0xe8f2f8"
+						/>
+					</lv_obj>
+
+					<lv_obj
+						width="100%"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="10"
+						style_layout="flex"
+						style_flex_flow="row"
+					>
+						<!-- Dark Mode (Icon Mặt trăng khuyết) -->
+						<lv_button
+							name="btn_disp_dark"
+							height="58"
+							style_flex_grow="1"
+							style_bg_color="0x54dfff"
+							style_bg_opa="255"
+							style_border_width="0"
+							style_radius="50"
+							style_pad_top="7"
+							style_pad_bottom="6"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="disp_btn_press" selector="pressed" />
+
+							<lv_obj
+								width="18"
+								height="18"
+								align="top_mid"
+								scrollable="false"
+								style_bg_color="0x07131d"
+								style_bg_opa="255"
+								style_border_width="0"
+								style_radius="9"
+							>
+								<remove_theme selector="main" />
+								<lv_obj
+									width="13"
+									height="13"
+									x="4"
+									y="-3"
+									scrollable="false"
+									style_bg_color="0x54dfff"
+									style_bg_opa="255"
+									style_border_width="0"
+									style_radius="7"
+								>
+									<remove_theme selector="main" />
+								</lv_obj>
+							</lv_obj>
+							<lv_label
+								width="100%"
+								align="bottom_mid"
+								text="Dark"
+								style_text_align="center"
+								style_text_color="0x07131d"
+							/>
+						</lv_button>
+
+						<!-- Light Mode (Icon Mặt trời vàng sáng) -->
+						<lv_button
+							name="btn_disp_light"
+							height="58"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+							style_pad_top="7"
+							style_pad_bottom="6"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="disp_btn_press" selector="pressed" />
+
+							<lv_obj
+								width="18"
+								height="18"
+								align="top_mid"
+								scrollable="false"
+								style_bg_color="0xffe600"
+								style_bg_opa="255"
+								style_border_color="0x54dfff"
+								style_border_width="2"
+								style_radius="9"
+							>
+								<remove_theme selector="main" />
+							</lv_obj>
+							<lv_label
+								width="100%"
+								align="bottom_mid"
+								text="Light"
+								style_text_align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+
+						<!-- Eye Care -->
+						<lv_button
+							name="btn_disp_eyecare"
+							height="58"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+							style_pad_top="7"
+							style_pad_bottom="6"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="disp_btn_press" selector="pressed" />
+							<lv_label
+								width="100%"
+								align="top_mid"
+								text=""
+								style_text_align="center"
+								style_text_color="0xffc16e"
+							/>
+							<lv_label
+								width="100%"
+								align="bottom_mid"
+								text="Eye Care"
+								style_text_align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+					</lv_obj>
+				</lv_obj>
+
+				<!-- 3. KHỐI SCREEN TIMEOUT (Đã thêm style_bg_opa="255" cho nút 30s) -->
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_row="12"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_obj
+						width="100%"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_layout="flex"
+						style_flex_flow="row"
+						style_flex_main_place="space_between"
+					>
+						<lv_obj
+							width="content"
+							height="content"
+							scrollable="false"
+							style_bg_opa="0"
+							style_border_width="0"
+							style_pad_all="0"
+							style_pad_column="8"
+							style_layout="flex"
+							style_flex_flow="row"
+							style_flex_cross_place="center"
+						>
+							<!-- Icon đồng hồ 20x20 có đủ 2 kim rõ nét -->
+							<lv_obj
+								width="20"
+								height="20"
+								scrollable="false"
+								style_bg_color="0x14212e"
+								style_bg_opa="255"
+								style_border_color="0x54dfff"
+								style_border_width="2"
+								style_radius="10"
+								style_pad_all="0"
+							>
+								<remove_theme selector="main" />
+								<!-- Kim đứng (chỉ 12h) -->
+								<lv_obj
+									width="2"
+									height="6"
+									x="0"
+									y="-2"
+									align="center"
+									style_bg_color="0x54dfff"
+									style_bg_opa="255"
+									style_border_width="0"
+								>
+									<remove_theme selector="main" />
+								</lv_obj>
+								<!-- Kim ngang (chỉ 3h) -->
+								<lv_obj
+									width="5"
+									height="2"
+									x="2"
+									y="0"
+									align="center"
+									style_bg_color="0x54dfff"
+									style_bg_opa="255"
+									style_border_width="0"
+								>
+									<remove_theme selector="main" />
+								</lv_obj>
+							</lv_obj>
+
+							<lv_label
+								text="Screen Timeout"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_obj>
+
+						<lv_label
+							name="lbl_disp_timeout"
+							text="30 sec"
+							style_text_color="0x54dfff"
+						/>
+					</lv_obj>
+
+					<lv_obj
+						width="100%"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="8"
+						style_layout="flex"
+						style_flex_flow="row"
+					>
+						<lv_button
+							name="btn_to_15s"
+							height="42"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="btn_3d_dark" />
+							<style name="disp_btn_press" selector="pressed" />
+							<lv_label
+								text="15s"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_to_30s"
+							height="42"
+							style_flex_grow="1"
+							style_bg_color="0x54dfff"
+							style_bg_opa="255"
+							style_border_width="0"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="btn_3d_active" />
+							<style name="disp_btn_press" selector="pressed" />
+							<lv_label
+								text="30s"
+								align="center"
+								style_text_color="0x07131d"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_to_1m"
+							height="42"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="1 min"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_to_never"
+							height="42"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="Never"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+					</lv_obj>
+				</lv_obj>
+				<!-- 4. KHỐI TEXT SIZE (Nằm ngay dưới khối Screen Timeout) -->
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_row="12"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<!-- Hàng trên: Tiêu đề Text Size bên trái & Mức hiện tại bên phải -->
+					<lv_obj
+						width="100%"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_layout="flex"
+						style_flex_flow="row"
+						style_flex_main_place="space_between"
+						style_flex_cross_place="center"
+					>
+						<lv_obj
+							width="content"
+							height="content"
+							scrollable="false"
+							style_bg_opa="0"
+							style_border_width="0"
+							style_pad_all="0"
+							style_pad_column="8"
+							style_layout="flex"
+							style_flex_flow="row"
+							style_flex_cross_place="center"
+						>
+							<lv_obj
+								width="content"
+								height="content"
+								scrollable="false"
+								style_bg_opa="0"
+								style_border_width="0"
+								style_pad_all="0"
+								style_pad_column="8"
+								style_layout="flex"
+								style_flex_flow="row"
+								style_flex_cross_place="center"
+							>
+								<!-- Icon Text Size "Aa" sắc nét -->
+								<lv_obj
+									width="24"
+									height="20"
+									scrollable="false"
+									style_bg_color="0x14212e"
+									style_bg_opa="255"
+									style_border_color="0x54dfff"
+									style_border_width="1"
+									style_radius="5"
+									style_pad_all="0"
+								>
+									<remove_theme selector="main" />
+									<lv_label
+										text="Aa"
+										align="center"
+										style_text_color="0x54dfff"
+									/>
+								</lv_obj>
+								<lv_label
+									text="Text Size"
+									style_text_color="0xe8f2f8"
+								/>
+							</lv_obj>
+						</lv_obj>
+
+						<lv_label
+							name="lbl_disp_textsize"
+							text="Normal (100%)"
+							style_text_color="0x54dfff"
+						/>
+					</lv_obj>
+
+					<!-- Hàng dưới: 4 nút chọn cỡ chữ (Small / Normal / Large / XL) -->
+					<lv_obj
+						width="100%"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="8"
+						style_layout="flex"
+						style_flex_flow="row"
+					>
+						<lv_button
+							name="btn_ts_small"
+							height="42"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="disp_btn_press" selector="pressed" />
+							<lv_label
+								text="Small"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+
+						<!-- Nút Normal (Đang chọn mặc định) -->
+						<lv_button
+							name="btn_ts_normal"
+							height="42"
+							style_flex_grow="1"
+							style_bg_color="0x54dfff"
+							style_bg_opa="255"
+							style_border_width="0"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="disp_btn_press" selector="pressed" />
+							<lv_label
+								text="Normal"
+								align="center"
+								style_text_color="0x07131d"
+							/>
+						</lv_button>
+
+						<lv_button
+							name="btn_ts_large"
+							height="42"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="disp_btn_press" selector="pressed" />
+							<lv_label
+								text="Large"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+
+						<lv_button
+							name="btn_ts_xl"
+							height="42"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<remove_theme selector="pressed" />
+							<style name="disp_btn_press" selector="pressed" />
+							<lv_label
+								text="Big"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+					</lv_obj>
+				</lv_obj>
+			</lv_tabview-tab>
+
+			<!-- ========================================================== -->
+			<!-- TAB 2: PANEL (Đặt height cố định để Preview không Timeout) -->
+			<!-- ========================================================== -->
+			<lv_tabview-tab
+				text=" Panel"
+				scrollable="false"
+				style_layout="flex"
+				style_flex_flow="column"
+				style_pad_all="12"
+				style_pad_row="12"
+			>
+				<!-- 1. Khối chọn hướng xoay màn hình (Đặt height="114" thay vì content) -->
+				<lv_obj
+					width="100%"
+					height="114"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_row="12"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_label
+						text="Screen Orientation"
+						style_text_color="0xe8f2f8"
+					/>
+
+					<lv_obj
+						width="100%"
+						height="46"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="8"
+						style_layout="flex"
+						style_flex_flow="row"
+					>
+						<lv_button
+							name="btn_rot_0"
+							height="44"
+							style_flex_grow="1"
+							style_bg_color="0x54dfff"
+							style_bg_opa="255"
+							style_border_width="0"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="0°"
+								align="center"
+								style_text_color="0x07131d"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_rot_90"
+							height="44"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="90°"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_rot_180"
+							height="44"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="180°"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_rot_270"
+							height="44"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="270°"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+					</lv_obj>
+				</lv_obj>
+
+				<!-- 2. Khối thông số phần cứng & kết nối (Đặt height="330" thay vì content) -->
+				<lv_obj
+					width="100%"
+					height="330"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_row="8"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_label
+						text="Hardware Panel &amp; Connection Specs"
+						style_text_color="0x54dfff"
+					/>
+
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="Display Driver"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="ST7703 (MIPI-DSI)"
+							style_text_color="0xe8f2f8"
+						/>
+					</lv_obj>
+
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="Resolution"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="720 x 720 px (1:1)"
+							style_text_color="0xe8f2f8"
+						/>
+					</lv_obj>
+
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="Touch Controller"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="GT911 (0x5D / 0x14)"
+							style_text_color="0xe8f2f8"
+						/>
+					</lv_obj>
+
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="Connection"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="MIPI-DSI 2-Lane + I2C"
+							style_text_color="0x54dfff"
+						/>
+					</lv_obj>
+
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="I2C Clock"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="400 kHz (SDA:7 / SCL:8)"
+							style_text_color="0x75e3b0"
+						/>
+					</lv_obj>
+
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="Backlight / Reset"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="GPIO 6 (PWM) / GPIO 5"
+							style_text_color="0x75e3b0"
+						/>
+					</lv_obj>
+				</lv_obj>
+			</lv_tabview-tab>
+		</lv_tabview>
+		<event_cb callback="ui_theme_screen_loaded" trigger="screen_loaded" />
+	</view>
+</screen>

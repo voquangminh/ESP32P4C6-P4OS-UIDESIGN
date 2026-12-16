@@ -1,0 +1,548 @@
+<screen>
+	<styles>
+		<style name="about_btn_press" opa="180" />
+	</styles>
+
+	<view
+		scrollbar_mode="off"
+		scrollable="false"
+		style_bg_color="0x07131d"
+		style_bg_opa="255"
+		style_flex_flow="column"
+		style_layout="flex"
+		style_pad_all="10"
+		style_pad_row="10"
+		style_text_color="0xe8f2f8"
+	>
+		<remove_theme selector="main" />
+		<remove_theme selector="scrollbar" />
+
+		<!-- TABVIEW CHÍNH CỦA MÀN HÌNH SYSTEM INFO / ABOUT -->
+		<lv_tabview
+			name="about_tabview"
+			width="100%"
+			height="100%"
+			tab_bar_position="top"
+			style_bg_color="0x07131d"
+			style_bg_opa="255"
+			style_radius="20"
+			style_clip_corner="true"
+			style_border_color="0x263852"
+			style_border_width="1"
+		>
+			<lv_tabview-tab_bar
+				style_bg_color="0x0b1726"
+				style_bg_opa="255"
+				style_text_color="0x8ea4b8"
+			>
+				<style
+					selector="checked"
+					style_text_color="0x54dfff"
+					style_border_color="0x54dfff"
+					style_border_width="3"
+					style_border_side="bottom"
+				/>
+			</lv_tabview-tab_bar>
+
+			<!-- ========================================================== -->
+			<!-- TAB 1: SYSTEM (Tổng quan hệ thống & Tài nguyên bộ nhớ)    -->
+			<!-- ========================================================== -->
+			<lv_tabview-tab
+				text=" System"
+				scrollable="false"
+				style_layout="flex"
+				style_flex_flow="column"
+				style_pad_all="0"
+				style_pad_row="0"
+			>
+				<!-- 1. KHỐI ĐỊNH DANH THIẾT BỊ -->
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_column="14"
+					style_layout="flex"
+					style_flex_flow="row"
+					style_flex_cross_place="center"
+				>
+					<!-- Logo huy hiệu P4OS -->
+					<lv_obj
+						width="64"
+						height="64"
+						scrollable="false"
+						style_bg_color="0x0277b8"
+						style_bg_opa="255"
+						style_border_color="0x54dfff"
+						style_border_width="2"
+						style_radius="32"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							text="P4OS"
+							align="center"
+							style_text_color="0xffffff"
+						/>
+					</lv_obj>
+
+					<!-- Tên & Phiên bản hệ điều hành -->
+					<lv_obj
+						height="content"
+						scrollable="false"
+						style_flex_grow="1"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_row="4"
+						style_layout="flex"
+						style_flex_flow="column"
+					>
+						<lv_label
+							text="ESP32-P4C6"
+							style_text_color="0xe8f2f8"
+						/>
+						<lv_label
+							name="lbl_os_ver"
+							text="Firmware: P4OS v1.3.0 (Stable)"
+							style_text_color="0x54dfff"
+						/>
+						<lv_label
+							name="lbl_sys_uptime"
+							text="Uptime: 02d 14h 35m 12s"
+							style_text_color="0x75e3b0"
+						/>
+					</lv_obj>
+				</lv_obj>
+
+				<!-- 2. KHỐI TÀI NGUYÊN HỆ THỐNG (CPU / PSRAM / FLASH) -->
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_row="12"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_label
+						text="System Resources"
+						style_text_color="0x54dfff"
+					/>
+
+					<!-- Thanh 1: Internal SRAM -->
+					<lv_obj
+						width="100%"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_row="4"
+						style_layout="flex"
+						style_flex_flow="column"
+					>
+						<lv_obj
+							width="100%"
+							height="content"
+							scrollable="false"
+							style_bg_opa="0"
+							style_border_width="0"
+							style_pad_all="0"
+							style_layout="flex"
+							style_flex_flow="row"
+							style_flex_main_place="space_between"
+						>
+							<lv_label
+								text="Internal SRAM"
+								style_text_color="0x8ea4b8"
+							/>
+							<lv_label
+								name="lbl_sram_usage"
+								text="312 KB / 768 KB (41%)"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_obj>
+						<lv_bar
+							name="bar_sram"
+							width="100%"
+							height="8"
+							min_value="0"
+							max_value="100"
+							value="41"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_radius="4"
+						/>
+					</lv_obj>
+
+					<!-- Thanh 2: External PSRAM -->
+					<lv_obj
+						width="100%"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_row="4"
+						style_layout="flex"
+						style_flex_flow="column"
+					>
+						<lv_obj
+							width="100%"
+							height="content"
+							scrollable="false"
+							style_bg_opa="0"
+							style_border_width="0"
+							style_pad_all="0"
+							style_layout="flex"
+							style_flex_flow="row"
+							style_flex_main_place="space_between"
+						>
+							<lv_label
+								text="High-Speed PSRAM"
+								style_text_color="0x8ea4b8"
+							/>
+							<lv_label
+								name="lbl_psram_usage"
+								text="6.4 MB / 32.0 MB (20%)"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_obj>
+						<lv_bar
+							name="bar_psram"
+							width="100%"
+							height="8"
+							min_value="0"
+							max_value="100"
+							value="20"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_radius="4"
+						/>
+					</lv_obj>
+
+					<!-- Thanh 3: Flash Storage -->
+					<lv_obj
+						width="100%"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_row="4"
+						style_layout="flex"
+						style_flex_flow="column"
+					>
+						<lv_obj
+							width="100%"
+							height="content"
+							scrollable="false"
+							style_bg_opa="0"
+							style_border_width="0"
+							style_pad_all="0"
+							style_layout="flex"
+							style_flex_flow="row"
+							style_flex_main_place="space_between"
+						>
+							<lv_label
+								text="Flash Storage"
+								style_text_color="0x8ea4b8"
+							/>
+							<lv_label
+								name="lbl_flash_usage"
+								text="5.8 MB / 16.0 MB (36%)"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_obj>
+						<lv_bar
+							name="bar_flash"
+							width="100%"
+							height="8"
+							min_value="0"
+							max_value="100"
+							value="36"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_radius="4"
+						/>
+					</lv_obj>
+				</lv_obj>
+
+				<!-- 3. HÀNG NÚT HÀNH ĐỘNG (BO TRÒN RADIUS = 50) -->
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_column="12"
+					style_layout="flex"
+					style_flex_flow="row"
+				>
+					<lv_button
+						name="btn_check_update"
+						height="46"
+						style_flex_grow="1"
+						style_bg_color="0x54dfff"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<style name="about_btn_press" selector="pressed" />
+						<lv_label
+							text="Check Update"
+							align="center"
+							style_text_color="0x07131d"
+						/>
+					</lv_button>
+
+					<lv_button
+						name="btn_export_log"
+						height="46"
+						style_flex_grow="1"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_color="0x54dfff"
+						style_border_width="1"
+						style_radius="50"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<style name="about_btn_press" selector="pressed" />
+						<lv_label
+							text="System Diagnostics"
+							align="center"
+							style_text_color="0x54dfff"
+						/>
+					</lv_button>
+				</lv_obj>
+			</lv_tabview-tab>
+
+			<!-- ========================================================== -->
+			<!-- TAB 2: HARDWARE (Thông số phần cứng chi tiết)              -->
+			<!-- ========================================================== -->
+			<lv_tabview-tab
+				text=" Hardware"
+				scrollable="false"
+				style_layout="flex"
+				style_flex_flow="column"
+				style_pad_all="12"
+				style_pad_row="12"
+			>
+				<!-- Bảng thông số phần cứng (Căn giữa chiều dọc tuyệt đối) -->
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_row="8"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_label
+						text="Hardware and Firmware Specifications"
+						style_text_color="0x54dfff"
+					/>
+
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="Main Processor"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="ESP32-P4 Dual RISC-V 360MHz"
+							style_text_color="0xe8f2f8"
+						/>
+					</lv_obj>
+
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="Wireless Co-MCU"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="ESP32-C6 (Wi-Fi 6 + BLE 5)"
+							style_text_color="0x54dfff"
+						/>
+					</lv_obj>
+
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="Board Revision"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="ESP32-P4C6 V1.3"
+							style_text_color="0xe8f2f8"
+						/>
+					</lv_obj>
+
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="Wi-Fi MAC Address"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							name="lbl_sys_mac"
+							align="right_mid"
+							text="82:F1:B2:D1:FC:D7"
+							style_text_color="0x75e3b0"
+						/>
+					</lv_obj>
+
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="Graphics Engine"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="LVGL v9.5 (PPA Accelerated)"
+							style_text_color="0xe8f2f8"
+						/>
+					</lv_obj>
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="Audio and Camera"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="ES8311 I2S + MIPI CSI"
+							style_text_color="0xffc16e"
+						/>
+					</lv_obj>
+				</lv_obj>
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_layout="flex"
+					style_flex_flow="row"
+				>
+					<lv_button
+						name="btn_factory_reset"
+						height="46"
+						style_flex_grow="1"
+						style_bg_color="0xf07178"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+
+						<lv_label
+							text="Factory Reset Settings"
+							align="center"
+							style_text_color="0x07131d"
+						/>
+					</lv_button>
+				</lv_obj>
+			</lv_tabview-tab>
+		</lv_tabview>
+		<event_cb callback="ui_theme_screen_loaded" trigger="screen_loaded" />
+	</view>
+</screen>

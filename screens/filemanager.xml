@@ -1,0 +1,652 @@
+<screen>
+	<styles>
+		<style name="file_btn_press" opa="180" />
+	</styles>
+
+	<view
+		scrollbar_mode="off"
+		scrollable="false"
+		style_bg_color="0x07131d"
+		style_bg_opa="255"
+		style_flex_flow="column"
+		style_layout="flex"
+		style_pad_all="10"
+		style_pad_row="10"
+		style_text_color="0xe8f2f8"
+	>
+		<remove_theme selector="main" />
+		<remove_theme selector="scrollbar" />
+
+		<!-- TABVIEW CHÍNH CỦA MÀN HÌNH FILE MANAGER / SD CARD -->
+		<lv_tabview
+			name="files_tabview"
+			width="100%"
+			height="100%"
+			tab_bar_position="top"
+			style_bg_color="0x07131d"
+			style_bg_opa="255"
+			style_radius="20"
+			style_clip_corner="true"
+			style_border_color="0x263852"
+			style_border_width="1"
+		>
+			<lv_tabview-tab_bar
+				style_bg_color="0x0b1726"
+				style_bg_opa="255"
+				style_text_color="0x8ea4b8"
+			>
+				<style
+					selector="checked"
+					style_text_color="0x54dfff"
+					style_border_color="0x54dfff"
+					style_border_width="3"
+					style_border_side="bottom"
+				/>
+			</lv_tabview-tab_bar>
+
+			<!-- ========================================================== -->
+			<!-- TAB 1: BROWSER (Trình duyệt thư mục & tệp tin trên SD Card)-->
+			<!-- ========================================================== -->
+			<lv_tabview-tab
+				text=" Browser"
+				scrollable="false"
+				style_layout="flex"
+				style_flex_flow="column"
+				style_pad_all="10"
+				style_pad_row="10"
+			>
+				<!-- 1. THANH ĐƯỜNG DẪN & NÚT LÊN THƯ MỤC CHA -->
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_top="8"
+					style_pad_bottom="8"
+					style_pad_left="10"
+					style_pad_right="10"
+					style_pad_column="10"
+					style_layout="flex"
+					style_flex_flow="row"
+					style_flex_cross_place="center"
+				>
+					<!-- Nút Up (Quay lại thư mục trước) -->
+					<lv_button
+						name="btn_sd_up"
+						width="74"
+						height="34"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_color="0x263852"
+						style_border_width="1"
+						style_radius="50"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<style name="file_btn_press" selector="pressed" />
+						<lv_label
+							text=" Up"
+							align="center"
+							style_text_color="0xe8f2f8"
+						/>
+					</lv_button>
+
+					<!-- Thanh hiển thị đường dẫn hiện tại -->
+					<lv_obj
+						height="34"
+						style_flex_grow="1"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="14"
+						style_pad_right="14"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							name="lbl_sd_path"
+							width="100%"
+							align="left_mid"
+							long_mode="dots"
+							text="/sdcard"
+							style_text_color="0x54dfff"
+						/>
+					</lv_obj>
+
+					<!-- Nút Refresh -->
+					<lv_button
+						name="btn_sd_refresh"
+						width="40"
+						height="34"
+						style_bg_color="0x54dfff"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<style name="file_btn_press" selector="pressed" />
+						<lv_label
+							text=""
+							align="center"
+							style_text_color="0x07131d"
+						/>
+					</lv_button>
+				</lv_obj>
+
+				<!-- 2. DANH SÁCH THƯ MỤC & TỆP TIN TRÊN THẺ NHỚ -->
+				<lv_obj
+					name="list_sd_files"
+					width="100%"
+					style_flex_grow="1"
+					scrollable="true"
+					scrollbar_mode="auto"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="10"
+					style_pad_row="6"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<!-- Thư mục 1: DCIM -->
+					<lv_button
+						name="item_dir_dcim"
+						width="100%"
+						height="52"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_color="0x263852"
+						style_border_width="1"
+						style_radius="50"
+						style_pad_left="12"
+						style_pad_right="14"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<style name="file_btn_press" selector="pressed" />
+						<lv_label
+							align="left_mid"
+							text="   DCIM"
+							style_text_color="0xffc16e"
+						/>
+						<lv_label
+							align="right_mid"
+							text="24 items  "
+							style_text_color="0x8ea4b8"
+						/>
+					</lv_button>
+
+					<!-- Thư mục 2: CSI_Captures -->
+					<lv_button
+						name="item_dir_csi"
+						width="100%"
+						height="52"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_color="0x263852"
+						style_border_width="1"
+						style_radius="50"
+						style_pad_left="12"
+						style_pad_right="14"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<style name="file_btn_press" selector="pressed" />
+						<lv_label
+							align="left_mid"
+							text="   CSI_Captures"
+							style_text_color="0xffc16e"
+						/>
+						<lv_label
+							align="right_mid"
+							text="18 items  "
+							style_text_color="0x8ea4b8"
+						/>
+					</lv_button>
+
+					<!-- Thư mục 3: Recordings -->
+					<lv_button
+						name="item_dir_audio"
+						width="100%"
+						height="52"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_color="0x263852"
+						style_border_width="1"
+						style_radius="50"
+						style_pad_left="12"
+						style_pad_right="14"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<style name="file_btn_press" selector="pressed" />
+						<lv_label
+							align="left_mid"
+							text="   Recordings"
+							style_text_color="0xffc16e"
+						/>
+						<lv_label
+							align="right_mid"
+							text="6 items  "
+							style_text_color="0x8ea4b8"
+						/>
+					</lv_button>
+
+					<!-- Tệp 1: Hình ảnh JPG -->
+					<lv_button
+						name="item_file_img"
+						width="100%"
+						height="52"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_color="0x54dfff"
+						style_border_width="1"
+						style_radius="50"
+						style_pad_left="12"
+						style_pad_right="14"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<style name="file_btn_press" selector="pressed" />
+						<lv_label
+							align="left_mid"
+							text="   IMG_20261212_01.jpg"
+							style_text_color="0x54dfff"
+						/>
+						<lv_label
+							align="right_mid"
+							text="1.42 MB"
+							style_text_color="0xe8f2f8"
+						/>
+					</lv_button>
+
+					<!-- Tệp 2: Âm thanh WAV -->
+					<lv_button
+						name="item_file_wav"
+						width="100%"
+						height="52"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_color="0x263852"
+						style_border_width="1"
+						style_radius="50"
+						style_pad_left="12"
+						style_pad_right="14"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<style name="file_btn_press" selector="pressed" />
+						<lv_label
+							align="left_mid"
+							text="   voice_memo_04.wav"
+							style_text_color="0xb49aff"
+						/>
+						<lv_label
+							align="right_mid"
+							text="840 KB"
+							style_text_color="0x8ea4b8"
+						/>
+					</lv_button>
+
+					<!-- Tệp 3: Dữ liệu CSI CSV -->
+					<lv_button
+						name="item_file_csv"
+						width="100%"
+						height="52"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_color="0x263852"
+						style_border_width="1"
+						style_radius="50"
+						style_pad_left="12"
+						style_pad_right="14"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<style name="file_btn_press" selector="pressed" />
+						<lv_label
+							align="left_mid"
+							text="   wificsi_breath_log.csv"
+							style_text_color="0x75e3b0"
+						/>
+						<lv_label
+							align="right_mid"
+							text="312 KB"
+							style_text_color="0x8ea4b8"
+						/>
+					</lv_button>
+				</lv_obj>
+
+				<!-- 3. THANH CÔNG CỤ TÁC VỤ DƯỚI CÙNG (BO TRÒN RADIUS = 50) -->
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="50"
+					style_pad_all="10"
+					style_pad_column="10"
+					style_layout="flex"
+					style_flex_flow="row"
+				>
+					<lv_button
+						name="btn_sd_new_folder"
+						height="42"
+						style_flex_grow="1"
+						style_bg_color="0x54dfff"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<style name="file_btn_press" selector="pressed" />
+						<lv_label
+							text=" New Folder"
+							align="center"
+							style_text_color="0x07131d"
+						/>
+					</lv_button>
+
+					<lv_button
+						name="btn_sd_open"
+						height="42"
+						style_flex_grow="1"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_color="0x54dfff"
+						style_border_width="1"
+						style_radius="50"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<style name="file_btn_press" selector="pressed" />
+						<lv_label
+							text="Open / View"
+							align="center"
+							style_text_color="0x54dfff"
+						/>
+					</lv_button>
+
+					<lv_button
+						name="btn_sd_delete"
+						height="42"
+						style_flex_grow="1"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_color="0xf07178"
+						style_border_width="1"
+						style_radius="50"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<style name="file_btn_press" selector="pressed" />
+						<lv_label
+							text="Delete"
+							align="center"
+							style_text_color="0xf07178"
+						/>
+					</lv_button>
+				</lv_obj>
+			</lv_tabview-tab>
+
+			<!-- ========================================================== -->
+			<!-- TAB 2: STORAGE (Dung lượng thẻ nhớ TF Card & SDMMC 4-bit)  -->
+			<!-- ========================================================== -->
+			<lv_tabview-tab
+				text=" Storage"
+				scrollable="false"
+				style_layout="flex"
+				style_flex_flow="column"
+				style_pad_all="12"
+				style_pad_row="12"
+			>
+				<!-- 1. Tổng quan dung lượng thẻ nhớ -->
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="50"
+					style_pad_all="14"
+					style_pad_row="12"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_obj
+						width="100%"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_layout="flex"
+						style_flex_flow="row"
+						style_flex_main_place="space_between"
+					>
+						<lv_label
+							text="TF / MicroSD Card (FAT32)"
+							style_text_color="0x54dfff"
+						/>
+						<lv_label
+							name="lbl_sd_mount"
+							text="Mounted (4-bit)"
+							style_text_color="0x75e3b0"
+						/>
+					</lv_obj>
+					<lv_bar
+						name="bar_sd_total"
+						width="100%"
+						height="14"
+						min_value="0"
+						max_value="100"
+						value="36"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_radius="7"
+					/>
+					<lv_obj
+						width="100%"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_layout="flex"
+						style_flex_flow="row"
+						style_flex_main_place="space_between"
+					>
+						<lv_label
+							name="lbl_sd_used"
+							text="Used: 11.4 GB (36%)"
+							style_text_color="0xe8f2f8"
+						/>
+						<lv_label
+							name="lbl_sd_free"
+							text="Free: 20.6 GB / 32.0 GB"
+							style_text_color="0x8ea4b8"
+						/>
+					</lv_obj>
+				</lv_obj>
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_row="8"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_label
+						text="Storage Breakdown - Bus"
+						style_text_color="0x54dfff"
+					/>
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="Photos and Video (/DCIM)"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="8.2 GB (24 files)"
+							style_text_color="0x54dfff"
+						/>
+					</lv_obj>
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="Audio Recordings"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="2.1 GB (6 files)"
+							style_text_color="0xb49aff"
+						/>
+					</lv_obj>
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="Wi-Fi CSI Logs and Data"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="1.1 GB (18 files)"
+							style_text_color="0x75e3b0"
+						/>
+					</lv_obj>
+					<lv_obj
+						width="100%"
+						height="38"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="SDMMC Interface"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="40 MHz High-Speed (Pads 67-72)"
+							style_text_color="0xffc16e"
+						/>
+					</lv_obj>
+				</lv_obj>
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="50"
+					style_pad_all="14"
+					style_pad_column="12"
+					style_layout="flex"
+					style_flex_flow="row"
+				>
+					<lv_button
+						name="btn_sd_eject"
+						height="46"
+						style_flex_grow="1"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_color="0x54dfff"
+						style_border_width="1"
+						style_radius="50"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+
+						<lv_label
+							text="Safe Eject SD"
+							align="center"
+							style_text_color="0x54dfff"
+						/>
+					</lv_button>
+					<lv_button
+						name="btn_sd_format"
+						height="46"
+						style_flex_grow="1"
+						style_bg_color="0xf07178"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="50"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+
+						<lv_label
+							text="Format SD Card"
+							align="center"
+							style_text_color="0x07131d"
+						/>
+					</lv_button>
+				</lv_obj>
+			</lv_tabview-tab>
+		</lv_tabview>
+		<event_cb callback="ui_theme_screen_loaded" trigger="screen_loaded" />
+	</view>
+</screen>

@@ -1,0 +1,77 @@
+<component>
+	<api>
+		<prop name="t_left" type="string" default="IO" />
+		<prop name="t_right" type="string" default="IO" />
+		<prop name="c_left" type="color" default="0x8ea4b8" />
+		<prop name="c_right" type="color" default="0x8ea4b8" />
+		<prop name="n_left" type="string" default="pinlabel_l" />
+		<prop name="n_right" type="string" default="pinlabel_r" />
+		<prop name="bl" type="color" default="0x263852" />
+		<prop name="br" type="color" default="0x263852" />
+		<prop name="sl" type="color" default="0x263852" />
+		<prop name="sr" type="color" default="0x263852" />
+	</api>
+
+	<view
+		width="100%"
+		style_flex_grow="1"
+		scrollable="false"
+		style_bg_opa="0"
+		style_border_width="0"
+		style_pad_all="0"
+		style_pad_column="2"
+		style_layout="flex"
+		style_flex_flow="row"
+	>
+		<remove_theme selector="main" />
+		<!-- Ô bên trái -->
+		<lv_obj
+			name="$n_left"
+			height="100%"
+			style_flex_grow="1"
+			scrollable="false"
+			style_bg_color="0x0b1726"
+			style_bg_opa="255"
+			style_border_color="$bl"
+			style_border_width="1"
+			style_shadow_color="$sl"
+			style_shadow_width="0"
+			style_shadow_spread="0"
+			style_shadow_opa="0"
+			style_radius="3"
+			style_pad_all="0"
+		>
+			<remove_theme selector="main" />
+			<lv_label
+				text="$t_left"
+				align="center"
+				style_text_color="$c_left"
+			/>
+		</lv_obj>
+
+		<!-- Ô bên phải -->
+		<lv_obj
+			name="$n_right"
+			height="100%"
+			style_flex_grow="1"
+			scrollable="false"
+			style_bg_color="0x0b1726"
+			style_bg_opa="255"
+			style_border_color="$br"
+			style_border_width="1"
+			style_shadow_color="$sr"
+			style_shadow_width="0"
+			style_shadow_spread="0"
+			style_shadow_opa="0"
+			style_radius="3"
+			style_pad_all="0"
+		>
+			<remove_theme selector="main" />
+			<lv_label
+				text="$t_right"
+				align="center"
+				style_text_color="$c_right"
+			/>
+		</lv_obj>
+	</view>
+</component>

@@ -1,0 +1,12 @@
+# ESP-IDF build output and generated config
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/*.log
+firmware/managed_components/
+
+# Bundled OpenCode binaries (not project source)
+npm-global/
+
+# Editor workspace state
+.theia/

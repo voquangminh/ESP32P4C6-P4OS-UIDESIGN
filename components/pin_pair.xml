@@ -1,0 +1,46 @@
+<component>
+	<api>
+		<prop name="c_left" type="color" default="0xe2d6a4" />
+		<prop name="c_right" type="color" default="0xe2d6a4" />
+		<prop name="n_left" type="string" default="pinpair_l" />
+		<prop name="n_right" type="string" default="pinpair_r" />
+	</api>
+
+	<view
+		width="100%"
+		style_flex_grow="1"
+		scrollable="false"
+		style_bg_opa="0"
+		style_border_width="0"
+		style_pad_all="0"
+		style_pad_column="3"
+		style_layout="flex"
+		style_flex_flow="row"
+	>
+		<remove_theme selector="main" />
+		<lv_obj
+			name="$n_left"
+			height="100%"
+			style_flex_grow="1"
+			style_bg_color="$c_left"
+			style_bg_opa="255"
+			style_border_color="0x697a6c"
+			style_border_width="1"
+			style_radius="2"
+		>
+			<remove_theme selector="main" />
+		</lv_obj>
+		<lv_obj
+			name="$n_right"
+			height="100%"
+			style_flex_grow="1"
+			style_bg_color="$c_right"
+			style_bg_opa="255"
+			style_border_color="0x697a6c"
+			style_border_width="1"
+			style_radius="2"
+		>
+			<remove_theme selector="main" />
+		</lv_obj>
+	</view>
+</component>

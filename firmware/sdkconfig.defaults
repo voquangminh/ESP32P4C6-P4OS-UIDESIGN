@@ -1,0 +1,45 @@
+# Defaults for the custom ESP32-P4 + ESP32-C6 board (720x720 MIPI-DSI).
+# Target is normally selected with `idf.py set-target esp32p4`.
+
+# --- Flash / PSRAM ---------------------------------------------------------
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_HEX=y
+CONFIG_SPIRAM_SPEED_200M=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_SPIRAM_USE_MALLOC=y
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+
+# --- FreeRTOS / compiler ---------------------------------------------------
+CONFIG_FREERTOS_HZ=1000
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+
+# --- LVGL v9 ---------------------------------------------------------------
+CONFIG_LV_COLOR_DEPTH_16=y
+CONFIG_LV_USE_OBJ_NAME=y
+CONFIG_LV_USE_LOG=y
+CONFIG_LV_LOG_LEVEL_INFO=y
+# LVGL 9.6 always builds the XML module; littlefs FS driver inside LVGL
+# needs lfs.h from the littlefs component, so keep it off unless the
+# runtime-XML path is enabled (then also add the component dependency).
+CONFIG_LV_USE_FS_LITTLEFS=n
+CONFIG_LV_FS_LITTLEFS_LETTER=65
+CONFIG_LV_USE_CLIB_MALLOC=y
+CONFIG_LV_USE_CLIB_STRING=y
+CONFIG_LV_USE_CLIB_SPRINTF=y
+CONFIG_LV_MEM_SIZE=262144
+
+# --- Board drivers: demo fallbacks by default ------------------------------
+# Flip these to y once the exact panel/touch/audio wiring is validated on
+# hardware (see main/Kconfig.projbuild and main/board_config.h).
+CONFIG_BSP_REAL_DISPLAY=n
+CONFIG_BSP_REAL_TOUCH=n
+CONFIG_BSP_REAL_AUDIO=n
+CONFIG_BSP_REAL_SDMMC=n
+CONFIG_BSP_WIFI_C6_HOSTED=n
+CONFIG_BSP_REAL_CAMERA=n
+CONFIG_BSP_REAL_BATTERY_ADC=n
+CONFIG_UI_RUNTIME_XML=n

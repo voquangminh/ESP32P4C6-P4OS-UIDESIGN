@@ -1,0 +1,69 @@
+<component>
+	<styles>
+		<style name="tile_press" opa="180" />
+	</styles>
+
+	<api>
+		<prop name="app_id" type="string" default="app_item" />
+		<prop name="icon" type="string" default="APP" />
+		<prop name="title" type="string" default="App" />
+		<prop name="col" type="color" default="0x54dfff" />
+	</api>
+
+	<view
+		name="$app_id"
+		width="138"
+		height="138"
+		scrollable="false"
+		style_bg_color="0x0b1726"
+		style_bg_opa="255"
+		style_border_color="0x263852"
+		style_border_width="1"
+		style_radius="50"
+		style_pad_all="0"
+	>
+		<remove_theme selector="main" />
+		<remove_theme selector="pressed" />
+		<style name="tile_press" selector="pressed" />
+
+		<!-- Cụm Icon + Label gom gọn lại sát nhau và khóa ngay chính tâm nút -->
+		<lv_obj
+			width="100%"
+			height="content"
+			align="center"
+			scrollable="false"
+			style_bg_opa="0"
+			style_border_width="0"
+			style_pad_all="0"
+			style_pad_row="8"
+			style_layout="flex"
+			style_flex_flow="column"
+			style_flex_cross_place="center"
+		>
+			<remove_theme selector="main" />
+
+			<!-- Vòng tròn chứa Icon -->
+			<lv_obj
+				width="56"
+				height="56"
+				scrollable="false"
+				style_bg_color="0x14212e"
+				style_bg_opa="255"
+				style_border_color="$col"
+				style_border_width="2"
+				style_radius="50"
+			>
+				<remove_theme selector="main" />
+				<lv_label text="$icon" align="center" style_text_color="$col" />
+			</lv_obj>
+
+			<!-- Tên ứng dụng nằm sát ngay dưới vòng tròn icon -->
+			<lv_label
+				width="100%"
+				text="$title"
+				style_text_align="center"
+				style_text_color="0xe8f2f8"
+			/>
+		</lv_obj>
+	</view>
+</component>

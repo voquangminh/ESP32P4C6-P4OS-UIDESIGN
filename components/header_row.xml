@@ -1,0 +1,74 @@
+<component>
+	<styles>
+		<style name="header_btn_press" opa="180" />
+	</styles>
+
+	<api>
+		<prop name="p1" type="string" default="1: IO" />
+		<prop name="p2" type="string" default="2: IO" />
+		<prop name="c1" type="color" default="0xe8f2f8" />
+		<prop name="c2" type="color" default="0xe8f2f8" />
+		<prop name="desc1" type="string" default="GPIO Pin" />
+		<prop name="desc2" type="string" default="GPIO Pin" />
+	</api>
+
+	<view
+		width="content"
+		height="24"
+		scrollable="false"
+		style_bg_opa="0"
+		style_border_width="0"
+		style_pad_all="0"
+		style_pad_column="4"
+		style_layout="flex"
+		style_flex_flow="row"
+	>
+		<remove_theme selector="main" />
+
+		<lv_button
+			name="$desc1"
+			width="68"
+			height="100%"
+			style_bg_color="0x14212e"
+			style_bg_opa="255"
+			style_border_color="0x263852"
+			style_border_width="1"
+			style_radius="5"
+			style_pad_all="0"
+		>
+			<remove_theme selector="main" />
+			<remove_theme selector="pressed" />
+			<style name="header_btn_press" selector="pressed" />
+			<event_cb callback="header_pin_clicked_event" trigger="clicked" />
+			<lv_label
+				text="$p1"
+				align="center"
+				style_text_align="center"
+				style_text_color="$c1"
+			/>
+		</lv_button>
+
+		<lv_button
+			name="$desc2"
+			width="68"
+			height="100%"
+			style_bg_color="0x14212e"
+			style_bg_opa="255"
+			style_border_color="0x263852"
+			style_border_width="1"
+			style_radius="5"
+			style_pad_all="0"
+		>
+			<remove_theme selector="main" />
+			<remove_theme selector="pressed" />
+			<style name="header_btn_press" selector="pressed" />
+			<event_cb callback="header_pin_clicked_event" trigger="clicked" />
+			<lv_label
+				text="$p2"
+				align="center"
+				style_text_align="center"
+				style_text_color="$c2"
+			/>
+		</lv_button>
+	</view>
+</component>

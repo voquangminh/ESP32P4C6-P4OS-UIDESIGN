@@ -1,0 +1,642 @@
+<screen>
+	<styles>
+		<style name="cam_btn_press" opa="180" />
+	</styles>
+
+	<view
+		scrollbar_mode="off"
+		scrollable="false"
+		style_bg_color="0x07131d"
+		style_bg_opa="255"
+		style_flex_flow="column"
+		style_layout="flex"
+		style_pad_all="10"
+		style_pad_row="10"
+		style_text_color="0xe8f2f8"
+	>
+		<remove_theme selector="main" />
+		<remove_theme selector="scrollbar" />
+
+		<!-- TABVIEW CHÍNH CỦA MÀN HÌNH CAMERA MIPI-CSI -->
+		<lv_tabview
+			name="camera_tabview"
+			width="100%"
+			height="100%"
+			tab_bar_position="top"
+			style_bg_color="0x07131d"
+			style_bg_opa="255"
+			style_radius="14"
+			style_clip_corner="true"
+			style_border_color="0x263852"
+			style_border_width="1"
+		>
+			<lv_tabview-tab_bar
+				style_bg_color="0x0b1726"
+				style_bg_opa="255"
+				style_text_color="0x8ea4b8"
+			>
+				<style
+					selector="checked"
+					style_text_color="0x54dfff"
+					style_border_color="0x54dfff"
+					style_border_width="3"
+					style_border_side="bottom"
+				/>
+			</lv_tabview-tab_bar>
+
+			<!-- ========================================================== -->
+			<!-- TAB 1: CAMERA VIEWFINDER (Khung ngắm + Lưới + Nút chụp)    -->
+			<!-- ========================================================== -->
+			<lv_tabview-tab
+				text=" Camera"
+				scrollable="false"
+				style_layout="flex"
+				style_flex_flow="column"
+				style_pad_all="10"
+				style_pad_row="10"
+			>
+				<!-- 1. KHUNG NGẮM CAMERA TRỰC TIẾP (Nơi code C đổ frame MIPI-CSI vào) -->
+				<lv_obj
+					name="camera_preview_box"
+					width="100%"
+					style_flex_grow="1"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="2"
+					style_radius="14"
+					style_clip_corner="true"
+					style_pad_all="0"
+				>
+					<remove_theme selector="main" />
+
+					<!-- Lưới căn bố cục 3x3 (Rule of Thirds) -->
+					<lv_obj
+						name="cam_grid_layer"
+						width="100%"
+						height="100%"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+					>
+						<remove_theme selector="main" />
+						<!-- 2 đường dọc chia 3 -->
+						<lv_obj
+							width="1"
+							height="100%"
+							x="33%"
+							align="top_left"
+							style_bg_color="0x263852"
+							style_bg_opa="140"
+							style_border_width="0"
+						>
+							<remove_theme selector="main" />
+						</lv_obj>
+						<lv_obj
+							width="1"
+							height="100%"
+							x="66%"
+							align="top_left"
+							style_bg_color="0x263852"
+							style_bg_opa="140"
+							style_border_width="0"
+						>
+							<remove_theme selector="main" />
+						</lv_obj>
+						<!-- 2 đường ngang chia 3 -->
+						<lv_obj
+							width="100%"
+							height="1"
+							y="33%"
+							align="top_left"
+							style_bg_color="0x263852"
+							style_bg_opa="140"
+							style_border_width="0"
+						>
+							<remove_theme selector="main" />
+						</lv_obj>
+						<lv_obj
+							width="100%"
+							height="1"
+							y="66%"
+							align="top_left"
+							style_bg_color="0x263852"
+							style_bg_opa="140"
+							style_border_width="0"
+						>
+							<remove_theme selector="main" />
+						</lv_obj>
+					</lv_obj>
+
+					<!-- Khung lấy nét trung tâm (Focus Reticle) -->
+					<lv_obj
+						name="cam_focus_box"
+						width="96"
+						height="96"
+						align="center"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_color="0x54dfff"
+						style_border_width="1"
+						style_radius="12"
+					>
+						<remove_theme selector="main" />
+						<!-- Tâm chữ thập nhỏ -->
+						<lv_obj
+							width="14"
+							height="1"
+							align="center"
+							style_bg_color="0x54dfff"
+							style_bg_opa="255"
+							style_border_width="0"
+						>
+							<remove_theme selector="main" />
+						</lv_obj>
+						<lv_obj
+							width="1"
+							height="14"
+							align="center"
+							style_bg_color="0x54dfff"
+							style_bg_opa="255"
+							style_border_width="0"
+						>
+							<remove_theme selector="main" />
+						</lv_obj>
+					</lv_obj>
+
+					<!-- Nhãn chờ luồng hình ảnh (Ẩn đi khi stream camera thật chạy) -->
+					<lv_label
+						name="lbl_cam_placeholder"
+						y="68"
+						align="center"
+						text="MIPI-CSI 2-Lane Stream Ready"
+						style_text_color="0x8ea4b8"
+					/>
+
+					<!-- Badge góc trên trái: Trạng thái LIVE / FPS -->
+					<lv_obj
+						x="12"
+						y="12"
+						align="top_left"
+						width="content"
+						height="28"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="220"
+						style_border_color="0x263852"
+						style_border_width="1"
+						style_radius="50"
+						style_pad_left="10"
+						style_pad_right="10"
+						style_pad_column="6"
+						style_layout="flex"
+						style_flex_flow="row"
+						style_flex_cross_place="center"
+					>
+						<remove_theme selector="main" />
+						<lv_obj
+							name="cam_live_dot"
+							width="8"
+							height="8"
+							scrollable="false"
+							style_bg_color="0x75e3b0"
+							style_bg_opa="255"
+							style_border_width="0"
+							style_radius="4"
+						>
+							<remove_theme selector="main" />
+						</lv_obj>
+						<lv_label
+							name="lbl_cam_fps"
+							text="LIVE 30 FPS"
+							style_text_color="0x75e3b0"
+						/>
+					</lv_obj>
+
+					<!-- Badge góc trên phải: Cảm biến & Độ phân giải -->
+					<lv_obj
+						x="-12"
+						y="12"
+						align="top_right"
+						width="content"
+						height="28"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="220"
+						style_border_color="0x263852"
+						style_border_width="1"
+						style_radius="50"
+						style_pad_left="10"
+						style_pad_right="10"
+						style_layout="flex"
+						style_flex_flow="row"
+						style_flex_cross_place="center"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							name="lbl_cam_res_badge"
+							text="OV5647 - 720x720"
+							style_text_color="0x54dfff"
+						/>
+					</lv_obj>
+
+					<!-- Thanh Zoom nhanh (1.0x / 2.0x) ở đáy khung ngắm -->
+					<lv_obj
+						y="-10"
+						align="bottom_mid"
+						width="content"
+						height="content"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="220"
+						style_border_color="0x263852"
+						style_border_width="1"
+						style_radius="50"
+						style_pad_all="4"
+						style_pad_column="6"
+						style_layout="flex"
+						style_flex_flow="row"
+					>
+						<remove_theme selector="main" />
+						<lv_button
+							name="btn_zoom_1x"
+							width="46"
+							height="26"
+							style_bg_color="0x54dfff"
+							style_bg_opa="255"
+							style_border_width="0"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="1.0x"
+								align="center"
+								style_text_color="0x07131d"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_zoom_2x"
+							width="46"
+							height="26"
+							style_bg_opa="0"
+							style_border_width="0"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="2.0x"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+					</lv_obj>
+				</lv_obj>
+
+				<!-- 2. THANH ĐIỀU KHIỂN CHỤP ẢNH DƯỚI CÙNG (Tất cả nút radius="50") -->
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_top="10"
+					style_pad_bottom="10"
+					style_pad_left="18"
+					style_pad_right="18"
+					style_layout="flex"
+					style_flex_flow="row"
+					style_flex_main_place="space_between"
+					style_flex_cross_place="center"
+				>
+					<!-- Nút Trái: Xem ảnh vừa chụp (Gallery) -->
+					<lv_button
+						name="btn_cam_gallery"
+						width="115"
+						height="44"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_color="0x263852"
+						style_border_width="1"
+						style_radius="50"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<style name="cam_btn_press" selector="pressed" />
+						<lv_label
+							text=" Gallery"
+							align="center"
+							style_text_color="0xe8f2f8"
+						/>
+					</lv_button>
+
+					<!-- Nút Giữa: Nút Chụp ảnh lớn (Shutter) -->
+					<lv_button
+						name="btn_cam_shutter"
+						width="64"
+						height="64"
+						style_bg_color="0x54dfff"
+						style_bg_opa="255"
+						style_border_color="0xffffff"
+						style_border_width="3"
+						style_radius="50"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<style name="cam_btn_press" selector="pressed" />
+						<lv_label
+							text=""
+							align="center"
+							style_text_color="0x07131d"
+						/>
+					</lv_button>
+
+					<!-- Nút Phải: Chuyển chế độ Photo / Video -->
+					<lv_button
+						name="btn_cam_mode"
+						width="115"
+						height="44"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_color="0x54dfff"
+						style_border_width="1"
+						style_radius="50"
+					>
+						<remove_theme selector="main" />
+						<remove_theme selector="pressed" />
+						<style name="cam_btn_press" selector="pressed" />
+						<lv_label
+							name="lbl_cam_mode"
+							text=" Video"
+							align="center"
+							style_text_color="0x54dfff"
+						/>
+					</lv_button>
+				</lv_obj>
+			</lv_tabview-tab>
+
+			<!-- ========================================================== -->
+			<!-- TAB 2: SENSOR SETTINGS (Độ phân giải, Lưới & Lưu trữ TF)   -->
+			<!-- ========================================================== -->
+			<lv_tabview-tab
+				text=" Sensor"
+				scrollable="false"
+				style_layout="flex"
+				style_flex_flow="column"
+				style_pad_all="12"
+				style_pad_row="12"
+			>
+				<!-- 1. Chọn độ phân giải (Resolution) -->
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_row="12"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_label
+						text="Capture Resolution"
+						style_text_color="0xe8f2f8"
+					/>
+
+					<lv_obj
+						width="100%"
+						height="content"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+						style_pad_column="8"
+						style_layout="flex"
+						style_flex_flow="row"
+					>
+						<lv_button
+							name="btn_res_720"
+							height="44"
+							style_flex_grow="1"
+							style_bg_color="0x54dfff"
+							style_bg_opa="255"
+							style_border_width="0"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="720 x 720"
+								align="center"
+								style_text_color="0x07131d"
+							/>
+						</lv_button>
+
+						<lv_button
+							name="btn_res_hd"
+							height="44"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="1280 x 720"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+						<lv_button
+							name="btn_res_fhd"
+							height="44"
+							style_flex_grow="1"
+							style_bg_color="0x14212e"
+							style_bg_opa="255"
+							style_border_color="0x263852"
+							style_border_width="1"
+							style_radius="50"
+						>
+							<remove_theme selector="main" />
+							<lv_label
+								text="1920 x 1080"
+								align="center"
+								style_text_color="0xe8f2f8"
+							/>
+						</lv_button>
+					</lv_obj>
+				</lv_obj>
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_row="10"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_obj
+						width="100%"
+						height="32"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+					>
+						<lv_label
+							align="left_mid"
+							text="Rule of Thirds Grid"
+							style_text_color="0xe8f2f8"
+						/>
+						<lv_switch
+							name="sw_cam_grid"
+							align="right_mid"
+							width="52"
+							height="26"
+							checked="true"
+							style_bg_color="0x263852"
+							style_bg_opa="255"
+						/>
+					</lv_obj>
+					<lv_obj
+						width="100%"
+						height="1"
+						style_bg_color="0x263852"
+						style_border_width="0"
+					/>
+					<lv_obj
+						width="100%"
+						height="32"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+					>
+						<lv_label
+							align="left_mid"
+							text="Horizontal Mirror"
+							style_text_color="0xe8f2f8"
+						/>
+						<lv_switch
+							name="sw_cam_mirror"
+							align="right_mid"
+							width="52"
+							height="26"
+							checked="false"
+							style_bg_color="0x263852"
+							style_bg_opa="255"
+						/>
+					</lv_obj>
+					<lv_obj
+						width="100%"
+						height="1"
+						style_bg_color="0x263852"
+						style_border_width="0"
+					/>
+					<lv_obj
+						width="100%"
+						height="32"
+						scrollable="false"
+						style_bg_opa="0"
+						style_border_width="0"
+						style_pad_all="0"
+					>
+						<lv_label
+							align="left_mid"
+							text="Save to TF Card (/DCIM)"
+							style_text_color="0xe8f2f8"
+						/>
+						<lv_switch
+							name="sw_cam_sdcard"
+							align="right_mid"
+							width="52"
+							height="26"
+							checked="true"
+							style_bg_color="0x263852"
+							style_bg_opa="255"
+						/>
+					</lv_obj>
+				</lv_obj>
+				<lv_obj
+					width="100%"
+					height="content"
+					scrollable="false"
+					style_bg_color="0x0b1726"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="14"
+					style_pad_all="14"
+					style_pad_row="8"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_label
+						text="MIPI-CSI Hardware Status"
+						style_text_color="0x54dfff"
+					/>
+					<lv_obj
+						width="100%"
+						height="36"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="8"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="Camera Sensor"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="OV5647 (SCCB 0x36)"
+							style_text_color="0xe8f2f8"
+						/>
+					</lv_obj>
+					<lv_obj
+						width="100%"
+						height="36"
+						scrollable="false"
+						style_bg_color="0x14212e"
+						style_bg_opa="255"
+						style_border_width="0"
+						style_radius="8"
+						style_pad_left="16"
+						style_pad_right="16"
+					>
+						<remove_theme selector="main" />
+						<lv_label
+							align="left_mid"
+							text="Interface Bus"
+							style_text_color="0x8ea4b8"
+						/>
+						<lv_label
+							align="right_mid"
+							text="MIPI-CSI 2-Lane + ISP"
+							style_text_color="0x75e3b0"
+						/>
+					</lv_obj>
+				</lv_obj>
+			</lv_tabview-tab>
+		</lv_tabview>
+		<event_cb callback="ui_theme_screen_loaded" trigger="screen_loaded" />
+	</view>
+</screen>
