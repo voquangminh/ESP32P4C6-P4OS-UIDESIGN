@@ -30,6 +30,14 @@
 		<color name="c_btn_amber_l" value="0xd97706" />
 		<color name="c_btn_mint_l" value="0x059669" />
 	</consts>
+	<subjects>
+		<int name="eq_spk_bass_subj" value="60" min_value="0" max_value="100" />
+		<int name="eq_spk_mid_subj" value="50" min_value="0" max_value="100" />
+		<int name="eq_spk_treble_subj" value="40" min_value="0" max_value="100" />
+		<int name="eq_mic_bass_subj" value="50" min_value="0" max_value="100" />
+		<int name="eq_mic_mid_subj" value="55" min_value="0" max_value="100" />
+		<int name="eq_mic_treble_subj" value="45" min_value="0" max_value="100" />
+	</subjects>
 	<styles>
 		<style
 			name="panel"

@@ -1,6 +1,7 @@
 <screen>
 	<styles>
 		<style name="bat_btn_press" opa="180" />
+		<style name="battery_tab_checked" text_color="0x54dfff" border_color="0x54dfff" border_width="3" border_side="bottom" />
 	</styles>
 
 	<view
@@ -35,13 +36,7 @@
 				style_bg_opa="255"
 				style_text_color="0x8ea4b8"
 			>
-				<style
-					selector="checked"
-					style_text_color="0x54dfff"
-					style_border_color="0x54dfff"
-					style_border_width="3"
-					style_border_side="bottom"
-				/>
+				<style name="battery_tab_checked" selector="checked" />
 			</lv_tabview-tab_bar>
 
 			<!-- ========================================================== -->

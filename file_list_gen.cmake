@@ -1,0 +1,27 @@
+list(
+  APPEND
+  LV_EDITOR_PROJECT_SOURCES
+  ${CMAKE_CURRENT_LIST_DIR}/components/app_tile_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/header_row_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/heat_row_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/pad_h_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/pad_v_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/pin_label_pair_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/pin_pair_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/scope_pin_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/myuidesign_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/myuidesign.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/about_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/battery_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/bluetooth_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/calculator_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/camera_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/control_center_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/display_ui_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/filemanager_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/home_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/music_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/pinout_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/sound_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/weather_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/wifi_gen.c)

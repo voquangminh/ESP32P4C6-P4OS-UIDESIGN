@@ -16,6 +16,7 @@
 			bg_opa="255"
 			radius="8"
 		/>
+		<style name="sound_tab_checked" text_color="0x54dfff" border_color="0x54dfff" border_width="3" border_side="bottom" />
 	</styles>
 
 	<animations>
@@ -24,14 +25,6 @@
 			<animation prop="translate_x" target="eq_fallback_mic" start="0" end="-320" duration="1600" delay="400" easing="linear" />
 		</timeline>
 	</animations>
-	<subjects>
-		<int name="eq_spk_bass_subj" value="60" min_value="0" max_value="100" />
-		<int name="eq_spk_mid_subj" value="50" min_value="0" max_value="100" />
-		<int name="eq_spk_treble_subj" value="40" min_value="0" max_value="100" />
-		<int name="eq_mic_bass_subj" value="50" min_value="0" max_value="100" />
-		<int name="eq_mic_mid_subj" value="55" min_value="0" max_value="100" />
-		<int name="eq_mic_treble_subj" value="45" min_value="0" max_value="100" />
-	</subjects>
 	<view
 		scrollbar_mode="off"
 		scrollable="false"
@@ -64,13 +57,7 @@
 				style_bg_opa="255"
 				style_text_color="0x8ea4b8"
 			>
-				<style
-					selector="checked"
-					style_text_color="0x54dfff"
-					style_border_color="0x54dfff"
-					style_border_width="3"
-					style_border_side="bottom"
-				/>
+				<style name="sound_tab_checked" selector="checked" />
 			</lv_tabview-tab_bar>
 
 			<!-- ========================================================== -->
