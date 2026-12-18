@@ -1,6 +1,6 @@
 <screen>
 	<styles>
-		<style name="calc_btn_press" opa="180" />
+		<style name="calc_btn_press" opa="210" translate_y="2" />
 		<style name="calculator_tab_checked" text_color="0x54dfff" border_color="0x54dfff" border_width="3" border_side="bottom" />
 	</styles>
 
@@ -127,7 +127,7 @@
 							style_border_color="0xf07178"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="calc_btn_press" selector="pressed" />
@@ -148,7 +148,7 @@
 							style_border_color="0xffc16e"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="calc_btn_press" selector="pressed" />
@@ -169,7 +169,7 @@
 							style_border_color="0xffc16e"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="calc_btn_press" selector="pressed" />
@@ -190,7 +190,7 @@
 							style_border_color="0x54dfff"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="calc_btn_press" selector="pressed" />
@@ -225,7 +225,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="calc_btn_press" selector="pressed" />
@@ -246,7 +246,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="calc_btn_press" selector="pressed" />
@@ -267,7 +267,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="calc_btn_press" selector="pressed" />
@@ -288,7 +288,7 @@
 							style_border_color="0x54dfff"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="calc_btn_press" selector="pressed" />
@@ -323,7 +323,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="calc_btn_press" selector="pressed" />
@@ -344,7 +344,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="calc_btn_press" selector="pressed" />
@@ -365,7 +365,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="calc_btn_press" selector="pressed" />
@@ -386,7 +386,7 @@
 							style_border_color="0x54dfff"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="calc_btn_press" selector="pressed" />
@@ -421,7 +421,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="calc_btn_press" selector="pressed" />
@@ -442,7 +442,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="calc_btn_press" selector="pressed" />
@@ -463,7 +463,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="calc_btn_press" selector="pressed" />
@@ -484,7 +484,7 @@
 							style_border_color="0x54dfff"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="calc_btn_press" selector="pressed" />
@@ -517,7 +517,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
@@ -538,7 +538,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
@@ -559,7 +559,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
@@ -577,9 +577,9 @@
 							style_flex_grow="1"
 							style_bg_color="0x54dfff"
 							style_bg_opa="255"
-							style_border_width="0"
+							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120" style_border_color="0xffffff" style_border_opa="85">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
@@ -721,7 +721,7 @@
 							style_border_color="0x54dfff"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -741,7 +741,7 @@
 							style_border_color="0x54dfff"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -761,7 +761,7 @@
 							style_border_color="0x54dfff"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -781,7 +781,7 @@
 							style_border_color="0xffc16e"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -801,7 +801,7 @@
 							style_border_color="0xf07178"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -833,7 +833,7 @@
 							style_border_color="0x54dfff"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -853,7 +853,7 @@
 							style_border_color="0x54dfff"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -873,7 +873,7 @@
 							style_border_color="0x54dfff"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -893,7 +893,7 @@
 							style_border_color="0xffc16e"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -913,7 +913,7 @@
 							style_border_color="0xffc16e"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -945,7 +945,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -965,7 +965,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -985,7 +985,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -1005,7 +1005,7 @@
 							style_border_color="0x75e3b0"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -1025,7 +1025,7 @@
 							style_border_color="0x75e3b0"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -1057,7 +1057,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -1077,7 +1077,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -1097,7 +1097,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -1117,7 +1117,7 @@
 							style_border_color="0x75e3b0"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
@@ -1134,9 +1134,9 @@
 							style_flex_grow="1"
 							style_bg_color="0x54dfff"
 							style_bg_opa="255"
-							style_border_width="0"
+							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120" style_border_color="0xffffff" style_border_opa="85">
 							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label

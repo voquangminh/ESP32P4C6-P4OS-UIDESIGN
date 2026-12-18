@@ -1,6 +1,6 @@
 <component>
 	<styles>
-		<style name="scope_pin_press" opa="180" />
+		<style name="scope_pin_press" opa="210" translate_y="2" />
 	</styles>
 
 	<api>

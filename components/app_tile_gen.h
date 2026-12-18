@@ -35,7 +35,7 @@ extern "C" {
  * GLOBAL PROTOTYPES
  **********************/
 
-lv_obj_t * app_tile_create(lv_obj_t * parent, const char * app_id, const char * icon, const char * title, lv_color_t col);
+lv_obj_t * app_tile_create(lv_obj_t * parent, const char * app_id, const char * icon, const char * title, lv_color_t col, const char * sub, lv_color_t col2);
 
 /**********************
  *      MACROS

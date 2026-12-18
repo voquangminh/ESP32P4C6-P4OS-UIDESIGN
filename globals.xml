@@ -38,6 +38,42 @@
 		<int name="eq_mic_mid_subj" value="55" min_value="0" max_value="100" />
 		<int name="eq_mic_treble_subj" value="45" min_value="0" max_value="100" />
 	</subjects>
+	<!-- MDI icon assets referenced by the screens (ARGB8888 keeps the white glyph + alpha;
+	     only used assets are registered to keep flash small). Runtime C mirrors these
+	     in screens/icons_gen.c for the firmware build. -->
+	<!-- MDI icon assets referenced by the screens (ARGB8888 keeps the white glyph + alpha;
+	     only used assets are registered to keep flash small). Runtime C mirrors these
+	     in screens/icons_gen.c for the firmware build. -->
+	<!-- MDI icon assets referenced by the screens (ARGB8888 keeps the white glyph + alpha;
+	     only used assets are registered to keep flash small). Runtime C mirrors these
+	     in screens/icons_gen.c for the firmware build. -->
+	<images>
+		<data name="arrow_left" src_path="images/arrow-left.png" color_format="argb8888" />
+		<data name="battery_high" src_path="images/battery-high.png" color_format="argb8888" />
+		<data name="battery_high_28" src_path="images/battery-high_28.png" color_format="argb8888" />
+		<data name="bell_off" src_path="images/bell-off.png" color_format="argb8888" />
+		<data name="bluetooth" src_path="images/bluetooth.png" color_format="argb8888" />
+		<data name="bluetooth_28" src_path="images/bluetooth_28.png" color_format="argb8888" />
+		<data name="brightness_6" src_path="images/brightness-6.png" color_format="argb8888" />
+		<data name="calculator" src_path="images/calculator.png" color_format="argb8888" />
+		<data name="camera" src_path="images/camera.png" color_format="argb8888" />
+		<data name="cog" src_path="images/cog.png" color_format="argb8888" />
+		<data name="folder" src_path="images/folder.png" color_format="argb8888" />
+		<data name="information" src_path="images/information.png" color_format="argb8888" />
+		<data name="monitor" src_path="images/monitor.png" color_format="argb8888" />
+		<data name="monitor_28" src_path="images/monitor_28.png" color_format="argb8888" />
+		<data name="music" src_path="images/music.png" color_format="argb8888" />
+		<data name="play" src_path="images/play.png" color_format="argb8888" />
+		<data name="sine_wave" src_path="images/sine-wave.png" color_format="argb8888" />
+		<data name="sine_wave_28" src_path="images/sine-wave_28.png" color_format="argb8888" />
+		<data name="stop" src_path="images/stop.png" color_format="argb8888" />
+		<data name="theme_light_dark_28" src_path="images/theme-light-dark_28.png" color_format="argb8888" />
+		<data name="volume_high" src_path="images/volume-high.png" color_format="argb8888" />
+		<data name="volume_high_28" src_path="images/volume-high_28.png" color_format="argb8888" />
+		<data name="weather_partly_cloudy" src_path="images/weather-partly-cloudy.png" color_format="argb8888" />
+		<data name="wifi" src_path="images/wifi.png" color_format="argb8888" />
+		<data name="wifi_28" src_path="images/wifi_28.png" color_format="argb8888" />
+	</images>
 	<styles>
 		<style
 			name="panel"

@@ -1,6 +1,6 @@
 <screen>
 	<styles>
-		<style name="weather_btn_press" opa="180" />
+		<style name="weather_btn_press" opa="210" translate_y="2" />
 		<style name="arc_sec_ind" arc_color="0x54dfff" arc_width="2" />
 		<style
 			name="arc_sec_knob"
@@ -14,7 +14,7 @@
 	</styles>
 
 	<styles>
-		<style name="weather_btn_press" opa="180" />
+		<style name="weather_btn_press" opa="210" translate_y="2" />
 	</styles>
 
 	<view

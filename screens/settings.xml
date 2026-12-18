@@ -1,6 +1,12 @@
 <screen>
 	<styles>
-		<style name="settings_press" opa="180" bg_color="0x1e3044" border_color="0x54dfff" translate_y="2" />
+		<style
+			name="settings_press"
+			opa="180"
+			bg_color="0x1e3044"
+			border_color="0x54dfff"
+			translate_y="2"
+		/>
 		<style
 			name="settings_row"
 			bg_color="0x14212e"
@@ -69,17 +75,25 @@
 					style_border_color="0x263852"
 					style_border_width="1"
 					style_radius="50"
+					style_shadow_color="0x000000"
+					style_shadow_width="12"
+					style_shadow_offset_y="4"
+					style_shadow_opa="120"
 				>
 					<remove_theme selector="main" />
 					<remove_theme selector="pressed" />
 					<style name="settings_press" selector="pressed" />
 					<event_cb callback="settings_back_cb" trigger="clicked" />
-					<lv_label
-						text="&lt;"
+					<lv_image
+						name="img_arrow_left"
+						width="28"
+						height="28"
 						align="center"
-						style_text_color="0xe8f2f8"
+						style_image_recolor="0xffffff"
+						style_image_recolor_opa="255"
 						clickable="false"
 						scrollable="false"
+						src="arrow_left"
 					/>
 				</lv_button>
 				<lv_label text="Settings" style_text_color="0xe8f2f8" />
@@ -142,12 +156,16 @@
 					style_radius="50"
 				>
 					<remove_theme selector="main" />
-					<lv_label
-						text=""
+					<lv_image
+						name="img_wifi_28"
+						width="28"
+						height="28"
 						align="center"
-						style_text_color="0x07131d"
+						style_image_recolor="0x07131d"
+						style_image_recolor_opa="255"
 						clickable="false"
 						scrollable="false"
+						src="wifi_28"
 					/>
 				</lv_obj>
 				<lv_obj
@@ -163,7 +181,12 @@
 					style_layout="flex"
 					style_flex_flow="column"
 				>
-					<lv_label text="Wi-Fi" style_text_color="0xe8f2f8" clickable="false" scrollable="false" />
+					<lv_label
+						text="Wi-Fi"
+						style_text_color="0xe8f2f8"
+						clickable="false"
+						scrollable="false"
+					/>
 					<lv_label
 						name="lbl_set_wifi_sub"
 						text="Home_WiFi_5G • Connected"
@@ -172,7 +195,12 @@
 						scrollable="false"
 					/>
 				</lv_obj>
-				<lv_label text=">" style_text_color="0x8ea4b8" clickable="false" scrollable="false" />
+				<lv_label
+					text=">"
+					style_text_color="0x8ea4b8"
+					clickable="false"
+					scrollable="false"
+				/>
 			</lv_button>
 
 			<lv_button name="item_set_bt" width="100%" height="68">
@@ -192,12 +220,16 @@
 					style_radius="50"
 				>
 					<remove_theme selector="main" />
-					<lv_label
-						text=""
+					<lv_image
+						name="img_bluetooth_28"
+						width="28"
+						height="28"
 						align="center"
-						style_text_color="0xffffff"
+						style_image_recolor="0xffffff"
+						style_image_recolor_opa="255"
 						clickable="false"
 						scrollable="false"
+						src="bluetooth_28"
 					/>
 				</lv_obj>
 				<lv_obj
@@ -213,7 +245,12 @@
 					style_layout="flex"
 					style_flex_flow="column"
 				>
-					<lv_label text="Bluetooth" style_text_color="0xe8f2f8" clickable="false" scrollable="false" />
+					<lv_label
+						text="Bluetooth"
+						style_text_color="0xe8f2f8"
+						clickable="false"
+						scrollable="false"
+					/>
 					<lv_label
 						name="lbl_set_bt_sub"
 						text="On • 2 Devices"
@@ -222,7 +259,12 @@
 						scrollable="false"
 					/>
 				</lv_obj>
-				<lv_label text=">" style_text_color="0x8ea4b8" clickable="false" scrollable="false" />
+				<lv_label
+					text=">"
+					style_text_color="0x8ea4b8"
+					clickable="false"
+					scrollable="false"
+				/>
 			</lv_button>
 
 			<lv_button name="item_set_display" width="100%" height="68">
@@ -245,12 +287,16 @@
 					style_radius="50"
 				>
 					<remove_theme selector="main" />
-					<lv_label
-						text=""
+					<lv_image
+						name="img_monitor_28"
+						width="28"
+						height="28"
 						align="center"
-						style_text_color="0x07131d"
+						style_image_recolor="0x07131d"
+						style_image_recolor_opa="255"
 						clickable="false"
 						scrollable="false"
+						src="monitor_28"
 					/>
 				</lv_obj>
 				<lv_obj
@@ -266,7 +312,12 @@
 					style_layout="flex"
 					style_flex_flow="column"
 				>
-					<lv_label text="Display" style_text_color="0xe8f2f8" clickable="false" scrollable="false" />
+					<lv_label
+						text="Display"
+						style_text_color="0xe8f2f8"
+						clickable="false"
+						scrollable="false"
+					/>
 					<lv_label
 						text="720x720 MIPI-DSI • Brightness &amp; Sleep"
 						style_text_color="0x8ea4b8"
@@ -274,7 +325,12 @@
 						scrollable="false"
 					/>
 				</lv_obj>
-				<lv_label text=">" style_text_color="0x8ea4b8" clickable="false" scrollable="false" />
+				<lv_label
+					text=">"
+					style_text_color="0x8ea4b8"
+					clickable="false"
+					scrollable="false"
+				/>
 			</lv_button>
 
 			<lv_button name="item_set_theme" width="100%" height="68">
@@ -293,12 +349,16 @@
 					style_radius="50"
 				>
 					<remove_theme selector="main" />
-					<lv_label
-						text=""
+					<lv_image
+						name="img_theme_light_dark_28"
+						width="28"
+						height="28"
 						align="center"
-						style_text_color="0x07131d"
+						style_image_recolor="0x07131d"
+						style_image_recolor_opa="255"
 						clickable="false"
 						scrollable="false"
+						src="theme_light_dark_28"
 					/>
 				</lv_obj>
 				<lv_obj
@@ -314,7 +374,12 @@
 					style_layout="flex"
 					style_flex_flow="column"
 				>
-					<lv_label text="Appearance" style_text_color="0xe8f2f8" clickable="false" scrollable="false" />
+					<lv_label
+						text="Appearance"
+						style_text_color="0xe8f2f8"
+						clickable="false"
+						scrollable="false"
+					/>
 					<lv_label
 						text="Dark / Light UI Theme"
 						style_text_color="0x8ea4b8"
@@ -353,12 +418,16 @@
 					style_radius="50"
 				>
 					<remove_theme selector="main" />
-					<lv_label
-						text=""
+					<lv_image
+						name="img_volume_high_28"
+						width="28"
+						height="28"
 						align="center"
-						style_text_color="0x07131d"
+						style_image_recolor="0x07131d"
+						style_image_recolor_opa="255"
 						clickable="false"
 						scrollable="false"
+						src="volume_high_28"
 					/>
 				</lv_obj>
 				<lv_obj
@@ -387,7 +456,12 @@
 						scrollable="false"
 					/>
 				</lv_obj>
-				<lv_label text=">" style_text_color="0x8ea4b8" clickable="false" scrollable="false" />
+				<lv_label
+					text=">"
+					style_text_color="0x8ea4b8"
+					clickable="false"
+					scrollable="false"
+				/>
 			</lv_button>
 
 			<lv_button name="item_set_battery" width="100%" height="68">
@@ -410,12 +484,16 @@
 					style_radius="50"
 				>
 					<remove_theme selector="main" />
-					<lv_label
-						text=""
+					<lv_image
+						name="img_battery_high_28"
+						width="28"
+						height="28"
 						align="center"
-						style_text_color="0xffffff"
+						style_image_recolor="0xffffff"
+						style_image_recolor_opa="255"
 						clickable="false"
 						scrollable="false"
+						src="battery_high_28"
 					/>
 				</lv_obj>
 				<lv_obj
@@ -445,7 +523,12 @@
 						scrollable="false"
 					/>
 				</lv_obj>
-				<lv_label text=">" style_text_color="0x8ea4b8" clickable="false" scrollable="false" />
+				<lv_label
+					text=">"
+					style_text_color="0x8ea4b8"
+					clickable="false"
+					scrollable="false"
+				/>
 			</lv_button>
 
 			<lv_button name="item_set_pinout" width="100%" height="68">
@@ -468,12 +551,16 @@
 					style_radius="50"
 				>
 					<remove_theme selector="main" />
-					<lv_label
-						text="OSC"
+					<lv_image
+						name="img_sine_wave_28"
+						width="28"
+						height="28"
 						align="center"
-						style_text_color="0xffffff"
+						style_image_recolor="0xffffff"
+						style_image_recolor_opa="255"
 						clickable="false"
 						scrollable="false"
+						src="sine_wave_28"
 					/>
 				</lv_obj>
 				<lv_obj
@@ -502,7 +589,12 @@
 						scrollable="false"
 					/>
 				</lv_obj>
-				<lv_label text=">" style_text_color="0x8ea4b8" clickable="false" scrollable="false" />
+				<lv_label
+					text=">"
+					style_text_color="0x8ea4b8"
+					clickable="false"
+					scrollable="false"
+				/>
 			</lv_button>
 
 			<lv_button name="item_set_about" width="100%" height="68">
@@ -522,12 +614,16 @@
 					style_radius="50"
 				>
 					<remove_theme selector="main" />
-					<lv_label
-						text=""
+					<lv_image
+						name="img_information"
+						width="28"
+						height="28"
 						align="center"
-						style_text_color="0x07131d"
+						style_image_recolor="0x07131d"
+						style_image_recolor_opa="255"
 						clickable="false"
 						scrollable="false"
+						src="information"
 					/>
 				</lv_obj>
 				<lv_obj
@@ -543,7 +639,12 @@
 					style_layout="flex"
 					style_flex_flow="column"
 				>
-					<lv_label text="About Device" style_text_color="0xe8f2f8" clickable="false" scrollable="false" />
+					<lv_label
+						text="About Device"
+						style_text_color="0xe8f2f8"
+						clickable="false"
+						scrollable="false"
+					/>
 					<lv_label
 						text="ESP32-P4 + C6 • Firmware, CPU &amp; Memory"
 						style_text_color="0x8ea4b8"
@@ -551,7 +652,12 @@
 						scrollable="false"
 					/>
 				</lv_obj>
-				<lv_label text=">" style_text_color="0x8ea4b8" clickable="false" scrollable="false" />
+				<lv_label
+					text=">"
+					style_text_color="0x8ea4b8"
+					clickable="false"
+					scrollable="false"
+				/>
 			</lv_button>
 		</lv_obj>
 

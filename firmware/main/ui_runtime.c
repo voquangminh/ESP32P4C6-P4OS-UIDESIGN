@@ -115,14 +115,19 @@ typedef struct {
 } ui_tile_map_t;
 
 static const ui_tile_map_t s_tile_map[] = {
-    { "app_browser", "wifi" },
-    { "app_calculator", "calculator" },
+    { "app_wifi", "wifi" },
+    { "app_bt", "bluetooth" },
+    { "app_sound", "sound" },
     { "app_camera", "camera" },
-    { "app_music", "music" },
-    { "app_scope", "pinout" },
-    { "app_weather", "weather" },
     { "app_files", "filemanager" },
+    { "app_scope", "pinout" },
+    { "app_display", "display_ui" },
+    { "app_battery", "battery" },
+    { "app_calculator", "calculator" },
+    { "app_music", "music" },
+    { "app_weather", "weather" },
     { "app_settings", "settings" },
+    { "app_browser", "wifi" }, /* legacy alias */
 };
 
 static void ui_tile_clicked_cb(lv_event_t *e)

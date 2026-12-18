@@ -1,6 +1,6 @@
 <component>
 	<styles>
-		<style name="pad_v_press" opa="180" />
+		<style name="pad_v_press" opa="210" translate_y="2" />
 	</styles>
 
 	<api>

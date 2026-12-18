@@ -92,8 +92,11 @@ extern void ui_toggle_theme_cb(lv_event_t * e);
 extern void wifi_speed_canvas_init(lv_event_t * e);
 
 
+/* MDI icon assets (screens/icons_gen.c): A8 alpha masks recolored white */
+extern const lv_image_dsc_t * ui_icon_lookup(const char * name);
+
 /* Component creators (declared in the component gen headers; screen gens call them) */
-lv_obj_t * app_tile_create(lv_obj_t * parent, const char * app_id, const char * icon, const char * title, lv_color_t col);
+lv_obj_t * app_tile_create(lv_obj_t * parent, const char * app_id, const char * icon, const char * title, lv_color_t col, const char * sub, lv_color_t col2);
 lv_obj_t * header_row_create(lv_obj_t * parent, const char * p1, const char * p2, lv_color_t c1, lv_color_t c2, const char * desc1, const char * desc2);
 lv_obj_t * heat_row_create(lv_obj_t * parent, lv_color_t c1, lv_color_t c2, lv_color_t c3, lv_color_t c4, lv_color_t c5, lv_color_t c6);
 lv_obj_t * pad_h_create(lv_obj_t * parent, const char * num, const char * net, lv_color_t col, const char * info);

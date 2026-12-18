@@ -1,12 +1,12 @@
 <screen>
 	<styles>
-		<style name="home_dock_press" opa="180" />
+		<style name="home_dock_press" opa="210" translate_y="2" />
 	</styles>
 
 	<view
 		scrollbar_mode="off"
 		scrollable="false"
-		style_bg_color="0x07131d"
+		style_bg_color="0x071224"
 		style_bg_opa="255"
 		style_flex_flow="column"
 		style_layout="flex"
@@ -80,9 +80,9 @@
 				style_flex_flow="row"
 				style_flex_cross_place="center"
 			>
-				<lv_label text="" style_text_color="0x54dfff" />
-				<lv_label text="BT" style_text_color="0x65d9ff" />
-				<lv_label text="" style_text_color="0xffc16e" />
+				<lv_image name="img_wifi_28" width="28" height="28" style_image_recolor="0x54dfff" style_image_recolor_opa="255" clickable="false" scrollable="false" />
+				<lv_image name="img_bluetooth_28" width="28" height="28" style_image_recolor="0x65d9ff" style_image_recolor_opa="255" clickable="false" scrollable="false" />
+				<lv_image name="img_bell_off" width="28" height="28" style_image_recolor="0xffc16e" style_image_recolor_opa="255" clickable="false" scrollable="false" />
 				<lv_label
 					name="lbl_status_vol"
 					text=" 75%"
@@ -105,167 +105,182 @@
 					style_border_width="1"
 					style_radius="50"
 					style_pad_all="0"
-				>
+				 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 					<remove_theme selector="main" />
 					<remove_theme selector="pressed" />
 					<style name="home_dock_press" selector="pressed" />
-					<lv_obj
-						width="14"
-						height="14"
-						align="center"
-						scrollable="false"
-						style_bg_color="0x54dfff"
-						style_bg_opa="255"
-						style_border_width="0"
-						style_radius="7"
-						clickable="false"
-					>
-						<remove_theme selector="main" />
-						<lv_obj
-							width="10"
-							height="10"
-							x="3"
-							y="-2"
-							scrollable="false"
-							style_bg_color="0x14212e"
-							style_bg_opa="255"
-							style_border_width="0"
-							style_radius="5"
-							clickable="false"
-						>
-							<remove_theme selector="main" />
-						</lv_obj>
-					</lv_obj>
+					<lv_image name="img_brightness_6" width="28" height="28" align="center" style_image_recolor="0x54dfff" style_image_recolor_opa="255" clickable="false" scrollable="false" />
 				</lv_button>
 			</lv_obj>
 		</lv_obj>
 
-		<!-- 2. LƯỚI 12 ỨNG DỤNG (NÚT TRÒN 138x138 BO RADIUS="50") -->
+		<lv_obj
+			width="100%"
+			height="2"
+			scrollable="false"
+			style_bg_color="0xfbbf24"
+			style_bg_opa="255"
+			style_bg_grad_color="0x38bdf8"
+			style_bg_grad_dir="hor"
+			style_border_width="0"
+			style_radius="1"
+			clickable="false"
+		/>
+
+		<!-- LƯỚI ỨNG DỤNG 3x4: TILE GRADIENT GLOSSY 3D (app_tile) -->
 		<lv_obj
 			width="100%"
 			style_flex_grow="1"
 			scrollable="false"
 			style_bg_opa="0"
 			style_border_width="0"
-			style_pad_top="14"
-			style_pad_bottom="14"
-			style_pad_left="24"
-			style_pad_right="24"
+			style_pad_all="0"
+			style_pad_row="12"
 			style_layout="flex"
 			style_flex_flow="column"
-			style_flex_main_place="space_between"
 		>
-			<!-- Hàng 1 -->
 			<lv_obj
 				width="100%"
-				height="content"
+				height="130"
 				scrollable="false"
 				style_bg_opa="0"
 				style_border_width="0"
 				style_pad_all="0"
+				style_pad_column="12"
 				style_layout="flex"
 				style_flex_flow="row"
-				style_flex_main_place="space_between"
 			>
 				<app_tile
-					app_id="app_browser"
-					icon="WEB"
-					title="Browser"
-					col="0x54dfff"
+					app_id="app_wifi"
+					icon="wifi"
+					title="WI-FI"
+					sub="CSI Sensing"
+					col="0x1ee3cf"
+					col2="0x0284c7"
 				/>
 				<app_tile
-					app_id="app_calculator"
-					icon="+/-"
-					title="Calculator"
-					col="0xffc16e"
+					app_id="app_bt"
+					icon="bluetooth"
+					title="BLUETOOTH"
+					sub="2 Devices"
+					col="0x38bdf8"
+					col2="0x2563eb"
+				/>				
+				<app_tile
+					app_id="app_sound"
+					icon="volume_high"
+					title="SOUND"
+					sub="ES8311 EQ"
+					col="0xa78bfa"
+					col2="0x6d28d9"
 				/>
+			</lv_obj>
+			<lv_obj
+				width="100%"
+				height="130"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_all="0"
+				style_pad_column="12"
+				style_layout="flex"
+				style_flex_flow="row"
+			>
 				<app_tile
 					app_id="app_camera"
-					icon=""
-					title="Camera"
-					col="0xb49aff"
-				/>
-				<app_tile
-					app_id="app_livetv"
-					icon="TV"
-					title="LiveTV"
-					col="0xf07178"
-				/>
-			</lv_obj>
-
-			<!-- Hàng 2 -->
-			<lv_obj
-				width="100%"
-				height="content"
-				scrollable="false"
-				style_bg_opa="0"
-				style_border_width="0"
-				style_pad_all="0"
-				style_layout="flex"
-				style_flex_flow="row"
-				style_flex_main_place="space_between"
-			>
-				<app_tile
-					app_id="app_music"
-					icon=""
-					title="Music"
-					col="0xf5a6d8"
-				/>
-				<app_tile
-					app_id="app_nfc"
-					icon="NFC"
-					title="NFC Reader"
-					col="0x75e3b0"
-				/>
-				<app_tile
-					app_id="app_scope"
-					icon="OSC"
-					title="Oscilloscope"
-					col="0x54dfff"
-				/>
-				<app_tile
-					app_id="app_radio"
-					icon=""
-					title="Radio"
-					col="0xffc16e"
-				/>
-			</lv_obj>
-
-			<!-- Hàng 3 -->
-			<lv_obj
-				width="100%"
-				height="content"
-				scrollable="false"
-				style_bg_opa="0"
-				style_border_width="0"
-				style_pad_all="0"
-				style_layout="flex"
-				style_flex_flow="row"
-				style_flex_main_place="space_between"
-			>
-				<app_tile
-					app_id="app_settings"
-					icon=""
-					title="Settings"
-					col="0xe8f2f8"
-				/>
-				<app_tile
-					app_id="app_weather"
-					icon="28C"
-					title="Weather"
-					col="0x65d9ff"
-				/>
-				<app_tile
-					app_id="app_youtube"
-					icon=""
-					title="YouTube"
-					col="0xf07178"
+					icon="camera"
+					title="CAMERA"
+					sub="MIPI-CSI"
+					col="0xfb7185"
+					col2="0xe11d48"
 				/>
 				<app_tile
 					app_id="app_files"
-					icon=""
-					title="Files"
-					col="0x75e3b0"
+					icon="folder"
+					title="FILES"
+					sub="Storage"
+					col="0xfde047"
+					col2="0xd97706"
+				/>
+				<app_tile
+					app_id="app_scope"
+					icon="sine_wave"
+					title="PINOUT"
+					sub="4CH Analyzer"
+					col="0xfbbf24"
+					col2="0xea580c"
+				/>
+			</lv_obj>
+			<lv_obj
+				width="100%"
+				height="130"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_all="0"
+				style_pad_column="12"
+				style_layout="flex"
+				style_flex_flow="row"
+			>
+				<app_tile
+					app_id="app_display"
+					icon="monitor"
+					title="DISPLAY"
+					sub="MIPI-DSI 720p"
+					col="0x38bdf8"
+					col2="0x2563eb"
+				/>
+				<app_tile
+					app_id="app_battery"
+					icon="battery_high"
+					title="BATTERY"
+					sub="85% • Eco"
+					col="0x34d399"
+					col2="0x059669"
+				/>
+				<app_tile
+					app_id="app_calculator"
+					icon="calculator"
+					title="CALCULATOR"
+					sub="Tools"
+					col="0xfbbf24"
+					col2="0xea580c"
+				/>
+			</lv_obj>
+			<lv_obj
+				width="100%"
+				height="130"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_all="0"
+				style_pad_column="12"
+				style_layout="flex"
+				style_flex_flow="row"
+			>
+				<app_tile
+					app_id="app_music"
+					icon="music"
+					title="MUSIC"
+					sub="ES8311 Codec"
+					col="0xa78bfa"
+					col2="0x6d28d9"
+				/>
+				<app_tile
+					app_id="app_weather"
+					icon="weather_partly_cloudy"
+					title="WEATHER"
+					sub="Today"
+					col="0x1ee3cf"
+					col2="0x0284c7"
+				/>
+				<app_tile
+					app_id="app_settings"
+					icon="cog"
+					title="SETTINGS"
+					sub="System Config"
+					col="0xfde047"
+					col2="0xd97706"
 				/>
 			</lv_obj>
 		</lv_obj>
@@ -291,9 +306,9 @@
 				style_flex_grow="1"
 				style_bg_color="0x54dfff"
 				style_bg_opa="255"
-				style_border_width="0"
+				style_border_width="1"
 				style_radius="50"
-			>
+			 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120" style_border_color="0xffffff" style_border_opa="85">
 				<remove_theme selector="main" />
 				<remove_theme selector="pressed" />
 				<style name="home_dock_press" selector="pressed" />
@@ -315,7 +330,7 @@
 				style_border_color="0x263852"
 				style_border_width="1"
 				style_radius="50"
-			>
+			 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 				<remove_theme selector="main" />
 				<remove_theme selector="pressed" />
 				<style name="home_dock_press" selector="pressed" />
@@ -337,7 +352,7 @@
 				style_border_color="0x263852"
 				style_border_width="1"
 				style_radius="50"
-			>
+			 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 				<remove_theme selector="main" />
 				<remove_theme selector="pressed" />
 				<style name="home_dock_press" selector="pressed" />

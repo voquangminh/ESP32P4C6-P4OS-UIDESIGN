@@ -1,6 +1,6 @@
 <screen>
 	<styles>
-		<style name="media_btn_press" opa="180" />
+		<style name="media_btn_press" opa="210" translate_y="2" />
 		<style
 			name="media_slider_knob"
 			bg_color="0xffffff"
@@ -234,7 +234,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="media_btn_press" selector="pressed" />
@@ -256,7 +256,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="media_btn_press" selector="pressed" />
@@ -276,9 +276,9 @@
 							height="64"
 							style_bg_color="0x54dfff"
 							style_bg_opa="255"
-							style_border_width="0"
+							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120" style_border_color="0xffffff" style_border_opa="85">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="media_btn_press" selector="pressed" />
@@ -301,7 +301,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="media_btn_press" selector="pressed" />
@@ -323,7 +323,7 @@
 							style_border_color="0x54dfff"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<style name="media_btn_press" selector="pressed" />
@@ -366,7 +366,7 @@
 						style_radius="50"
 						style_pad_left="16"
 						style_pad_right="16"
-					>
+					 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 						<remove_theme selector="main" />
 						<remove_theme selector="pressed" />
 						<style name="media_btn_press" selector="pressed" />
@@ -397,7 +397,7 @@
 						style_radius="50"
 						style_pad_left="16"
 						style_pad_right="16"
-					>
+					 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 						<remove_theme selector="main" />
 						<remove_theme selector="pressed" />
 						<style name="media_btn_press" selector="pressed" />
@@ -428,7 +428,7 @@
 						style_radius="50"
 						style_pad_left="16"
 						style_pad_right="16"
-					>
+					 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 						<remove_theme selector="main" />
 						<remove_theme selector="pressed" />
 						<style name="media_btn_press" selector="pressed" />
@@ -459,7 +459,7 @@
 						style_radius="50"
 						style_pad_left="16"
 						style_pad_right="16"
-					>
+					 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 						<remove_theme selector="main" />
 						<remove_theme selector="pressed" />
 						<style name="media_btn_press" selector="pressed" />
@@ -589,7 +589,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="media_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
@@ -607,9 +607,9 @@
 							height="44"
 							style_bg_color="0x54dfff"
 							style_bg_opa="255"
-							style_border_width="0"
+							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120" style_border_color="0xffffff" style_border_opa="85">
 							<style name="media_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
@@ -630,7 +630,7 @@
 							style_border_color="0x263852"
 							style_border_width="1"
 							style_radius="50"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="media_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
@@ -683,11 +683,11 @@
 							style_flex_grow="1"
 							style_bg_color="0x54dfff"
 							style_bg_opa="255"
-							style_border_width="0"
+							style_border_width="1"
 							style_radius="32"
 							style_pad_top="10"
 							style_pad_bottom="10"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120" style_border_color="0xffffff" style_border_opa="85">
 							<style name="media_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
@@ -759,7 +759,7 @@
 							style_radius="32"
 							style_pad_top="10"
 							style_pad_bottom="10"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="media_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
@@ -830,7 +830,7 @@
 							style_radius="32"
 							style_pad_top="10"
 							style_pad_bottom="10"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="media_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
@@ -914,7 +914,7 @@
 							style_radius="32"
 							style_pad_top="10"
 							style_pad_bottom="10"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="media_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
@@ -985,7 +985,7 @@
 							style_radius="32"
 							style_pad_top="10"
 							style_pad_bottom="10"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="media_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
@@ -1056,7 +1056,7 @@
 							style_radius="32"
 							style_pad_top="10"
 							style_pad_bottom="10"
-						>
+						 style_shadow_color="0x000000" style_shadow_width="12" style_shadow_offset_y="4" style_shadow_opa="120">
 							<style name="media_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
