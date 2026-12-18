@@ -304,6 +304,8 @@
 							text="Check Update"
 							align="center"
 							style_text_color="0x07131d"
+							clickable="false"
+							scrollable="false"
 						/>
 					</lv_button>
 
@@ -324,6 +326,8 @@
 							text="System Diagnostics"
 							align="center"
 							style_text_color="0x54dfff"
+							clickable="false"
+							scrollable="false"
 						/>
 					</lv_button>
 				</lv_obj>
@@ -526,6 +530,7 @@
 						style_border_width="0"
 						style_radius="50"
 					>
+						<style name="about_btn_press" selector="pressed" />
 						<remove_theme selector="main" />
 						<remove_theme selector="pressed" />
 
@@ -533,6 +538,8 @@
 							text="Factory Reset Settings"
 							align="center"
 							style_text_color="0x07131d"
+							clickable="false"
+							scrollable="false"
 						/>
 					</lv_button>
 				</lv_obj>

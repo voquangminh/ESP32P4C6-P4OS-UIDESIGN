@@ -135,6 +135,8 @@
 								text="C"
 								align="center"
 								style_text_color="0xf07178"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -154,6 +156,8 @@
 								text="DEL"
 								align="center"
 								style_text_color="0xffc16e"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -173,6 +177,8 @@
 								text="%"
 								align="center"
 								style_text_color="0xffc16e"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -192,6 +198,8 @@
 								text="/"
 								align="center"
 								style_text_color="0x54dfff"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -225,6 +233,8 @@
 								text="7"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -244,6 +254,8 @@
 								text="8"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -263,6 +275,8 @@
 								text="9"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -282,6 +296,8 @@
 								text="x"
 								align="center"
 								style_text_color="0x54dfff"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -315,6 +331,8 @@
 								text="4"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -334,6 +352,8 @@
 								text="5"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -353,6 +373,8 @@
 								text="6"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -372,6 +394,8 @@
 								text="-"
 								align="center"
 								style_text_color="0x54dfff"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -405,6 +429,8 @@
 								text="1"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -424,6 +450,8 @@
 								text="2"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -443,6 +471,8 @@
 								text="3"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -462,6 +492,8 @@
 								text="+"
 								align="center"
 								style_text_color="0x54dfff"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -486,12 +518,15 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<lv_label
 								text="+/-"
 								align="center"
 								style_text_color="0x8ea4b8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -504,12 +539,15 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<lv_label
 								text="0"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -522,12 +560,15 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<lv_label
 								text="."
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -539,12 +580,15 @@
 							style_border_width="0"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<lv_label
 								text="="
 								align="center"
 								style_text_color="0x07131d"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -678,11 +722,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="A"
 								align="center"
 								style_text_color="0x54dfff"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -695,11 +742,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="B"
 								align="center"
 								style_text_color="0x54dfff"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -712,11 +762,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="C"
 								align="center"
 								style_text_color="0x54dfff"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -729,11 +782,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="AND"
 								align="center"
 								style_text_color="0xffc16e"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -746,11 +802,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="CLR"
 								align="center"
 								style_text_color="0xf07178"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -775,11 +834,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="D"
 								align="center"
 								style_text_color="0x54dfff"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -792,11 +854,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="E"
 								align="center"
 								style_text_color="0x54dfff"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -809,11 +874,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="F"
 								align="center"
 								style_text_color="0x54dfff"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -826,11 +894,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="OR"
 								align="center"
 								style_text_color="0xffc16e"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -843,11 +914,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="XOR"
 								align="center"
 								style_text_color="0xffc16e"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -872,11 +946,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="7"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -889,11 +966,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="8"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -906,11 +986,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="9"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -923,11 +1006,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="LSH"
 								align="center"
 								style_text_color="0x75e3b0"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -940,11 +1026,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="RSH"
 								align="center"
 								style_text_color="0x75e3b0"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -969,11 +1058,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="0"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -986,11 +1078,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="1"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -1003,11 +1098,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="2"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -1020,11 +1118,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="NOT"
 								align="center"
 								style_text_color="0x75e3b0"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -1036,11 +1137,14 @@
 							style_border_width="0"
 							style_radius="50"
 						>
+							<style name="calc_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="="
 								align="center"
 								style_text_color="0x07131d"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>

@@ -14,6 +14,7 @@
 			border_width="2"
 			border_side="bottom"
 		/>
+		<style name="wifi_btn_press" opa="180" translate_y="2" />
 	</styles>
 	<animations>
 		<!-- Heat: vùng nóng quét qua lại trên ma trận như ngón tay -->
@@ -4712,10 +4713,13 @@
 							style_shadow_color="0x54ff64"
 							style_border_width="0"
 						>
+							<style name="wifi_btn_press" selector="pressed" />
 							<lv_label
 								text="Scan"
 								align="center"
 								style_text_color="0x07131d"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -5090,10 +5094,13 @@
 						style_bg_color="0x54dfff"
 						style_border_width="0"
 					>
+						<style name="wifi_btn_press" selector="pressed" />
 						<lv_label
 							text="Refresh"
 							align="center"
 							style_text_color="0x07131d"
+							clickable="false"
+							scrollable="false"
 						/>
 					</lv_button>
 				</lv_obj>
@@ -5690,6 +5697,7 @@
 						style_bg_color="0x54dfff"
 						style_border_width="0"
 					>
+						<style name="wifi_btn_press" selector="pressed" />
 						<event_cb
 							callback="radar_refresh_event"
 							trigger="clicked"
@@ -5698,6 +5706,8 @@
 							text="Refresh"
 							align="center"
 							style_text_color="0x07131d"
+							clickable="false"
+							scrollable="false"
 						/>
 					</lv_button>
 				</lv_obj>
@@ -6005,6 +6015,7 @@
 						style_bg_color="0x54dfff"
 						style_border_width="0"
 					>
+						<style name="wifi_btn_press" selector="pressed" />
 						<event_cb
 							callback="wifi_speed_canvas_init"
 							trigger="clicked"
@@ -6013,6 +6024,8 @@
 							text="Refresh"
 							align="center"
 							style_text_color="0x07131d"
+							clickable="false"
+							scrollable="false"
 						/>
 					</lv_button>
 				</lv_obj>
@@ -9639,11 +9652,14 @@
 						style_bg_color="0x54dfff"
 						style_border_width="0"
 					>
+						<style name="wifi_btn_press" selector="pressed" />
 						<lv_label
 							name="lbl_csi_run"
 							text="Start"
 							align="center"
 							style_text_color="0x07131d"
+							clickable="false"
+							scrollable="false"
 						/>
 					</lv_button>
 
@@ -9656,11 +9672,14 @@
 						style_bg_color="0x263852"
 						style_border_width="0"
 					>
+						<style name="wifi_btn_press" selector="pressed" />
 						<lv_label
 							name="lbl_csi_rec"
 							text="REC"
 							align="center"
 							style_text_color="0xe8f2f8"
+							clickable="false"
+							scrollable="false"
 						/>
 					</lv_button>
 				</lv_obj>
@@ -24577,11 +24596,14 @@
 								style_bg_color="0x54dfff"
 								style_border_width="0"
 							>
+								<style name="wifi_btn_press" selector="pressed" />
 								<lv_label
 									name="lbl_csi_calib"
 									text="Calibrate (15s)"
 									align="center"
 									style_text_color="0x07131d"
+									clickable="false"
+									scrollable="false"
 								/>
 							</lv_button>
 
@@ -24593,10 +24615,13 @@
 								style_bg_color="0x263852"
 								style_border_width="0"
 							>
+								<style name="wifi_btn_press" selector="pressed" />
 								<lv_label
 									text="-"
 									align="center"
 									style_text_color="0xe8f2f8"
+									clickable="false"
+									scrollable="false"
 								/>
 							</lv_button>
 
@@ -24614,10 +24639,13 @@
 								style_bg_color="0x263852"
 								style_border_width="0"
 							>
+								<style name="wifi_btn_press" selector="pressed" />
 								<lv_label
 									text="+"
 									align="center"
 									style_text_color="0xe8f2f8"
+									clickable="false"
+									scrollable="false"
 								/>
 							</lv_button>
 						</lv_obj>
@@ -24799,14 +24827,19 @@
 							style_flex_main_place="space_between"
 							style_flex_cross_place="center"
 						>
+							<style name="wifi_btn_press" selector="pressed" />
 							<lv_label
 								text="Ping Interval"
 								style_text_color="0x8ea4b8"
+								clickable="false"
+								scrollable="false"
 							/>
 							<lv_label
 								name="lbl_info_ping"
 								text="25 ms >"
 								style_text_color="0x54dfff"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -24825,14 +24858,19 @@
 							style_flex_main_place="space_between"
 							style_flex_cross_place="center"
 						>
+							<style name="wifi_btn_press" selector="pressed" />
 							<lv_label
 								text="Source Filter"
 								style_text_color="0x8ea4b8"
+								clickable="false"
+								scrollable="false"
 							/>
 							<lv_label
 								name="lbl_info_source"
 								text="Router only >"
 								style_text_color="0x54dfff"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -24851,14 +24889,19 @@
 							style_flex_main_place="space_between"
 							style_flex_cross_place="center"
 						>
+							<style name="wifi_btn_press" selector="pressed" />
 							<lv_label
 								text="CSI Channel Filter"
 								style_text_color="0x8ea4b8"
+								clickable="false"
+								scrollable="false"
 							/>
 							<lv_label
 								name="lbl_info_filter"
 								text="Raw >"
 								style_text_color="0x54dfff"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_tabview-tab>

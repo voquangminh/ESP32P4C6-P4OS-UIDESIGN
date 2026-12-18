@@ -242,6 +242,8 @@
 								text=""
 								align="center"
 								style_text_color="0x8ea4b8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -262,6 +264,8 @@
 								text=""
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -283,6 +287,8 @@
 								text=""
 								align="center"
 								style_text_color="0x07131d"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -303,6 +309,8 @@
 								text=""
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -323,6 +331,8 @@
 								text=""
 								align="center"
 								style_text_color="0x54dfff"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -364,11 +374,15 @@
 							align="left_mid"
 							text="   01. Midnight Synthwave"
 							style_text_color="0x54dfff"
+							clickable="false"
+							scrollable="false"
 						/>
 						<lv_label
 							align="right_mid"
 							text="03:58"
 							style_text_color="0x54dfff"
+							clickable="false"
+							scrollable="false"
 						/>
 					</lv_button>
 
@@ -391,11 +405,15 @@
 							align="left_mid"
 							text="   02. Neon Horizon (Lo-Fi)"
 							style_text_color="0xe8f2f8"
+							clickable="false"
+							scrollable="false"
 						/>
 						<lv_label
 							align="right_mid"
 							text="04:15"
 							style_text_color="0x8ea4b8"
+							clickable="false"
+							scrollable="false"
 						/>
 					</lv_button>
 
@@ -418,11 +436,15 @@
 							align="left_mid"
 							text="   03. Saigon Rainy Night"
 							style_text_color="0xe8f2f8"
+							clickable="false"
+							scrollable="false"
 						/>
 						<lv_label
 							align="right_mid"
 							text="03:24"
 							style_text_color="0x8ea4b8"
+							clickable="false"
+							scrollable="false"
 						/>
 					</lv_button>
 
@@ -445,11 +467,15 @@
 							align="left_mid"
 							text="   04. Cybernetic Pulse"
 							style_text_color="0xe8f2f8"
+							clickable="false"
+							scrollable="false"
 						/>
 						<lv_label
 							align="right_mid"
 							text="05:02"
 							style_text_color="0x8ea4b8"
+							clickable="false"
+							scrollable="false"
 						/>
 					</lv_button>
 				</lv_obj>
@@ -564,12 +590,15 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="media_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<lv_label
 								text="  -0.1 MHz"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -581,12 +610,15 @@
 							style_border_width="0"
 							style_radius="50"
 						>
+							<style name="media_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<lv_label
 								text=""
 								align="center"
 								style_text_color="0x07131d"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -599,12 +631,15 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="media_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<lv_label
 								text="+0.1 MHz  "
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -653,6 +688,7 @@
 							style_pad_top="10"
 							style_pad_bottom="10"
 						>
+							<style name="media_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<!-- Khoảng trống trên cùng chừa sẵn cho Logo đài (42x42) -->
@@ -666,12 +702,15 @@
 								style_bg_opa="40"
 								style_border_width="0"
 								style_radius="21"
+								clickable="false"
 							>
 								<remove_theme selector="main" />
 								<lv_label
 									text="VOH"
 									align="center"
 									style_text_color="0x07131d"
+									clickable="false"
+									scrollable="false"
 								/>
 							</lv_obj>
 							<!-- Tần số nằm ngay trên Tên kênh ở nửa dưới -->
@@ -687,18 +726,23 @@
 								style_layout="flex"
 								style_flex_flow="column"
 								style_flex_cross_place="center"
+								clickable="false"
 							>
 								<lv_label
 									width="100%"
 									text="99.9 MHz"
 									style_text_align="center"
 									style_text_color="0x07131d"
+									clickable="false"
+									scrollable="false"
 								/>
 								<lv_label
 									width="100%"
 									text="VOH FM"
 									style_text_align="center"
 									style_text_color="0x07131d"
+									clickable="false"
+									scrollable="false"
 								/>
 							</lv_obj>
 						</lv_button>
@@ -716,6 +760,7 @@
 							style_pad_top="10"
 							style_pad_bottom="10"
 						>
+							<style name="media_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<lv_obj
@@ -729,12 +774,15 @@
 								style_border_color="0x263852"
 								style_border_width="1"
 								style_radius="21"
+								clickable="false"
 							>
 								<remove_theme selector="main" />
 								<lv_label
 									text="VOV"
 									align="center"
 									style_text_color="0x54dfff"
+									clickable="false"
+									scrollable="false"
 								/>
 							</lv_obj>
 							<lv_obj
@@ -749,18 +797,23 @@
 								style_layout="flex"
 								style_flex_flow="column"
 								style_flex_cross_place="center"
+								clickable="false"
 							>
 								<lv_label
 									width="100%"
 									text="91.0 MHz"
 									style_text_align="center"
 									style_text_color="0x54dfff"
+									clickable="false"
+									scrollable="false"
 								/>
 								<lv_label
 									width="100%"
 									text="VOV Giao Thong"
 									style_text_align="center"
 									style_text_color="0xe8f2f8"
+									clickable="false"
+									scrollable="false"
 								/>
 							</lv_obj>
 						</lv_button>
@@ -778,6 +831,7 @@
 							style_pad_top="10"
 							style_pad_bottom="10"
 						>
+							<style name="media_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<lv_obj
@@ -791,12 +845,15 @@
 								style_border_color="0x263852"
 								style_border_width="1"
 								style_radius="21"
+								clickable="false"
 							>
 								<remove_theme selector="main" />
 								<lv_label
 									text="VOV3"
 									align="center"
 									style_text_color="0x54dfff"
+									clickable="false"
+									scrollable="false"
 								/>
 							</lv_obj>
 							<lv_obj
@@ -811,18 +868,23 @@
 								style_layout="flex"
 								style_flex_flow="column"
 								style_flex_cross_place="center"
+								clickable="false"
 							>
 								<lv_label
 									width="100%"
 									text="102.7 MHz"
 									style_text_align="center"
 									style_text_color="0x54dfff"
+									clickable="false"
+									scrollable="false"
 								/>
 								<lv_label
 									width="100%"
 									text="VOV3 Music"
 									style_text_align="center"
 									style_text_color="0xe8f2f8"
+									clickable="false"
+									scrollable="false"
 								/>
 							</lv_obj>
 						</lv_button>
@@ -853,6 +915,7 @@
 							style_pad_top="10"
 							style_pad_bottom="10"
 						>
+							<style name="media_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<lv_obj
@@ -866,12 +929,15 @@
 								style_border_color="0x263852"
 								style_border_width="1"
 								style_radius="21"
+								clickable="false"
 							>
 								<remove_theme selector="main" />
 								<lv_label
 									text="XONE"
 									align="center"
 									style_text_color="0x54dfff"
+									clickable="false"
+									scrollable="false"
 								/>
 							</lv_obj>
 							<lv_obj
@@ -886,18 +952,23 @@
 								style_layout="flex"
 								style_flex_flow="column"
 								style_flex_cross_place="center"
+								clickable="false"
 							>
 								<lv_label
 									width="100%"
 									text="89.0 MHz"
 									style_text_align="center"
 									style_text_color="0x54dfff"
+									clickable="false"
+									scrollable="false"
 								/>
 								<lv_label
 									width="100%"
 									text="Xone FM"
 									style_text_align="center"
 									style_text_color="0xe8f2f8"
+									clickable="false"
+									scrollable="false"
 								/>
 							</lv_obj>
 						</lv_button>
@@ -915,6 +986,7 @@
 							style_pad_top="10"
 							style_pad_bottom="10"
 						>
+							<style name="media_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<lv_obj
@@ -928,12 +1000,15 @@
 								style_border_color="0x263852"
 								style_border_width="1"
 								style_radius="21"
+								clickable="false"
 							>
 								<remove_theme selector="main" />
 								<lv_label
 									text=""
 									align="center"
 									style_text_color="0xffc16e"
+									clickable="false"
+									scrollable="false"
 								/>
 							</lv_obj>
 							<lv_obj
@@ -948,18 +1023,23 @@
 								style_layout="flex"
 								style_flex_flow="column"
 								style_flex_cross_place="center"
+								clickable="false"
 							>
 								<lv_label
 									width="100%"
 									text="WEB STREAM"
 									style_text_align="center"
 									style_text_color="0xffc16e"
+									clickable="false"
+									scrollable="false"
 								/>
 								<lv_label
 									width="100%"
 									text="Lo-Fi Chill"
 									style_text_align="center"
 									style_text_color="0xe8f2f8"
+									clickable="false"
+									scrollable="false"
 								/>
 							</lv_obj>
 						</lv_button>
@@ -977,6 +1057,7 @@
 							style_pad_top="10"
 							style_pad_bottom="10"
 						>
+							<style name="media_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<remove_theme selector="pressed" />
 							<lv_obj
@@ -990,12 +1071,15 @@
 								style_border_color="0x263852"
 								style_border_width="1"
 								style_radius="21"
+								clickable="false"
 							>
 								<remove_theme selector="main" />
 								<lv_label
 									text="BBC"
 									align="center"
 									style_text_color="0xffc16e"
+									clickable="false"
+									scrollable="false"
 								/>
 							</lv_obj>
 							<lv_obj
@@ -1010,18 +1094,23 @@
 								style_layout="flex"
 								style_flex_flow="column"
 								style_flex_cross_place="center"
+								clickable="false"
 							>
 								<lv_label
 									width="100%"
 									text="WEB STREAM"
 									style_text_align="center"
 									style_text_color="0xffc16e"
+									clickable="false"
+									scrollable="false"
 								/>
 								<lv_label
 									width="100%"
 									text="BBC World"
 									style_text_align="center"
 									style_text_color="0xe8f2f8"
+									clickable="false"
+									scrollable="false"
 								/>
 							</lv_obj>
 						</lv_button>

@@ -39,6 +39,7 @@
 			style_layout="flex"
 			style_flex_flow="column"
 			style_flex_cross_place="center"
+			clickable="false"
 		>
 			<remove_theme selector="main" />
 
@@ -52,9 +53,10 @@
 				style_border_color="$col"
 				style_border_width="2"
 				style_radius="50"
+				clickable="false"
 			>
 				<remove_theme selector="main" />
-				<lv_label text="$icon" align="center" style_text_color="$col" />
+				<lv_label text="$icon" align="center" style_text_color="$col"  clickable="false" scrollable="false" />
 			</lv_obj>
 
 			<!-- Tên ứng dụng nằm sát ngay dưới vòng tròn icon -->
@@ -63,6 +65,8 @@
 				text="$title"
 				style_text_align="center"
 				style_text_color="0xe8f2f8"
+				clickable="false"
+				scrollable="false"
 			/>
 		</lv_obj>
 	</view>

@@ -1,6 +1,7 @@
 <screen>
 	<styles>
 		<style name="bluetooth_tab_checked" text_color="0x54dfff" border_color="0x54dfff" border_width="3" border_side="bottom" />
+		<style name="bluetooth_btn_press" opa="180" translate_y="2" />
 	</styles>
 	<view
 		scrollbar_mode="off"
@@ -118,10 +119,13 @@
 							style_bg_color="0x54dfff"
 							style_border_width="0"
 						>
+							<style name="bluetooth_btn_press" selector="pressed" />
 							<lv_label
 								text="Scan"
 								align="center"
 								style_text_color="0x07131d"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -521,10 +525,13 @@
 						style_bg_color="0x54dfff"
 						style_border_width="0"
 					>
+						<style name="bluetooth_btn_press" selector="pressed" />
 						<lv_label
 							text="Refresh"
 							align="center"
 							style_text_color="0x07131d"
+							clickable="false"
+							scrollable="false"
 						/>
 					</lv_button>
 				</lv_obj>

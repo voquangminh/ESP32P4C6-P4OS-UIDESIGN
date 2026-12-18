@@ -54,42 +54,42 @@ lv_obj_t * pad_v_create(lv_obj_t * parent, const char * num, const char * net, l
     if (myuidesign_check_target(MYUIDESIGN_TARGET_ALL)) {
         char eval_buf_1[LV_XML_EVAL_STRING_BUF_SIZE];
 
-        lv_obj_t * {'pad_' . num} = lv_obj_create(parent);
-        lv_obj_set_name_static({'pad_' . num}, "pad_v_#");
+        lv_obj_t * pad_root = lv_obj_create(parent);
+        lv_obj_set_name_static(pad_root, "pad_v_#");
         lv_snprintf(eval_buf_1, sizeof(eval_buf_1), "%s%s", "pad_", num);
-        lv_obj_set_name({'pad_' . num}, eval_buf_1);
-        lv_obj_set_height({'pad_' . num}, 36);
-        lv_obj_set_style_flex_grow({'pad_' . num}, 1, 0);
-        lv_obj_set_scrollable({'pad_' . num}, false);
-        lv_obj_set_style_bg_color({'pad_' . num}, lv_color_hex(0x14212e), 0);
-        lv_obj_set_style_bg_opa({'pad_' . num}, 255, 0);
-        lv_obj_set_style_border_color({'pad_' . num}, col, 0);
-        lv_obj_set_style_border_width({'pad_' . num}, 1, 0);
-        lv_obj_set_style_radius({'pad_' . num}, 5, 0);
-        lv_obj_set_style_pad_top({'pad_' . num}, 2, 0);
-        lv_obj_set_style_pad_bottom({'pad_' . num}, 2, 0);
-        lv_obj_set_style_pad_left({'pad_' . num}, 0, 0);
-        lv_obj_set_style_pad_right({'pad_' . num}, 0, 0);
+        lv_obj_set_name(pad_root, eval_buf_1);
+        lv_obj_set_height(pad_root, 36);
+        lv_obj_set_style_flex_grow(pad_root, 1, 0);
+        lv_obj_set_scrollable(pad_root, false);
+        lv_obj_set_style_bg_color(pad_root, lv_color_hex(0x14212e), 0);
+        lv_obj_set_style_bg_opa(pad_root, 255, 0);
+        lv_obj_set_style_border_color(pad_root, col, 0);
+        lv_obj_set_style_border_width(pad_root, 1, 0);
+        lv_obj_set_style_radius(pad_root, 5, 0);
+        lv_obj_set_style_pad_top(pad_root, 2, 0);
+        lv_obj_set_style_pad_bottom(pad_root, 2, 0);
+        lv_obj_set_style_pad_left(pad_root, 0, 0);
+        lv_obj_set_style_pad_right(pad_root, 0, 0);
 
-        lv_obj_remove_theme({'pad_' . num}, LV_PART_MAIN);
-        lv_obj_remove_theme({'pad_' . num}, LV_STATE_PRESSED);
-        lv_obj_add_style({'pad_' . num}, &pad_v_press, LV_STATE_PRESSED);
-        lv_obj_add_event_cb({'pad_' . num}, pad_clicked_event, LV_EVENT_CLICKED, NULL);
-        lv_obj_t * lv_label_0 = lv_label_create({'pad_' . num});
+        lv_obj_remove_theme(pad_root, LV_PART_MAIN);
+        lv_obj_remove_theme(pad_root, LV_STATE_PRESSED);
+        lv_obj_add_style(pad_root, &pad_v_press, LV_STATE_PRESSED);
+        lv_obj_add_event_cb(pad_root, pad_clicked_event, LV_EVENT_CLICKED, NULL);
+        lv_obj_t * lv_label_0 = lv_label_create(pad_root);
         lv_obj_set_width(lv_label_0, lv_pct(100));
         lv_obj_set_align(lv_label_0, LV_ALIGN_TOP_MID);
         lv_label_set_text(lv_label_0, num);
         lv_obj_set_style_text_align(lv_label_0, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_0, col, 0);
 
-        lv_obj_t * lv_label_1 = lv_label_create({'pad_' . num});
+        lv_obj_t * lv_label_1 = lv_label_create(pad_root);
         lv_obj_set_width(lv_label_1, lv_pct(100));
         lv_obj_set_align(lv_label_1, LV_ALIGN_BOTTOM_MID);
         lv_label_set_text(lv_label_1, net);
         lv_obj_set_style_text_align(lv_label_1, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_1, lv_color_hex(0xe8f2f8), 0);
 
-        the_root = {'pad_' . num};
+        the_root = pad_root;
     }
     #endif
 

@@ -45,6 +45,8 @@
 				align="center"
 				style_text_align="center"
 				style_text_color="$c1"
+				clickable="false"
+				scrollable="false"
 			/>
 		</lv_button>
 
@@ -68,6 +70,8 @@
 				align="center"
 				style_text_align="center"
 				style_text_color="$c2"
+				clickable="false"
+				scrollable="false"
 			/>
 		</lv_button>
 	</view>

@@ -332,6 +332,8 @@
 								text=""
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -370,6 +372,8 @@
 								text=""
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -503,6 +507,7 @@
 								style_bg_opa="255"
 								style_border_width="0"
 								style_radius="9"
+								clickable="false"
 							>
 								<remove_theme selector="main" />
 								<lv_obj
@@ -515,6 +520,7 @@
 									style_bg_opa="255"
 									style_border_width="0"
 									style_radius="7"
+									clickable="false"
 								>
 									<remove_theme selector="main" />
 								</lv_obj>
@@ -525,6 +531,8 @@
 								text="Dark"
 								style_text_align="center"
 								style_text_color="0x07131d"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -555,6 +563,7 @@
 								style_border_color="0x54dfff"
 								style_border_width="2"
 								style_radius="9"
+								clickable="false"
 							>
 								<remove_theme selector="main" />
 							</lv_obj>
@@ -564,6 +573,8 @@
 								text="Light"
 								style_text_align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -589,6 +600,8 @@
 								text=""
 								style_text_align="center"
 								style_text_color="0xffc16e"
+								clickable="false"
+								scrollable="false"
 							/>
 							<lv_label
 								width="100%"
@@ -596,6 +609,8 @@
 								text="Eye Care"
 								style_text_align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -720,6 +735,8 @@
 								text="15s"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -739,6 +756,8 @@
 								text="30s"
 								align="center"
 								style_text_color="0x07131d"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -751,11 +770,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="disp_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="1 min"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -768,11 +790,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="disp_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="Never"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -891,6 +916,8 @@
 								text="Small"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -911,6 +938,8 @@
 								text="Normal"
 								align="center"
 								style_text_color="0x07131d"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -931,6 +960,8 @@
 								text="Large"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -951,6 +982,8 @@
 								text="Big"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -1008,11 +1041,14 @@
 							style_border_width="0"
 							style_radius="50"
 						>
+							<style name="disp_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="0°"
 								align="center"
 								style_text_color="0x07131d"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -1025,11 +1061,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="disp_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="90°"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -1042,11 +1081,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="disp_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="180°"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -1059,11 +1101,14 @@
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="disp_btn_press" selector="pressed" />
 							<remove_theme selector="main" />
 							<lv_label
 								text="270°"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>

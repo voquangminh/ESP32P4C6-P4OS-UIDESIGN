@@ -118,6 +118,7 @@
 						style_bg_opa="255"
 						style_border_width="0"
 						style_radius="7"
+						clickable="false"
 					>
 						<remove_theme selector="main" />
 						<lv_obj
@@ -130,6 +131,7 @@
 							style_bg_opa="255"
 							style_border_width="0"
 							style_radius="5"
+							clickable="false"
 						>
 							<remove_theme selector="main" />
 						</lv_obj>
@@ -299,6 +301,8 @@
 					text="  Home"
 					align="center"
 					style_text_color="0x07131d"
+					clickable="false"
+					scrollable="false"
 				/>
 			</lv_button>
 
@@ -319,6 +323,8 @@
 					text="  Wi-Fi CSI"
 					align="center"
 					style_text_color="0xe8f2f8"
+					clickable="false"
+					scrollable="false"
 				/>
 			</lv_button>
 
@@ -339,6 +345,8 @@
 					text="  Settings"
 					align="center"
 					style_text_color="0xe8f2f8"
+					clickable="false"
+					scrollable="false"
 				/>
 			</lv_button>
 		</lv_obj>

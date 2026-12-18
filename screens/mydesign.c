@@ -161,12 +161,59 @@ void ui_apply_theme(lv_obj_t * root)
     ui_apply_theme_rec(root);
 }
 
+/* Hitbox safety net: inside every lv_button (and app-tile style clickable
+ * cards), strip CLICKABLE/SCROLLABLE from all non-interactive descendants so
+ * taps anywhere on the card reach the parent (zero dead zones, also for
+ * dynamically created items). Adds a unified pressed feedback style
+ * (opa 180 + translate_y 2) to every button. Called on every screen load
+ * from ui_theme_screen_loaded. */
+static lv_style_t ui_press_style;
+static bool ui_press_style_inited = false;
+
+static bool ui_is_interactive_obj(lv_obj_t * obj)
+{
+    return lv_obj_check_type(obj, &lv_button_class) || lv_obj_check_type(obj, &lv_switch_class) ||
+           lv_obj_check_type(obj, &lv_slider_class);
+}
+
+static void ui_fix_hitboxes_rec(lv_obj_t * obj, bool in_root)
+{
+    if (!obj || !lv_obj_is_valid(obj)) return;
+    bool is_btn = lv_obj_check_type(obj, &lv_button_class);
+    const char * nm = lv_obj_get_name(obj);
+    bool is_card = is_btn || (nm && strncmp(nm, "app_", 4) == 0);
+    if (in_root && !ui_is_interactive_obj(obj)) {
+        lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
+    }
+    if (is_btn) lv_obj_add_style(obj, &ui_press_style, LV_STATE_PRESSED);
+    bool child_root = in_root || is_card;
+    if (lv_obj_check_type(obj, &lv_switch_class) || lv_obj_check_type(obj, &lv_slider_class)) child_root = false;
+    uint32_t cnt = lv_obj_get_child_count(obj);
+    for (uint32_t i = 0; i < cnt; i++) ui_fix_hitboxes_rec(lv_obj_get_child(obj, i), child_root);
+}
+
+void ui_fix_button_hitboxes(lv_obj_t * root)
+{
+    if (!root || !lv_obj_is_valid(root)) return;
+    if (!ui_press_style_inited) {
+        lv_style_init(&ui_press_style);
+        lv_style_set_opa(&ui_press_style, 180);
+        lv_style_set_translate_y(&ui_press_style, 2);
+        ui_press_style_inited = true;
+    }
+    ui_fix_hitboxes_rec(root, false);
+}
+
 /* <event_cb callback="ui_theme_screen_loaded" trigger="screen_loaded" /> at the end of every screen's view */
 void ui_theme_screen_loaded(lv_event_t * e)
 {
     lv_obj_t * root = cc_root_of(lv_event_get_target(e));
     if (!root) root = lv_screen_active();
     ui_apply_theme(root);
+    ui_fix_button_hitboxes(root);
+    lv_obj_t * bl = root ? lv_obj_find_by_name(root, "lbl_cc_theme") : NULL;
+    if (bl) lv_label_set_text(bl, g_is_light_theme ? "Dark" : "Light");
 }
 
 /* <event_cb callback="ui_toggle_theme_cb" trigger="clicked" /> on btn_cc_theme in control_center.xml */
@@ -178,6 +225,11 @@ void ui_toggle_theme_cb(lv_event_t * e)
     ui_apply_theme(root);
     lv_obj_t * bl = root ? lv_obj_find_by_name(root, "lbl_cc_theme") : NULL;
     if (bl) lv_label_set_text(bl, g_is_light_theme ? "Dark" : "Light");
+    lv_obj_t * sw = root ? lv_obj_find_by_name(root, "sw_settings_theme") : NULL;
+    if (sw) {
+        if (g_is_light_theme) lv_obj_add_state(sw, LV_STATE_CHECKED);
+        else lv_obj_clear_state(sw, LV_STATE_CHECKED);
+    }
 }
 
 static bool ui_obj_effectively_hidden(lv_obj_t * obj)
@@ -188,6 +240,47 @@ static bool ui_obj_effectively_hidden(lv_obj_t * obj)
         obj = lv_obj_get_parent(obj);
     }
     return false;
+}
+
+/* ==== Settings screen: live subtitles, theme-switch sync, row navigation ==== */
+/* Navigation lives in firmware ui_runtime.c; weak so the Editor preview build
+ * (which has no ui_nav_go) still links — calls become no-ops there. */
+extern void ui_nav_go(const char * name) __attribute__((weak));
+extern void ui_nav_back(void) __attribute__((weak));
+
+static void settings_nav(const char * name) { if (ui_nav_go) ui_nav_go(name); }
+
+void settings_open_wifi_cb(lv_event_t * e)    { (void)e; settings_nav("wifi"); }
+void settings_open_bt_cb(lv_event_t * e)      { (void)e; settings_nav("bluetooth"); }
+void settings_open_display_cb(lv_event_t * e) { (void)e; settings_nav("display_ui"); }
+void settings_open_sound_cb(lv_event_t * e)   { (void)e; settings_nav("sound"); }
+void settings_open_battery_cb(lv_event_t * e) { (void)e; settings_nav("battery"); }
+void settings_open_pinout_cb(lv_event_t * e)  { (void)e; settings_nav("pinout"); }
+void settings_open_about_cb(lv_event_t * e)   { (void)e; settings_nav("about"); }
+
+void settings_back_cb(lv_event_t * e)
+{
+    (void)e;
+    if (ui_nav_back) ui_nav_back();
+}
+
+/* <event_cb callback="settings_init_cb" trigger="{true}" /> at the end of settings.xml's view */
+void settings_init_cb(lv_event_t * e)
+{
+    lv_obj_t * root = cc_root_of(lv_event_get_target(e));
+    if (!root) root = lv_screen_active();
+    if (!root) return;
+
+    lv_obj_t * l;
+    if ((l = lv_obj_find_by_name(root, "lbl_set_wifi_sub"))) lv_label_set_text(l, "Home_WiFi_5G • Connected");
+    if ((l = lv_obj_find_by_name(root, "lbl_set_bt_sub"))) lv_label_set_text(l, "On • 2 Devices");
+    if ((l = lv_obj_find_by_name(root, "lbl_set_bat_sub"))) lv_label_set_text(l, "85% • Eco & Charging");
+
+    lv_obj_t * sw = lv_obj_find_by_name(root, "sw_settings_theme");
+    if (sw) {
+        if (g_is_light_theme) lv_obj_add_state(sw, LV_STATE_CHECKED);
+        else lv_obj_clear_state(sw, LV_STATE_CHECKED);
+    }
 }
 
 typedef struct {

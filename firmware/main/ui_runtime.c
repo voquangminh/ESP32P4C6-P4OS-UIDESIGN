@@ -20,6 +20,15 @@ extern void scope_canvas_init(lv_event_t *e);
 extern void wifi_speed_canvas_init(lv_event_t *e);
 extern void ui_theme_screen_loaded(lv_event_t *e);
 extern void ui_toggle_theme_cb(lv_event_t *e);
+extern void settings_init_cb(lv_event_t *e);
+extern void settings_back_cb(lv_event_t *e);
+extern void settings_open_wifi_cb(lv_event_t *e);
+extern void settings_open_bt_cb(lv_event_t *e);
+extern void settings_open_display_cb(lv_event_t *e);
+extern void settings_open_sound_cb(lv_event_t *e);
+extern void settings_open_battery_cb(lv_event_t *e);
+extern void settings_open_pinout_cb(lv_event_t *e);
+extern void settings_open_about_cb(lv_event_t *e);
 
 extern void control_center_init_runtime(lv_obj_t *screen);
 extern void display_init_runtime(lv_obj_t *screen);
@@ -40,6 +49,7 @@ typedef lv_obj_t *(*ui_screen_create_fn)(void);
     X(camera) \
     X(filemanager) \
     X(pinout) \
+    X(settings) \
     X(control_center) \
     X(display_ui) \
     X(battery) \
@@ -112,7 +122,7 @@ static const ui_tile_map_t s_tile_map[] = {
     { "app_scope", "pinout" },
     { "app_weather", "weather" },
     { "app_files", "filemanager" },
-    { "app_settings", "display_ui" },
+    { "app_settings", "settings" },
 };
 
 static void ui_tile_clicked_cb(lv_event_t *e)
@@ -131,11 +141,22 @@ static void ui_tile_clicked_cb(lv_event_t *e)
     ESP_LOGW(TAG, "tile %s clicked: no screen mapped yet", app_id);
 }
 
+static void ui_dock_nav_cb(lv_event_t *e)
+{
+    lv_obj_t *target = lv_event_get_target(e);
+    const char *name = target ? lv_obj_get_name(target) : NULL;
+    if (!name) return;
+    if (strcmp(name, "dock_settings") == 0) ui_nav_go("settings");
+    else if (strcmp(name, "dock_wifi") == 0) ui_nav_go("wifi");
+}
+
 static void wire_home_tiles(lv_obj_t *obj)
 {
     const char *name = lv_obj_get_name(obj);
     if (name && strncmp(name, "app_", 4) == 0) {
         lv_obj_add_event_cb(obj, ui_tile_clicked_cb, LV_EVENT_CLICKED, NULL);
+    } else if (name && (strcmp(name, "dock_settings") == 0 || strcmp(name, "dock_wifi") == 0)) {
+        lv_obj_add_event_cb(obj, ui_dock_nav_cb, LV_EVENT_CLICKED, NULL);
     }
     uint32_t cnt = lv_obj_get_child_count(obj);
     for (uint32_t i = 0; i < cnt; i++) {
@@ -144,6 +165,8 @@ static void wire_home_tiles(lv_obj_t *obj)
 }
 
 /* ---- Per-screen runtime hooks -------------------------------------------- */
+static void wire_back_gesture(lv_obj_t *scr);
+
 static void ui_after_load(const char *name, lv_obj_t *scr)
 {
     if (!scr) {
@@ -161,6 +184,10 @@ static void ui_after_load(const char *name, lv_obj_t *scr)
         weather_clock_start(scr);
     } else if (strcmp(name, "home") == 0) {
         wire_home_tiles(scr);
+    } else if (strcmp(name, "wifi") == 0 || strcmp(name, "bluetooth") == 0 ||
+               strcmp(name, "display_ui") == 0 || strcmp(name, "sound") == 0 ||
+               strcmp(name, "battery") == 0 || strcmp(name, "about") == 0) {
+        wire_back_gesture(scr); /* edge-swipe back to settings when opened from there */
     }
     /* Note: radar sweep is driven by the XML timeline tl_radar_sweep;
      * radar_init_animations() is intentionally not called to avoid
@@ -237,6 +264,30 @@ lv_obj_t *ui_load_home(void)
     return ui_nav_go("home");
 }
 
+/* Edge-swipe back: swipe starting at the left/right screen edge returns to
+ * the previous screen (settings) when this screen was opened from there.
+ * Mid-screen swipes still belong to tabviews/sliders. */
+static void ui_back_gesture_cb(lv_event_t *e)
+{
+    lv_indev_t *indev = lv_indev_active();
+    if (!indev) return;
+    lv_dir_t dir = lv_indev_get_gesture_dir(indev);
+    lv_point_t p;
+    lv_indev_get_point(indev, &p);
+    lv_obj_t *scr = lv_screen_active();
+    int32_t sw = scr ? lv_obj_get_width(scr) : 720;
+    bool edge = (dir == LV_DIR_RIGHT && p.x <= 28) || (dir == LV_DIR_LEFT && p.x >= sw - 28);
+    if (!edge) return;
+    if (s_nav_depth >= 2 && strcmp(s_nav_stack[s_nav_depth - 2], "settings") == 0) {
+        ui_nav_back();
+    }
+}
+
+static void wire_back_gesture(lv_obj_t *scr)
+{
+    lv_obj_add_event_cb(scr, ui_back_gesture_cb, LV_EVENT_GESTURE, NULL);
+}
+
 /* ---- lv_xml_register_event_cb shim (see lv_xml_compat.h) ------------------ */
 typedef struct {
     const char *name;
@@ -282,6 +333,15 @@ void ui_runtime_register_all(void)
     lv_xml_register_event_cb(NULL, "wifi_speed_canvas_init", wifi_speed_canvas_init);
     lv_xml_register_event_cb(NULL, "ui_theme_screen_loaded", ui_theme_screen_loaded);
     lv_xml_register_event_cb(NULL, "ui_toggle_theme_cb", ui_toggle_theme_cb);
+    lv_xml_register_event_cb(NULL, "settings_init_cb", settings_init_cb);
+    lv_xml_register_event_cb(NULL, "settings_back_cb", settings_back_cb);
+    lv_xml_register_event_cb(NULL, "settings_open_wifi_cb", settings_open_wifi_cb);
+    lv_xml_register_event_cb(NULL, "settings_open_bt_cb", settings_open_bt_cb);
+    lv_xml_register_event_cb(NULL, "settings_open_display_cb", settings_open_display_cb);
+    lv_xml_register_event_cb(NULL, "settings_open_sound_cb", settings_open_sound_cb);
+    lv_xml_register_event_cb(NULL, "settings_open_battery_cb", settings_open_battery_cb);
+    lv_xml_register_event_cb(NULL, "settings_open_pinout_cb", settings_open_pinout_cb);
+    lv_xml_register_event_cb(NULL, "settings_open_about_cb", settings_open_about_cb);
 
     scope_register_callbacks(); /* scope_pin_clicked_event */
     ui_fragments_register();    /* radar_refresh_event + header_pin_clicked_event */

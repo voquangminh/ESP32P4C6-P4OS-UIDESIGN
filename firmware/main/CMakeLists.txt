@@ -27,10 +27,10 @@ idf_component_register(
         "../../screens/control_center.c"
         "../../screens/display_ui.c"
         "../../screens/pin_scope.c"
-        # NOTE: components/*_gen.c in the repo are unprocessed editor
-        # templates (raw $vars / {'expr'} placeholders, LV_XML_EVAL macros)
-        # and do not compile as-is. They are excluded until a proper C
-        # export from LVGL Pro replaces them; then re-add COMPONENT_GEN_SRCS.
+        # components/*_gen.c are editor-exported; their $var / {'expr'}
+        # identifier placeholders were sanitized to plain C identifiers in
+        # place (see components/*_gen.c) so they compile as-is.
+        ${COMPONENT_GEN_SRCS}
         ${SCREEN_GEN_SRCS}
     INCLUDE_DIRS
         "."

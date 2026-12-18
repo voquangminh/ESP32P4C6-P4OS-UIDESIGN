@@ -107,6 +107,8 @@
 							text=""
 							style_text_align="center"
 							style_text_color="0x07131d"
+							clickable="false"
+							scrollable="false"
 						/>
 						<lv_label
 							width="100%"
@@ -114,6 +116,8 @@
 							text="Ring"
 							style_text_align="center"
 							style_text_color="0x07131d"
+							clickable="false"
+							scrollable="false"
 						/>
 					</lv_button>
 
@@ -139,6 +143,8 @@
 							text=""
 							style_text_align="center"
 							style_text_color="0x8ea4b8"
+							clickable="false"
+							scrollable="false"
 						/>
 						<lv_label
 							width="100%"
@@ -146,6 +152,8 @@
 							text="Vibration"
 							style_text_align="center"
 							style_text_color="0xe8f2f8"
+							clickable="false"
+							scrollable="false"
 						/>
 					</lv_button>
 
@@ -174,11 +182,14 @@
 							style_bg_opa="0"
 							style_border_width="0"
 							style_pad_all="0"
+							clickable="false"
 						>
 							<lv_label
 								align="center"
 								text=""
 								style_text_color="0x8ea4b8"
+								clickable="false"
+								scrollable="false"
 							/>
 							<lv_obj
 								width="22"
@@ -189,6 +200,8 @@
 								style_transform_rotation="450"
 								style_transform_pivot_x="50%"
 								style_transform_pivot_y="50%"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_obj>
 
@@ -198,6 +211,8 @@
 							text="Silent"
 							style_text_align="center"
 							style_text_color="0xe8f2f8"
+							clickable="false"
+							scrollable="false"
 						/>
 					</lv_button>
 				</lv_obj>
@@ -287,6 +302,8 @@
 								text=""
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -327,6 +344,8 @@
 								text=""
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -415,6 +434,8 @@
 								text="1"
 								align="center"
 								style_text_color="0x07131d"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -435,6 +456,8 @@
 								text="2"
 								align="center"
 								style_text_color="0x07131d"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -455,6 +478,8 @@
 								text="3"
 								align="center"
 								style_text_color="0x07131d"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -476,6 +501,8 @@
 								text="4"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -497,6 +524,8 @@
 								text="5"
 								align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -674,6 +703,8 @@
 									text=""
 									align="center"
 									style_text_color="0xe8f2f8"
+									clickable="false"
+									scrollable="false"
 								/>
 							</lv_button>
 
@@ -718,6 +749,8 @@
 									text=""
 									align="center"
 									style_text_color="0xe8f2f8"
+									clickable="false"
+									scrollable="false"
 								/>
 							</lv_button>
 						</lv_obj>

@@ -2,6 +2,7 @@
 	<styles>
 		<!-- Các style có sẵn của bạn giữ nguyên -->
 		<style name="scope_no_dot" width="0" height="0" />
+		<style name="pinout_btn_press" opa="180" translate_y="2" />
 	</styles>
 	<styles>
 		<style name="style_3" />
@@ -5915,12 +5916,15 @@
 							style_pad_all="2"
 							style_radius="8"
 						>
+							<style name="pinout_btn_press" selector="pressed" />
 							<lv_label
 								align="center"
 								width="100%"
 								text="MIPI DSI"
 								style_text_align="center"
 								style_text_color="0x0b1726"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -5935,12 +5939,15 @@
 							style_pad_all="2"
 							style_radius="8"
 						>
+							<style name="pinout_btn_press" selector="pressed" />
 							<lv_label
 								align="center"
 								width="100%"
 								text="MIPI CSI"
 								style_text_align="center"
 								style_text_color="0x0b1726"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -5962,12 +5969,15 @@
 							style_shadow_spread="2"
 							style_shadow_opa="60"
 						>
+							<style name="pinout_btn_press" selector="pressed" />
 							<lv_label
 								align="center"
 								width="100%"
 								text="ESP32-P4 + C6 (U4)"
 								style_text_align="center"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -5984,12 +5994,15 @@
 							style_pad_all="2"
 							style_radius="7"
 						>
+							<style name="pinout_btn_press" selector="pressed" />
 							<lv_label
 								align="center"
 								width="100%"
 								text="ES8311 Audio"
 								style_text_align="center"
 								style_text_color="0x0b1726"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -6004,12 +6017,15 @@
 							style_pad_all="2"
 							style_radius="7"
 						>
+							<style name="pinout_btn_press" selector="pressed" />
 							<lv_label
 								align="center"
 								width="100%"
 								text="Speaker"
 								style_text_align="center"
 								style_text_color="0x0b1726"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -6024,12 +6040,15 @@
 							style_pad_all="2"
 							style_radius="7"
 						>
+							<style name="pinout_btn_press" selector="pressed" />
 							<lv_label
 								align="center"
 								width="100%"
 								text="Mic"
 								style_text_align="center"
 								style_text_color="0x0b1726"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -6046,12 +6065,15 @@
 							style_pad_all="2"
 							style_radius="7"
 						>
+							<style name="pinout_btn_press" selector="pressed" />
 							<lv_label
 								align="center"
 								width="100%"
 								text="CH340 UART"
 								style_text_align="center"
 								style_text_color="0x0b1726"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<!-- Hàng 2: USB OTG | Mic -->
@@ -6067,12 +6089,15 @@
 							style_pad_all="2"
 							style_radius="7"
 						>
+							<style name="pinout_btn_press" selector="pressed" />
 							<lv_label
 								align="center"
 								width="100%"
 								text="USB OTG"
 								style_text_align="center"
 								style_text_color="0x0b1726"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -6087,12 +6112,15 @@
 							style_pad_all="2"
 							style_radius="7"
 						>
+							<style name="pinout_btn_press" selector="pressed" />
 							<lv_label
 								align="center"
 								width="100%"
 								text="USB Hub"
 								style_text_align="center"
 								style_text_color="0x0b1726"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -6109,12 +6137,15 @@
 							style_pad_all="2"
 							style_radius="7"
 						>
+							<style name="pinout_btn_press" selector="pressed" />
 							<lv_label
 								align="center"
 								width="100%"
 								text="Power / LDO"
 								style_text_align="center"
 								style_text_color="0x0b1726"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -6129,12 +6160,15 @@
 							style_pad_all="2"
 							style_radius="7"
 						>
+							<style name="pinout_btn_press" selector="pressed" />
 							<lv_label
 								align="center"
 								width="100%"
 								text="TF / SDMMC"
 								style_text_align="center"
 								style_text_color="0x0b1726"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -6150,7 +6184,9 @@
 							style_border_width="1"
 							style_pad_all="1"
 							style_radius="50"
-						/>
+						>
+							<style name="pinout_btn_press" selector="pressed" />
+						</lv_button>
 						<lv_button
 							height="18"
 							width="50"
@@ -6162,7 +6198,9 @@
 							style_border_width="1"
 							style_pad_all="1"
 							style_radius="50"
-						/>
+						>
+							<style name="pinout_btn_press" selector="pressed" />
+						</lv_button>
 						<lv_button
 							height="30"
 							width="65"
@@ -6174,7 +6212,9 @@
 							style_border_width="1"
 							style_pad_all="1"
 							style_radius="3"
-						/>
+						>
+							<style name="pinout_btn_press" selector="pressed" />
+						</lv_button>
 
 						<lv_label
 							x="105"
@@ -6984,10 +7024,13 @@ Baud: 115200 bps"
 							style_pad_right="10"
 							style_radius="8"
 						>
+							<style name="pinout_btn_press" selector="pressed" />
 							<lv_label
 								align="center"
 								text="All (88)"
 								style_text_color="0xffffff"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -7000,10 +7043,13 @@ Baud: 115200 bps"
 							style_pad_right="10"
 							style_radius="8"
 						>
+							<style name="pinout_btn_press" selector="pressed" />
 							<lv_label
 								align="center"
 								text="Firmware"
 								style_text_color="0x75e3b0"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -7016,10 +7062,13 @@ Baud: 115200 bps"
 							style_pad_right="10"
 							style_radius="8"
 						>
+							<style name="pinout_btn_press" selector="pressed" />
 							<lv_label
 								align="center"
 								text="Connected"
 								style_text_color="0x65d9ff"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 						<lv_button
@@ -7032,10 +7081,13 @@ Baud: 115200 bps"
 							style_pad_right="10"
 							style_radius="8"
 						>
+							<style name="pinout_btn_press" selector="pressed" />
 							<lv_label
 								align="center"
 								text="Expansion"
 								style_text_color="0xb49aff"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -8095,11 +8147,14 @@ Baud: 115200 bps"
 							style_border_width="0"
 							style_radius="50"
 						>
+							<style name="pinout_btn_press" selector="pressed" />
 							<lv_label
 								name="lbl_scope_start"
 								align="center"
 								text="Start"
 								style_text_color="0xffffff"
+								clickable="false"
+								scrollable="false"
 							/>
 							<event_cb
 								callback="scope_start_clicked"
@@ -8118,11 +8173,14 @@ Baud: 115200 bps"
 							style_border_width="0"
 							style_radius="50"
 						>
+							<style name="pinout_btn_press" selector="pressed" />
 							<lv_label
 								name="lbl_scope_pause"
 								align="center"
 								text="Pause"
 								style_text_color="0xffffff"
+								clickable="false"
+								scrollable="false"
 							/>
 							<event_cb
 								callback="scope_pause_clicked"
@@ -8138,10 +8196,13 @@ Baud: 115200 bps"
 							style_border_width="1"
 							style_radius="50"
 						>
+							<style name="pinout_btn_press" selector="pressed" />
 							<lv_label
 								align="center"
 								text="Clear"
 								style_text_color="0xe8f2f8"
+								clickable="false"
+								scrollable="false"
 							/>
 							<event_cb
 								callback="scope_clear_clicked"

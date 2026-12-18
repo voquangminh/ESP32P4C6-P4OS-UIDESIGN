@@ -1,0 +1,561 @@
+<screen>
+	<styles>
+		<style name="settings_press" opa="180" bg_color="0x1e3044" border_color="0x54dfff" translate_y="2" />
+		<style
+			name="settings_row"
+			bg_color="0x14212e"
+			bg_opa="255"
+			border_color="0x263852"
+			border_width="1"
+			radius="16"
+			pad_left="16"
+			pad_right="18"
+			pad_top="10"
+			pad_bottom="10"
+			pad_column="16"
+			layout="flex"
+			flex_flow="row"
+			flex_cross_place="center"
+		/>
+	</styles>
+
+	<view
+		scrollbar_mode="off"
+		scrollable="false"
+		style_bg_color="0x07131d"
+		style_bg_opa="255"
+		style_flex_flow="column"
+		style_layout="flex"
+		style_pad_all="0"
+		style_text_color="0xe8f2f8"
+	>
+		<remove_theme selector="main" />
+		<remove_theme selector="scrollbar" />
+
+		<!-- HEADER: nút Back tròn + tiêu đề + badge OS -->
+		<lv_obj
+			width="100%"
+			height="64"
+			scrollable="false"
+			style_bg_opa="0"
+			style_border_width="0"
+			style_pad_left="14"
+			style_pad_right="14"
+			style_pad_top="10"
+			style_pad_bottom="6"
+			style_layout="flex"
+			style_flex_flow="row"
+			style_flex_cross_place="center"
+			style_flex_main_place="space_between"
+		>
+			<lv_obj
+				width="content"
+				height="content"
+				scrollable="false"
+				style_bg_opa="0"
+				style_border_width="0"
+				style_pad_all="0"
+				style_pad_column="14"
+				style_layout="flex"
+				style_flex_flow="row"
+				style_flex_cross_place="center"
+			>
+				<lv_button
+					name="btn_settings_back"
+					width="44"
+					height="44"
+					style_bg_color="0x14212e"
+					style_bg_opa="255"
+					style_border_color="0x263852"
+					style_border_width="1"
+					style_radius="50"
+				>
+					<remove_theme selector="main" />
+					<remove_theme selector="pressed" />
+					<style name="settings_press" selector="pressed" />
+					<event_cb callback="settings_back_cb" trigger="clicked" />
+					<lv_label
+						text="&lt;"
+						align="center"
+						style_text_color="0xe8f2f8"
+						clickable="false"
+						scrollable="false"
+					/>
+				</lv_button>
+				<lv_label text="Settings" style_text_color="0xe8f2f8" />
+			</lv_obj>
+
+			<lv_obj
+				width="content"
+				height="34"
+				scrollable="false"
+				style_bg_color="0x0b1726"
+				style_bg_opa="255"
+				style_border_color="0x263852"
+				style_border_width="1"
+				style_radius="17"
+				style_pad_left="12"
+				style_pad_right="12"
+				style_layout="flex"
+				style_flex_flow="row"
+				style_flex_cross_place="center"
+				style_flex_main_place="center"
+			>
+				<remove_theme selector="main" />
+				<lv_label
+					text="P4-C6 OS"
+					align="center"
+					style_text_color="0x54dfff"
+				/>
+			</lv_obj>
+		</lv_obj>
+
+		<!-- DANH SÁCH CÀI ĐẶT -->
+		<lv_obj
+			name="settings_list"
+			width="100%"
+			style_flex_grow="1"
+			scrollable="true"
+			style_bg_opa="0"
+			style_border_width="0"
+			style_pad_all="14"
+			style_pad_row="10"
+			style_layout="flex"
+			style_flex_flow="column"
+		>
+			<remove_theme selector="main" />
+
+			<lv_button name="item_set_wifi" width="100%" height="68">
+				<remove_theme selector="main" />
+				<remove_theme selector="pressed" />
+				<style name="settings_row" />
+				<style name="settings_press" selector="pressed" />
+				<event_cb callback="settings_open_wifi_cb" trigger="clicked" />
+				<lv_obj
+					width="42"
+					height="42"
+					scrollable="false"
+					clickable="false"
+					style_bg_color="0x54dfff"
+					style_bg_opa="255"
+					style_border_width="0"
+					style_radius="50"
+				>
+					<remove_theme selector="main" />
+					<lv_label
+						text=""
+						align="center"
+						style_text_color="0x07131d"
+						clickable="false"
+						scrollable="false"
+					/>
+				</lv_obj>
+				<lv_obj
+					width="content"
+					height="content"
+					style_flex_grow="1"
+					scrollable="false"
+					clickable="false"
+					style_bg_opa="0"
+					style_border_width="0"
+					style_pad_all="0"
+					style_pad_row="4"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_label text="Wi-Fi" style_text_color="0xe8f2f8" clickable="false" scrollable="false" />
+					<lv_label
+						name="lbl_set_wifi_sub"
+						text="Home_WiFi_5G • Connected"
+						style_text_color="0x8ea4b8"
+						clickable="false"
+						scrollable="false"
+					/>
+				</lv_obj>
+				<lv_label text=">" style_text_color="0x8ea4b8" clickable="false" scrollable="false" />
+			</lv_button>
+
+			<lv_button name="item_set_bt" width="100%" height="68">
+				<remove_theme selector="main" />
+				<remove_theme selector="pressed" />
+				<style name="settings_row" />
+				<style name="settings_press" selector="pressed" />
+				<event_cb callback="settings_open_bt_cb" trigger="clicked" />
+				<lv_obj
+					width="42"
+					height="42"
+					scrollable="false"
+					clickable="false"
+					style_bg_color="0x3b82f6"
+					style_bg_opa="255"
+					style_border_width="0"
+					style_radius="50"
+				>
+					<remove_theme selector="main" />
+					<lv_label
+						text=""
+						align="center"
+						style_text_color="0xffffff"
+						clickable="false"
+						scrollable="false"
+					/>
+				</lv_obj>
+				<lv_obj
+					width="content"
+					height="content"
+					style_flex_grow="1"
+					scrollable="false"
+					clickable="false"
+					style_bg_opa="0"
+					style_border_width="0"
+					style_pad_all="0"
+					style_pad_row="4"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_label text="Bluetooth" style_text_color="0xe8f2f8" clickable="false" scrollable="false" />
+					<lv_label
+						name="lbl_set_bt_sub"
+						text="On • 2 Devices"
+						style_text_color="0x8ea4b8"
+						clickable="false"
+						scrollable="false"
+					/>
+				</lv_obj>
+				<lv_label text=">" style_text_color="0x8ea4b8" clickable="false" scrollable="false" />
+			</lv_button>
+
+			<lv_button name="item_set_display" width="100%" height="68">
+				<remove_theme selector="main" />
+				<remove_theme selector="pressed" />
+				<style name="settings_row" />
+				<style name="settings_press" selector="pressed" />
+				<event_cb
+					callback="settings_open_display_cb"
+					trigger="clicked"
+				/>
+				<lv_obj
+					width="42"
+					height="42"
+					scrollable="false"
+					clickable="false"
+					style_bg_color="0xffc16e"
+					style_bg_opa="255"
+					style_border_width="0"
+					style_radius="50"
+				>
+					<remove_theme selector="main" />
+					<lv_label
+						text=""
+						align="center"
+						style_text_color="0x07131d"
+						clickable="false"
+						scrollable="false"
+					/>
+				</lv_obj>
+				<lv_obj
+					width="content"
+					height="content"
+					style_flex_grow="1"
+					scrollable="false"
+					clickable="false"
+					style_bg_opa="0"
+					style_border_width="0"
+					style_pad_all="0"
+					style_pad_row="4"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_label text="Display" style_text_color="0xe8f2f8" clickable="false" scrollable="false" />
+					<lv_label
+						text="720x720 MIPI-DSI • Brightness &amp; Sleep"
+						style_text_color="0x8ea4b8"
+						clickable="false"
+						scrollable="false"
+					/>
+				</lv_obj>
+				<lv_label text=">" style_text_color="0x8ea4b8" clickable="false" scrollable="false" />
+			</lv_button>
+
+			<lv_button name="item_set_theme" width="100%" height="68">
+				<remove_theme selector="main" />
+				<remove_theme selector="pressed" />
+				<style name="settings_row" />
+				<style name="settings_press" selector="pressed" />
+				<lv_obj
+					width="42"
+					height="42"
+					scrollable="false"
+					clickable="false"
+					style_bg_color="0x2dd4bf"
+					style_bg_opa="255"
+					style_border_width="0"
+					style_radius="50"
+				>
+					<remove_theme selector="main" />
+					<lv_label
+						text=""
+						align="center"
+						style_text_color="0x07131d"
+						clickable="false"
+						scrollable="false"
+					/>
+				</lv_obj>
+				<lv_obj
+					width="content"
+					height="content"
+					style_flex_grow="1"
+					scrollable="false"
+					clickable="false"
+					style_bg_opa="0"
+					style_border_width="0"
+					style_pad_all="0"
+					style_pad_row="4"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_label text="Appearance" style_text_color="0xe8f2f8" clickable="false" scrollable="false" />
+					<lv_label
+						text="Dark / Light UI Theme"
+						style_text_color="0x8ea4b8"
+						clickable="false"
+						scrollable="false"
+					/>
+				</lv_obj>
+				<lv_switch
+					name="sw_settings_theme"
+					width="52"
+					height="26"
+					style_bg_color="0x263852"
+					style_bg_opa="255"
+				>
+					<event_cb
+						callback="ui_toggle_theme_cb"
+						trigger="value_changed"
+					/>
+				</lv_switch>
+			</lv_button>
+
+			<lv_button name="item_set_sound" width="100%" height="68">
+				<remove_theme selector="main" />
+				<remove_theme selector="pressed" />
+				<style name="settings_row" />
+				<style name="settings_press" selector="pressed" />
+				<event_cb callback="settings_open_sound_cb" trigger="clicked" />
+				<lv_obj
+					width="42"
+					height="42"
+					scrollable="false"
+					clickable="false"
+					style_bg_color="0x75e3b0"
+					style_bg_opa="255"
+					style_border_width="0"
+					style_radius="50"
+				>
+					<remove_theme selector="main" />
+					<lv_label
+						text=""
+						align="center"
+						style_text_color="0x07131d"
+						clickable="false"
+						scrollable="false"
+					/>
+				</lv_obj>
+				<lv_obj
+					width="content"
+					height="content"
+					style_flex_grow="1"
+					scrollable="false"
+					clickable="false"
+					style_bg_opa="0"
+					style_border_width="0"
+					style_pad_all="0"
+					style_pad_row="4"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_label
+						text="Sound &amp; Audio"
+						style_text_color="0xe8f2f8"
+						clickable="false"
+						scrollable="false"
+					/>
+					<lv_label
+						text="ES8311 Codec • Mic, Speaker &amp; 3-Band EQ"
+						style_text_color="0x8ea4b8"
+						clickable="false"
+						scrollable="false"
+					/>
+				</lv_obj>
+				<lv_label text=">" style_text_color="0x8ea4b8" clickable="false" scrollable="false" />
+			</lv_button>
+
+			<lv_button name="item_set_battery" width="100%" height="68">
+				<remove_theme selector="main" />
+				<remove_theme selector="pressed" />
+				<style name="settings_row" />
+				<style name="settings_press" selector="pressed" />
+				<event_cb
+					callback="settings_open_battery_cb"
+					trigger="clicked"
+				/>
+				<lv_obj
+					width="42"
+					height="42"
+					scrollable="false"
+					clickable="false"
+					style_bg_color="0x22c55e"
+					style_bg_opa="255"
+					style_border_width="0"
+					style_radius="50"
+				>
+					<remove_theme selector="main" />
+					<lv_label
+						text=""
+						align="center"
+						style_text_color="0xffffff"
+						clickable="false"
+						scrollable="false"
+					/>
+				</lv_obj>
+				<lv_obj
+					width="content"
+					height="content"
+					style_flex_grow="1"
+					scrollable="false"
+					clickable="false"
+					style_bg_opa="0"
+					style_border_width="0"
+					style_pad_all="0"
+					style_pad_row="4"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_label
+						text="Battery &amp; Power"
+						style_text_color="0xe8f2f8"
+						clickable="false"
+						scrollable="false"
+					/>
+					<lv_label
+						name="lbl_set_bat_sub"
+						text="85% • Eco &amp; Charging"
+						style_text_color="0x8ea4b8"
+						clickable="false"
+						scrollable="false"
+					/>
+				</lv_obj>
+				<lv_label text=">" style_text_color="0x8ea4b8" clickable="false" scrollable="false" />
+			</lv_button>
+
+			<lv_button name="item_set_pinout" width="100%" height="68">
+				<remove_theme selector="main" />
+				<remove_theme selector="pressed" />
+				<style name="settings_row" />
+				<style name="settings_press" selector="pressed" />
+				<event_cb
+					callback="settings_open_pinout_cb"
+					trigger="clicked"
+				/>
+				<lv_obj
+					width="42"
+					height="42"
+					scrollable="false"
+					clickable="false"
+					style_bg_color="0xf97316"
+					style_bg_opa="255"
+					style_border_width="0"
+					style_radius="50"
+				>
+					<remove_theme selector="main" />
+					<lv_label
+						text="OSC"
+						align="center"
+						style_text_color="0xffffff"
+						clickable="false"
+						scrollable="false"
+					/>
+				</lv_obj>
+				<lv_obj
+					width="content"
+					height="content"
+					style_flex_grow="1"
+					scrollable="false"
+					clickable="false"
+					style_bg_opa="0"
+					style_border_width="0"
+					style_pad_all="0"
+					style_pad_row="4"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_label
+						text="Pinout &amp; Scope"
+						style_text_color="0xe8f2f8"
+						clickable="false"
+						scrollable="false"
+					/>
+					<lv_label
+						text="ESP32-P4C6 Schematic &amp; 4CH Analyzer"
+						style_text_color="0x8ea4b8"
+						clickable="false"
+						scrollable="false"
+					/>
+				</lv_obj>
+				<lv_label text=">" style_text_color="0x8ea4b8" clickable="false" scrollable="false" />
+			</lv_button>
+
+			<lv_button name="item_set_about" width="100%" height="68">
+				<remove_theme selector="main" />
+				<remove_theme selector="pressed" />
+				<style name="settings_row" />
+				<style name="settings_press" selector="pressed" />
+				<event_cb callback="settings_open_about_cb" trigger="clicked" />
+				<lv_obj
+					width="42"
+					height="42"
+					scrollable="false"
+					clickable="false"
+					style_bg_color="0x38bdf8"
+					style_bg_opa="255"
+					style_border_width="0"
+					style_radius="50"
+				>
+					<remove_theme selector="main" />
+					<lv_label
+						text=""
+						align="center"
+						style_text_color="0x07131d"
+						clickable="false"
+						scrollable="false"
+					/>
+				</lv_obj>
+				<lv_obj
+					width="content"
+					height="content"
+					style_flex_grow="1"
+					scrollable="false"
+					clickable="false"
+					style_bg_opa="0"
+					style_border_width="0"
+					style_pad_all="0"
+					style_pad_row="4"
+					style_layout="flex"
+					style_flex_flow="column"
+				>
+					<lv_label text="About Device" style_text_color="0xe8f2f8" clickable="false" scrollable="false" />
+					<lv_label
+						text="ESP32-P4 + C6 • Firmware, CPU &amp; Memory"
+						style_text_color="0x8ea4b8"
+						clickable="false"
+						scrollable="false"
+					/>
+				</lv_obj>
+				<lv_label text=">" style_text_color="0x8ea4b8" clickable="false" scrollable="false" />
+			</lv_button>
+		</lv_obj>
+
+		<event_cb callback="settings_init_cb" trigger="{true}" />
+		<event_cb callback="ui_theme_screen_loaded" trigger="{true}" />
+	</view>
+</screen>

@@ -336,6 +336,8 @@
 								text="Eco"
 								style_text_align="center"
 								style_text_color="0x75e3b0"
+								clickable="false"
+								scrollable="false"
 							/>
 							<lv_label
 								width="100%"
@@ -343,6 +345,8 @@
 								text="160 MHz"
 								style_text_align="center"
 								style_text_color="0x8ea4b8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -367,6 +371,8 @@
 								text="Balanced"
 								style_text_align="center"
 								style_text_color="0x07131d"
+								clickable="false"
+								scrollable="false"
 							/>
 							<lv_label
 								width="100%"
@@ -374,6 +380,8 @@
 								text="360 MHz"
 								style_text_align="center"
 								style_text_color="0x07131d"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 
@@ -399,6 +407,8 @@
 								text="Turbo"
 								style_text_align="center"
 								style_text_color="0xffc16e"
+								clickable="false"
+								scrollable="false"
 							/>
 							<lv_label
 								width="100%"
@@ -406,6 +416,8 @@
 								text="400 MHz"
 								style_text_align="center"
 								style_text_color="0x8ea4b8"
+								clickable="false"
+								scrollable="false"
 							/>
 						</lv_button>
 					</lv_obj>
@@ -648,6 +660,7 @@
 						style_border_width="1"
 						style_radius="50"
 					>
+						<style name="bat_btn_press" selector="pressed" />
 						<remove_theme selector="main" />
 						<remove_theme selector="pressed" />
 
@@ -655,6 +668,8 @@
 							text="Deep Sleep"
 							align="center"
 							style_text_color="0x54dfff"
+							clickable="false"
+							scrollable="false"
 						/>
 					</lv_button>
 					<lv_button
@@ -666,6 +681,7 @@
 						style_border_width="0"
 						style_radius="50"
 					>
+						<style name="bat_btn_press" selector="pressed" />
 						<remove_theme selector="main" />
 						<remove_theme selector="pressed" />
 
@@ -673,6 +689,8 @@
 							text="Restart System"
 							align="center"
 							style_text_color="0x07131d"
+							clickable="false"
+							scrollable="false"
 						/>
 					</lv_button>
 				</lv_obj>

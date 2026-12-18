@@ -43,3 +43,8 @@ CONFIG_BSP_WIFI_C6_HOSTED=n
 CONFIG_BSP_REAL_CAMERA=n
 CONFIG_BSP_REAL_BATTERY_ADC=n
 CONFIG_UI_RUNTIME_XML=n
+# Settings title font (screens/settings.xml uses montserrat_24)
+CONFIG_LV_FONT_MONTSERRAT_24=y
+# Touch: 100Hz indev polling (follows refr period in LVGL 9.6) + tighter scroll limit for light taps
+CONFIG_LV_DEF_REFR_PERIOD=10
+CONFIG_LV_INDEV_DEF_SCROLL_LIMIT=6

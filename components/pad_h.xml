@@ -36,6 +36,8 @@
 			text="$num"
 			style_text_align="center"
 			style_text_color="$col"
+			clickable="false"
+			scrollable="false"
 		/>
 		<lv_label
 			width="100%"
@@ -43,6 +45,8 @@
 			text="$net"
 			style_text_align="center"
 			style_text_color="0xe8f2f8"
+			clickable="false"
+			scrollable="false"
 		/>
 	</view>
 </component>

@@ -21,8 +21,9 @@
 #include "../../screens/weatherclock.c"
 #include "../../screens/wifiscan5s.c"
 
-/* screens/header_pin.c equivalent (see note above). */
-static void header_pin_clicked_event_fw(lv_event_t *e)
+/* screens/header_pin.c equivalent (see note above). Non-static: generated
+ * component code (header_row_gen.c) references it directly by name. */
+void header_pin_clicked_event(lv_event_t *e)
 {
     lv_obj_t *btn = lv_event_get_target(e);
     const char *desc = lv_obj_get_name(btn);
@@ -32,6 +33,22 @@ static void header_pin_clicked_event_fw(lv_event_t *e)
 
     lv_obj_t *screen = lv_screen_active();
     lv_obj_t *lbl_detail = lv_obj_find_by_name(screen, "lbl_header_pin_detail");
+    if (lbl_detail) {
+        lv_label_set_text(lbl_detail, desc);
+    }
+}
+
+/* Pads tab click (pad_v/pad_h <event_cb>): show the pad name in the detail
+ * label when present (referenced directly by the generated component code). */
+void pad_clicked_event(lv_event_t *e)
+{
+    lv_obj_t *btn = lv_event_get_target(e);
+    const char *desc = btn ? lv_obj_get_name(btn) : NULL;
+    if (!desc) {
+        return;
+    }
+    lv_obj_t *screen = lv_screen_active();
+    lv_obj_t *lbl_detail = screen ? lv_obj_find_by_name(screen, "lbl_header_pin_detail") : NULL;
     if (lbl_detail) {
         lv_label_set_text(lbl_detail, desc);
     }
@@ -55,5 +72,6 @@ void weather_clock_start(lv_obj_t *screen)
 void ui_fragments_register(void)
 {
     lv_xml_register_event_cb(NULL, "radar_refresh_event", radar_refresh_event);
-    lv_xml_register_event_cb(NULL, "header_pin_clicked_event", header_pin_clicked_event_fw);
+    lv_xml_register_event_cb(NULL, "header_pin_clicked_event", header_pin_clicked_event);
+    lv_xml_register_event_cb(NULL, "pad_clicked_event", pad_clicked_event);
 }

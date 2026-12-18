@@ -22,6 +22,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/screens/home_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/music_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/pinout_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/settings_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/sound_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/weather_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/wifi_gen.c)
