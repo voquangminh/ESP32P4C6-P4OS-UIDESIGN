@@ -56,11 +56,8 @@ extern "C" {
  * GLOBAL PROTOTYPES
  **********************/
 
-static inline bool myuidesign_check_target(unsigned int target)
-{
-    (void)target;
-    return true;
-}
+/* myuidesign_check_target() is provided by myuidesign_gen.c (declared in
+ * myuidesign_gen.h, included at the end of this file). */
 
 /* Hand-written event callbacks referenced by generated screen/component code
  * (<event_cb callback="..."> in XML). Implemented in screens/mydesign.c,
@@ -87,16 +84,18 @@ extern void settings_open_display_cb(lv_event_t * e);
 extern void settings_open_pinout_cb(lv_event_t * e);
 extern void settings_open_sound_cb(lv_event_t * e);
 extern void settings_open_wifi_cb(lv_event_t * e);
+extern void radar_refresh_event(lv_event_t * e);
+extern void scope_pin_clicked_event(lv_event_t * e);
 extern void ui_theme_screen_loaded(lv_event_t * e);
 extern void ui_toggle_theme_cb(lv_event_t * e);
 extern void wifi_speed_canvas_init(lv_event_t * e);
 
 
-/* MDI icon assets (screens/icons_gen.c): A8 alpha masks recolored white */
-extern const lv_image_dsc_t * ui_icon_lookup(const char * name);
+/* Vietnamese-capable font (globals.xml <fonts> vi_14; weak fallback C in fonts/vi_font_14.c) */
+extern const lv_font_t lv_font_vi_14;
 
 /* Component creators (declared in the component gen headers; screen gens call them) */
-lv_obj_t * app_tile_create(lv_obj_t * parent, const char * app_id, const char * icon, const char * title, lv_color_t col, const char * sub, lv_color_t col2);
+lv_obj_t * app_tile_create(lv_obj_t * parent, const char * app_id, const void * icon, const char * title, lv_color_t col, const char * sub, lv_color_t col2, int32_t w, int32_t h);
 lv_obj_t * header_row_create(lv_obj_t * parent, const char * p1, const char * p2, lv_color_t c1, lv_color_t c2, const char * desc1, const char * desc2);
 lv_obj_t * heat_row_create(lv_obj_t * parent, lv_color_t c1, lv_color_t c2, lv_color_t c3, lv_color_t c4, lv_color_t c5, lv_color_t c6);
 lv_obj_t * pad_h_create(lv_obj_t * parent, const char * num, const char * net, lv_color_t col, const char * info);
@@ -104,6 +103,10 @@ lv_obj_t * pad_v_create(lv_obj_t * parent, const char * num, const char * net, l
 lv_obj_t * pin_label_pair_create(lv_obj_t * parent, const char * t_left, const char * t_right, lv_color_t c_left, lv_color_t c_right, const char * n_left, const char * n_right, lv_color_t bl, lv_color_t br, lv_color_t sl, lv_color_t sr);
 lv_obj_t * pin_pair_create(lv_obj_t * parent, lv_color_t c_left, lv_color_t c_right, const char * n_left, const char * n_right);
 lv_obj_t * scope_pin_create(lv_obj_t * parent, const char * pin, const char * lvl, lv_color_t col, lv_color_t brd);
+
+/* Generated project declarations (screens, images, subjects, callbacks).
+ * Included last: it includes this header itself, resolved by the guards. */
+#include "myuidesign_gen.h"
 
 #ifdef __cplusplus
 } /*extern "C"*/

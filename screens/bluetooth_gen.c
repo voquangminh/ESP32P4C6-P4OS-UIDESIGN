@@ -35,17 +35,21 @@ lv_obj_t * bluetooth_create(void)
     LV_TRACE_OBJ_CREATE("begin");
 
     static lv_style_t bluetooth_tab_checked;
+    static lv_style_t bluetooth_btn_press;
 
     static bool style_inited = false;
 
     if (!style_inited) {
         /*Init all styles*/
         lv_style_init(&bluetooth_tab_checked);
+        lv_style_init(&bluetooth_btn_press);
 
         lv_style_set_text_color(&bluetooth_tab_checked, lv_color_hex(0x54dfff));
         lv_style_set_border_color(&bluetooth_tab_checked, lv_color_hex(0x54dfff));
         lv_style_set_border_width(&bluetooth_tab_checked, 3);
         lv_style_set_border_side(&bluetooth_tab_checked, LV_BORDER_SIDE_BOTTOM);
+        lv_style_set_opa(&bluetooth_btn_press, 180);
+        lv_style_set_translate_y(&bluetooth_btn_press, 2);
 
         style_inited = true;
     }
@@ -151,11 +155,20 @@ lv_obj_t * bluetooth_create(void)
         lv_obj_set_height(btn_bt_scan, 36);
         lv_obj_set_style_radius(btn_bt_scan, 18, 0);
         lv_obj_set_style_bg_color(btn_bt_scan, lv_color_hex(0x54dfff), 0);
-        lv_obj_set_style_border_width(btn_bt_scan, 0, 0);
+        lv_obj_set_style_border_width(btn_bt_scan, 1, 0);
+        lv_obj_set_style_shadow_color(btn_bt_scan, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_bt_scan, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_bt_scan, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_bt_scan, 120, 0);
+        lv_obj_set_style_border_color(btn_bt_scan, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_bt_scan, 85, 0);
+        lv_obj_add_style(btn_bt_scan, &bluetooth_btn_press, LV_STATE_PRESSED);
         lv_obj_t * lv_label_0 = lv_label_create(btn_bt_scan);
         lv_label_set_text(lv_label_0, "Scan");
         lv_obj_set_align(lv_label_0, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_0, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_0, false);
+        lv_obj_set_scrollable(lv_label_0, false);
 
         lv_obj_t * lv_obj_4 = lv_obj_create(lv_tabview_tab_0);
         lv_obj_set_width(lv_obj_4, lv_pct(100));
@@ -496,11 +509,20 @@ lv_obj_t * bluetooth_create(void)
         lv_obj_set_height(btn_bt_radar_refresh, 36);
         lv_obj_set_style_radius(btn_bt_radar_refresh, 18, 0);
         lv_obj_set_style_bg_color(btn_bt_radar_refresh, lv_color_hex(0x54dfff), 0);
-        lv_obj_set_style_border_width(btn_bt_radar_refresh, 0, 0);
+        lv_obj_set_style_border_width(btn_bt_radar_refresh, 1, 0);
+        lv_obj_set_style_shadow_color(btn_bt_radar_refresh, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_bt_radar_refresh, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_bt_radar_refresh, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_bt_radar_refresh, 120, 0);
+        lv_obj_set_style_border_color(btn_bt_radar_refresh, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_bt_radar_refresh, 85, 0);
+        lv_obj_add_style(btn_bt_radar_refresh, &bluetooth_btn_press, LV_STATE_PRESSED);
         lv_obj_t * lv_label_17 = lv_label_create(btn_bt_radar_refresh);
         lv_label_set_text(lv_label_17, "Refresh");
         lv_obj_set_align(lv_label_17, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_17, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_17, false);
+        lv_obj_set_scrollable(lv_label_17, false);
 
         lv_obj_t * lv_obj_17 = lv_obj_create(lv_tabview_tab_1);
         lv_obj_set_width(lv_obj_17, lv_pct(100));

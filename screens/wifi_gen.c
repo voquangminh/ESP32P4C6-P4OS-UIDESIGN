@@ -82,6 +82,7 @@ lv_obj_t * wifi_create(void)
 
     static lv_style_t wifi_tab_checked;
     static lv_style_t wifi_tab_checked2;
+    static lv_style_t wifi_btn_press;
 
     static bool style_inited = false;
 
@@ -89,6 +90,7 @@ lv_obj_t * wifi_create(void)
         /*Init all styles*/
         lv_style_init(&wifi_tab_checked);
         lv_style_init(&wifi_tab_checked2);
+        lv_style_init(&wifi_btn_press);
 
         lv_style_set_text_color(&wifi_tab_checked, lv_color_hex(0x54dfff));
         lv_style_set_border_color(&wifi_tab_checked, lv_color_hex(0x54dfff));
@@ -98,6 +100,8 @@ lv_obj_t * wifi_create(void)
         lv_style_set_border_color(&wifi_tab_checked2, lv_color_hex(0x54dfff));
         lv_style_set_border_width(&wifi_tab_checked2, 2);
         lv_style_set_border_side(&wifi_tab_checked2, LV_BORDER_SIDE_BOTTOM);
+        lv_style_set_opa(&wifi_btn_press, 180);
+        lv_style_set_translate_y(&wifi_btn_press, 2);
 
         style_inited = true;
     }
@@ -204,12 +208,20 @@ lv_obj_t * wifi_create(void)
         lv_obj_set_height(btn_wifi_scan, 36);
         lv_obj_set_style_radius(btn_wifi_scan, 50, 0);
         lv_obj_set_style_bg_color(btn_wifi_scan, lv_color_hex(0xfffb54), 0);
-        lv_obj_set_style_shadow_color(btn_wifi_scan, lv_color_hex(0x54ff64), 0);
-        lv_obj_set_style_border_width(btn_wifi_scan, 0, 0);
+        lv_obj_set_style_border_width(btn_wifi_scan, 1, 0);
+        lv_obj_set_style_shadow_color(btn_wifi_scan, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_wifi_scan, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_wifi_scan, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_wifi_scan, 120, 0);
+        lv_obj_set_style_border_color(btn_wifi_scan, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_wifi_scan, 85, 0);
+        lv_obj_add_style(btn_wifi_scan, &wifi_btn_press, LV_STATE_PRESSED);
         lv_obj_t * lv_label_0 = lv_label_create(btn_wifi_scan);
         lv_label_set_text(lv_label_0, "Scan");
         lv_obj_set_align(lv_label_0, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_0, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_0, false);
+        lv_obj_set_scrollable(lv_label_0, false);
 
         lv_obj_t * lv_obj_4 = lv_obj_create(lv_tabview_tab_0);
         lv_obj_set_width(lv_obj_4, lv_pct(100));
@@ -528,11 +540,20 @@ lv_obj_t * wifi_create(void)
         lv_obj_set_height(lv_button_0, 36);
         lv_obj_set_style_radius(lv_button_0, 50, 0);
         lv_obj_set_style_bg_color(lv_button_0, lv_color_hex(0x54dfff), 0);
-        lv_obj_set_style_border_width(lv_button_0, 0, 0);
+        lv_obj_set_style_border_width(lv_button_0, 1, 0);
+        lv_obj_set_style_shadow_color(lv_button_0, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(lv_button_0, 12, 0);
+        lv_obj_set_style_shadow_offset_y(lv_button_0, 4, 0);
+        lv_obj_set_style_shadow_opa(lv_button_0, 120, 0);
+        lv_obj_set_style_border_color(lv_button_0, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(lv_button_0, 85, 0);
+        lv_obj_add_style(lv_button_0, &wifi_btn_press, LV_STATE_PRESSED);
         lv_obj_t * lv_label_10 = lv_label_create(lv_button_0);
         lv_label_set_text(lv_label_10, "Refresh");
         lv_obj_set_align(lv_label_10, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_10, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_10, false);
+        lv_obj_set_scrollable(lv_label_10, false);
 
         lv_obj_t * lv_obj_16 = lv_obj_create(lv_tabview_tab_1);
         lv_obj_set_width(lv_obj_16, lv_pct(100));
@@ -1154,12 +1175,21 @@ lv_obj_t * wifi_create(void)
         lv_obj_set_height(btn_radar_refresh, 36);
         lv_obj_set_style_radius(btn_radar_refresh, 18, 0);
         lv_obj_set_style_bg_color(btn_radar_refresh, lv_color_hex(0x54dfff), 0);
-        lv_obj_set_style_border_width(btn_radar_refresh, 0, 0);
+        lv_obj_set_style_border_width(btn_radar_refresh, 1, 0);
+        lv_obj_set_style_shadow_color(btn_radar_refresh, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_radar_refresh, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_radar_refresh, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_radar_refresh, 120, 0);
+        lv_obj_set_style_border_color(btn_radar_refresh, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_radar_refresh, 85, 0);
+        lv_obj_add_style(btn_radar_refresh, &wifi_btn_press, LV_STATE_PRESSED);
         lv_obj_add_event_cb(btn_radar_refresh, radar_refresh_event, LV_EVENT_CLICKED, NULL);
         lv_obj_t * lv_label_53 = lv_label_create(btn_radar_refresh);
         lv_label_set_text(lv_label_53, "Refresh");
         lv_obj_set_align(lv_label_53, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_53, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_53, false);
+        lv_obj_set_scrollable(lv_label_53, false);
 
         lv_obj_t * lv_obj_59 = lv_obj_create(lv_tabview_tab_2);
         lv_obj_set_width(lv_obj_59, lv_pct(100));
@@ -1420,12 +1450,21 @@ lv_obj_t * wifi_create(void)
         lv_obj_set_height(btn_status_refresh, 36);
         lv_obj_set_style_radius(btn_status_refresh, 18, 0);
         lv_obj_set_style_bg_color(btn_status_refresh, lv_color_hex(0x54dfff), 0);
-        lv_obj_set_style_border_width(btn_status_refresh, 0, 0);
+        lv_obj_set_style_border_width(btn_status_refresh, 1, 0);
+        lv_obj_set_style_shadow_color(btn_status_refresh, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_status_refresh, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_status_refresh, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_status_refresh, 120, 0);
+        lv_obj_set_style_border_color(btn_status_refresh, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_status_refresh, 85, 0);
+        lv_obj_add_style(btn_status_refresh, &wifi_btn_press, LV_STATE_PRESSED);
         lv_obj_add_event_cb(btn_status_refresh, wifi_speed_canvas_init, LV_EVENT_CLICKED, NULL);
         lv_obj_t * lv_label_60 = lv_label_create(btn_status_refresh);
         lv_label_set_text(lv_label_60, "Refresh");
         lv_obj_set_align(lv_label_60, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_60, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_60, false);
+        lv_obj_set_scrollable(lv_label_60, false);
 
         lv_obj_t * lv_obj_75 = lv_obj_create(lv_tabview_tab_3);
         lv_obj_set_width(lv_obj_75, lv_pct(100));
@@ -4767,12 +4806,21 @@ lv_obj_t * wifi_create(void)
         lv_obj_set_height(btn_csi_run, 32);
         lv_obj_set_style_radius(btn_csi_run, 16, 0);
         lv_obj_set_style_bg_color(btn_csi_run, lv_color_hex(0x54dfff), 0);
-        lv_obj_set_style_border_width(btn_csi_run, 0, 0);
+        lv_obj_set_style_border_width(btn_csi_run, 1, 0);
+        lv_obj_set_style_shadow_color(btn_csi_run, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_csi_run, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_csi_run, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_csi_run, 120, 0);
+        lv_obj_set_style_border_color(btn_csi_run, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_csi_run, 85, 0);
+        lv_obj_add_style(btn_csi_run, &wifi_btn_press, LV_STATE_PRESSED);
         lv_obj_t * lbl_csi_run = lv_label_create(btn_csi_run);
         lv_obj_set_name(lbl_csi_run, "lbl_csi_run");
         lv_label_set_text(lbl_csi_run, "Start");
         lv_obj_set_align(lbl_csi_run, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lbl_csi_run, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lbl_csi_run, false);
+        lv_obj_set_scrollable(lbl_csi_run, false);
 
         lv_obj_t * btn_csi_rec = lv_button_create(lv_obj_162);
         lv_obj_set_name(btn_csi_rec, "btn_csi_rec");
@@ -4780,12 +4828,21 @@ lv_obj_t * wifi_create(void)
         lv_obj_set_height(btn_csi_rec, 32);
         lv_obj_set_style_radius(btn_csi_rec, 16, 0);
         lv_obj_set_style_bg_color(btn_csi_rec, lv_color_hex(0x263852), 0);
-        lv_obj_set_style_border_width(btn_csi_rec, 0, 0);
+        lv_obj_set_style_border_width(btn_csi_rec, 1, 0);
+        lv_obj_set_style_shadow_color(btn_csi_rec, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_csi_rec, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_csi_rec, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_csi_rec, 120, 0);
+        lv_obj_set_style_border_color(btn_csi_rec, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_csi_rec, 85, 0);
+        lv_obj_add_style(btn_csi_rec, &wifi_btn_press, LV_STATE_PRESSED);
         lv_obj_t * lbl_csi_rec = lv_label_create(btn_csi_rec);
         lv_obj_set_name(lbl_csi_rec, "lbl_csi_rec");
         lv_label_set_text(lbl_csi_rec, "REC");
         lv_obj_set_align(lbl_csi_rec, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lbl_csi_rec, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lbl_csi_rec, false);
+        lv_obj_set_scrollable(lbl_csi_rec, false);
 
         lv_obj_t * csi_sub_tabview = lv_tabview_create(lv_tabview_tab_4);
         lv_obj_set_name(csi_sub_tabview, "csi_sub_tabview");
@@ -4874,54 +4931,71 @@ lv_obj_t * wifi_create(void)
         lv_obj_set_style_radius(csi_waterfall_box, 8, 0);
         lv_obj_set_style_clip_corner(csi_waterfall_box, true, 0);
         lv_obj_set_style_pad_all(csi_waterfall_box, 2, 0);
-        lv_obj_set_style_pad_row(csi_waterfall_box, 1, 0);
-        lv_obj_set_style_layout(csi_waterfall_box, LV_LAYOUT_FLEX, 0);
-        lv_obj_set_style_flex_flow(csi_waterfall_box, LV_FLEX_FLOW_COLUMN, 0);
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600), lv_color_hex(0xff2800));
+        lv_obj_t * heat_row_0 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600), lv_color_hex(0xff2800));
+        lv_obj_set_y(heat_row_0, 0);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600), lv_color_hex(0xff2800));
+        lv_obj_t * heat_row_1 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600), lv_color_hex(0xff2800));
+        lv_obj_set_y(heat_row_1, 24);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600), lv_color_hex(0xffe600));
+        lv_obj_t * heat_row_2 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600), lv_color_hex(0xffe600));
+        lv_obj_set_y(heat_row_2, 48);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600));
+        lv_obj_t * heat_row_3 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600));
+        lv_obj_set_y(heat_row_3, 72);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0x00dc3c));
+        lv_obj_t * heat_row_4 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0x00dc3c));
+        lv_obj_set_y(heat_row_4, 96);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c));
+        lv_obj_t * heat_row_5 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c));
+        lv_obj_set_y(heat_row_5, 120);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600), lv_color_hex(0xff2800));
+        lv_obj_t * heat_row_6 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600), lv_color_hex(0xff2800));
+        lv_obj_set_y(heat_row_6, 144);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600), lv_color_hex(0xff2800));
+        lv_obj_t * heat_row_7 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600), lv_color_hex(0xff2800));
+        lv_obj_set_y(heat_row_7, 168);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600));
+        lv_obj_t * heat_row_8 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600));
+        lv_obj_set_y(heat_row_8, 192);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0x00dc3c));
+        lv_obj_t * heat_row_9 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0x00dc3c));
+        lv_obj_set_y(heat_row_9, 216);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dcdc));
+        lv_obj_t * heat_row_10 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dcdc));
+        lv_obj_set_y(heat_row_10, 240);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc));
+        lv_obj_t * heat_row_11 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc));
+        lv_obj_set_y(heat_row_11, 264);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600));
+        lv_obj_t * heat_row_12 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600));
+        lv_obj_set_y(heat_row_12, 288);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600), lv_color_hex(0xff2800));
+        lv_obj_t * heat_row_13 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600), lv_color_hex(0xff2800));
+        lv_obj_set_y(heat_row_13, 312);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600));
+        lv_obj_t * heat_row_14 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0x00dc3c), lv_color_hex(0xffe600));
+        lv_obj_set_y(heat_row_14, 336);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0x00dc3c));
+        lv_obj_t * heat_row_15 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dc3c), lv_color_hex(0x00dc3c));
+        lv_obj_set_y(heat_row_15, 360);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dcdc));
+        lv_obj_t * heat_row_16 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x0040ff), lv_color_hex(0x00dcdc), lv_color_hex(0x00dcdc));
+        lv_obj_set_y(heat_row_16, 384);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x0040ff), lv_color_hex(0x0040ff));
+        lv_obj_t * heat_row_17 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x0040ff), lv_color_hex(0x0040ff));
+        lv_obj_set_y(heat_row_17, 408);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x0040ff));
+        lv_obj_t * heat_row_18 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x0040ff), lv_color_hex(0x0040ff));
+        lv_obj_set_y(heat_row_18, 432);
 
-        heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x0040ff));
+        lv_obj_t * heat_row_19 = heat_row_create(csi_waterfall_box, lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x000060), lv_color_hex(0x0040ff));
+        lv_obj_set_y(heat_row_19, 456);
 
         lv_obj_t * heat_hot_layer = lv_obj_create(csi_waterfall_box);
         lv_obj_set_name(heat_hot_layer, "heat_hot_layer");
         lv_obj_set_width(heat_hot_layer, lv_pct(100));
-        lv_obj_set_height(heat_hot_layer, lv_pct(100));
-        lv_obj_set_align(heat_hot_layer, LV_ALIGN_LEFT_MID);
+        lv_obj_set_height(heat_hot_layer, 480);
+        lv_obj_set_align(heat_hot_layer, LV_ALIGN_TOP_LEFT);
         lv_obj_set_scrollable(heat_hot_layer, false);
         lv_obj_set_style_bg_opa(heat_hot_layer, 0, 0);
         lv_obj_set_style_border_width(heat_hot_layer, 0, 0);
@@ -4946,7 +5020,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_0 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_0, "heat_box_0_0");
         lv_obj_set_width(heat_box_0_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_0, 1, 0);
+        lv_obj_set_height(heat_box_0_0, 23);
         lv_obj_set_style_bg_color(heat_box_0_0, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_0, 0, 0);
         lv_obj_set_style_radius(heat_box_0_0, 0, 0);
@@ -4955,7 +5029,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_1 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_1, "heat_box_0_1");
         lv_obj_set_width(heat_box_0_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_1, 1, 0);
+        lv_obj_set_height(heat_box_0_1, 23);
         lv_obj_set_style_bg_color(heat_box_0_1, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_1, 0, 0);
         lv_obj_set_style_radius(heat_box_0_1, 0, 0);
@@ -4964,7 +5038,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_2 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_2, "heat_box_0_2");
         lv_obj_set_width(heat_box_0_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_2, 1, 0);
+        lv_obj_set_height(heat_box_0_2, 23);
         lv_obj_set_style_bg_color(heat_box_0_2, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_2, 0, 0);
         lv_obj_set_style_radius(heat_box_0_2, 0, 0);
@@ -4973,7 +5047,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_3 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_3, "heat_box_0_3");
         lv_obj_set_width(heat_box_0_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_3, 1, 0);
+        lv_obj_set_height(heat_box_0_3, 23);
         lv_obj_set_style_bg_color(heat_box_0_3, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_3, 0, 0);
         lv_obj_set_style_radius(heat_box_0_3, 0, 0);
@@ -4982,7 +5056,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_4 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_4, "heat_box_0_4");
         lv_obj_set_width(heat_box_0_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_4, 1, 0);
+        lv_obj_set_height(heat_box_0_4, 23);
         lv_obj_set_style_bg_color(heat_box_0_4, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_4, 0, 0);
         lv_obj_set_style_radius(heat_box_0_4, 0, 0);
@@ -4991,7 +5065,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_5 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_5, "heat_box_0_5");
         lv_obj_set_width(heat_box_0_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_5, 1, 0);
+        lv_obj_set_height(heat_box_0_5, 23);
         lv_obj_set_style_bg_color(heat_box_0_5, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_5, 0, 0);
         lv_obj_set_style_radius(heat_box_0_5, 0, 0);
@@ -5000,7 +5074,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_6 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_6, "heat_box_0_6");
         lv_obj_set_width(heat_box_0_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_6, 1, 0);
+        lv_obj_set_height(heat_box_0_6, 23);
         lv_obj_set_style_bg_color(heat_box_0_6, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_6, 0, 0);
         lv_obj_set_style_radius(heat_box_0_6, 0, 0);
@@ -5009,7 +5083,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_7 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_7, "heat_box_0_7");
         lv_obj_set_width(heat_box_0_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_7, 1, 0);
+        lv_obj_set_height(heat_box_0_7, 23);
         lv_obj_set_style_bg_color(heat_box_0_7, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_7, 0, 0);
         lv_obj_set_style_radius(heat_box_0_7, 0, 0);
@@ -5018,7 +5092,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_8 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_8, "heat_box_0_8");
         lv_obj_set_width(heat_box_0_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_8, 1, 0);
+        lv_obj_set_height(heat_box_0_8, 23);
         lv_obj_set_style_bg_color(heat_box_0_8, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_8, 0, 0);
         lv_obj_set_style_radius(heat_box_0_8, 0, 0);
@@ -5027,7 +5101,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_9 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_9, "heat_box_0_9");
         lv_obj_set_width(heat_box_0_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_9, 1, 0);
+        lv_obj_set_height(heat_box_0_9, 23);
         lv_obj_set_style_bg_color(heat_box_0_9, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_9, 0, 0);
         lv_obj_set_style_radius(heat_box_0_9, 0, 0);
@@ -5036,7 +5110,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_10 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_10, "heat_box_0_10");
         lv_obj_set_width(heat_box_0_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_10, 1, 0);
+        lv_obj_set_height(heat_box_0_10, 23);
         lv_obj_set_style_bg_color(heat_box_0_10, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_10, 0, 0);
         lv_obj_set_style_radius(heat_box_0_10, 0, 0);
@@ -5045,7 +5119,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_11 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_11, "heat_box_0_11");
         lv_obj_set_width(heat_box_0_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_11, 1, 0);
+        lv_obj_set_height(heat_box_0_11, 23);
         lv_obj_set_style_bg_color(heat_box_0_11, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_11, 0, 0);
         lv_obj_set_style_radius(heat_box_0_11, 0, 0);
@@ -5054,7 +5128,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_12 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_12, "heat_box_0_12");
         lv_obj_set_width(heat_box_0_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_12, 1, 0);
+        lv_obj_set_height(heat_box_0_12, 23);
         lv_obj_set_style_bg_color(heat_box_0_12, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_12, 0, 0);
         lv_obj_set_style_radius(heat_box_0_12, 0, 0);
@@ -5063,7 +5137,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_13 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_13, "heat_box_0_13");
         lv_obj_set_width(heat_box_0_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_13, 1, 0);
+        lv_obj_set_height(heat_box_0_13, 23);
         lv_obj_set_style_bg_color(heat_box_0_13, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_13, 0, 0);
         lv_obj_set_style_radius(heat_box_0_13, 0, 0);
@@ -5072,7 +5146,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_14 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_14, "heat_box_0_14");
         lv_obj_set_width(heat_box_0_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_14, 1, 0);
+        lv_obj_set_height(heat_box_0_14, 23);
         lv_obj_set_style_bg_color(heat_box_0_14, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_14, 0, 0);
         lv_obj_set_style_radius(heat_box_0_14, 0, 0);
@@ -5081,7 +5155,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_15 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_15, "heat_box_0_15");
         lv_obj_set_width(heat_box_0_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_15, 1, 0);
+        lv_obj_set_height(heat_box_0_15, 23);
         lv_obj_set_style_bg_color(heat_box_0_15, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_15, 0, 0);
         lv_obj_set_style_radius(heat_box_0_15, 0, 0);
@@ -5090,7 +5164,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_16 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_16, "heat_box_0_16");
         lv_obj_set_width(heat_box_0_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_16, 1, 0);
+        lv_obj_set_height(heat_box_0_16, 23);
         lv_obj_set_style_bg_color(heat_box_0_16, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_16, 0, 0);
         lv_obj_set_style_radius(heat_box_0_16, 0, 0);
@@ -5099,7 +5173,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_17 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_17, "heat_box_0_17");
         lv_obj_set_width(heat_box_0_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_17, 1, 0);
+        lv_obj_set_height(heat_box_0_17, 23);
         lv_obj_set_style_bg_color(heat_box_0_17, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_17, 0, 0);
         lv_obj_set_style_radius(heat_box_0_17, 0, 0);
@@ -5108,7 +5182,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_18 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_18, "heat_box_0_18");
         lv_obj_set_width(heat_box_0_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_18, 1, 0);
+        lv_obj_set_height(heat_box_0_18, 23);
         lv_obj_set_style_bg_color(heat_box_0_18, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_18, 0, 0);
         lv_obj_set_style_radius(heat_box_0_18, 0, 0);
@@ -5117,7 +5191,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_0_19 = lv_obj_create(heat_col_0);
         lv_obj_set_name(heat_box_0_19, "heat_box_0_19");
         lv_obj_set_width(heat_box_0_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_0_19, 1, 0);
+        lv_obj_set_height(heat_box_0_19, 23);
         lv_obj_set_style_bg_color(heat_box_0_19, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_0_19, 0, 0);
         lv_obj_set_style_radius(heat_box_0_19, 0, 0);
@@ -5139,7 +5213,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_0 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_0, "heat_box_1_0");
         lv_obj_set_width(heat_box_1_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_0, 1, 0);
+        lv_obj_set_height(heat_box_1_0, 23);
         lv_obj_set_style_bg_color(heat_box_1_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_0, 0, 0);
         lv_obj_set_style_radius(heat_box_1_0, 0, 0);
@@ -5148,7 +5222,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_1 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_1, "heat_box_1_1");
         lv_obj_set_width(heat_box_1_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_1, 1, 0);
+        lv_obj_set_height(heat_box_1_1, 23);
         lv_obj_set_style_bg_color(heat_box_1_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_1, 0, 0);
         lv_obj_set_style_radius(heat_box_1_1, 0, 0);
@@ -5157,7 +5231,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_2 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_2, "heat_box_1_2");
         lv_obj_set_width(heat_box_1_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_2, 1, 0);
+        lv_obj_set_height(heat_box_1_2, 23);
         lv_obj_set_style_bg_color(heat_box_1_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_2, 0, 0);
         lv_obj_set_style_radius(heat_box_1_2, 0, 0);
@@ -5166,7 +5240,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_3 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_3, "heat_box_1_3");
         lv_obj_set_width(heat_box_1_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_3, 1, 0);
+        lv_obj_set_height(heat_box_1_3, 23);
         lv_obj_set_style_bg_color(heat_box_1_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_3, 0, 0);
         lv_obj_set_style_radius(heat_box_1_3, 0, 0);
@@ -5175,7 +5249,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_4 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_4, "heat_box_1_4");
         lv_obj_set_width(heat_box_1_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_4, 1, 0);
+        lv_obj_set_height(heat_box_1_4, 23);
         lv_obj_set_style_bg_color(heat_box_1_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_4, 0, 0);
         lv_obj_set_style_radius(heat_box_1_4, 0, 0);
@@ -5184,7 +5258,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_5 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_5, "heat_box_1_5");
         lv_obj_set_width(heat_box_1_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_5, 1, 0);
+        lv_obj_set_height(heat_box_1_5, 23);
         lv_obj_set_style_bg_color(heat_box_1_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_5, 0, 0);
         lv_obj_set_style_radius(heat_box_1_5, 0, 0);
@@ -5193,7 +5267,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_6 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_6, "heat_box_1_6");
         lv_obj_set_width(heat_box_1_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_6, 1, 0);
+        lv_obj_set_height(heat_box_1_6, 23);
         lv_obj_set_style_bg_color(heat_box_1_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_6, 0, 0);
         lv_obj_set_style_radius(heat_box_1_6, 0, 0);
@@ -5202,7 +5276,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_7 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_7, "heat_box_1_7");
         lv_obj_set_width(heat_box_1_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_7, 1, 0);
+        lv_obj_set_height(heat_box_1_7, 23);
         lv_obj_set_style_bg_color(heat_box_1_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_7, 0, 0);
         lv_obj_set_style_radius(heat_box_1_7, 0, 0);
@@ -5211,7 +5285,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_8 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_8, "heat_box_1_8");
         lv_obj_set_width(heat_box_1_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_8, 1, 0);
+        lv_obj_set_height(heat_box_1_8, 23);
         lv_obj_set_style_bg_color(heat_box_1_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_8, 0, 0);
         lv_obj_set_style_radius(heat_box_1_8, 0, 0);
@@ -5220,7 +5294,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_9 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_9, "heat_box_1_9");
         lv_obj_set_width(heat_box_1_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_9, 1, 0);
+        lv_obj_set_height(heat_box_1_9, 23);
         lv_obj_set_style_bg_color(heat_box_1_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_9, 0, 0);
         lv_obj_set_style_radius(heat_box_1_9, 0, 0);
@@ -5229,7 +5303,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_10 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_10, "heat_box_1_10");
         lv_obj_set_width(heat_box_1_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_10, 1, 0);
+        lv_obj_set_height(heat_box_1_10, 23);
         lv_obj_set_style_bg_color(heat_box_1_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_10, 0, 0);
         lv_obj_set_style_radius(heat_box_1_10, 0, 0);
@@ -5238,7 +5312,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_11 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_11, "heat_box_1_11");
         lv_obj_set_width(heat_box_1_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_11, 1, 0);
+        lv_obj_set_height(heat_box_1_11, 23);
         lv_obj_set_style_bg_color(heat_box_1_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_11, 0, 0);
         lv_obj_set_style_radius(heat_box_1_11, 0, 0);
@@ -5247,7 +5321,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_12 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_12, "heat_box_1_12");
         lv_obj_set_width(heat_box_1_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_12, 1, 0);
+        lv_obj_set_height(heat_box_1_12, 23);
         lv_obj_set_style_bg_color(heat_box_1_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_12, 0, 0);
         lv_obj_set_style_radius(heat_box_1_12, 0, 0);
@@ -5256,7 +5330,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_13 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_13, "heat_box_1_13");
         lv_obj_set_width(heat_box_1_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_13, 1, 0);
+        lv_obj_set_height(heat_box_1_13, 23);
         lv_obj_set_style_bg_color(heat_box_1_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_13, 0, 0);
         lv_obj_set_style_radius(heat_box_1_13, 0, 0);
@@ -5265,7 +5339,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_14 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_14, "heat_box_1_14");
         lv_obj_set_width(heat_box_1_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_14, 1, 0);
+        lv_obj_set_height(heat_box_1_14, 23);
         lv_obj_set_style_bg_color(heat_box_1_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_14, 0, 0);
         lv_obj_set_style_radius(heat_box_1_14, 0, 0);
@@ -5274,7 +5348,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_15 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_15, "heat_box_1_15");
         lv_obj_set_width(heat_box_1_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_15, 1, 0);
+        lv_obj_set_height(heat_box_1_15, 23);
         lv_obj_set_style_bg_color(heat_box_1_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_15, 0, 0);
         lv_obj_set_style_radius(heat_box_1_15, 0, 0);
@@ -5283,7 +5357,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_16 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_16, "heat_box_1_16");
         lv_obj_set_width(heat_box_1_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_16, 1, 0);
+        lv_obj_set_height(heat_box_1_16, 23);
         lv_obj_set_style_bg_color(heat_box_1_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_16, 0, 0);
         lv_obj_set_style_radius(heat_box_1_16, 0, 0);
@@ -5292,7 +5366,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_17 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_17, "heat_box_1_17");
         lv_obj_set_width(heat_box_1_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_17, 1, 0);
+        lv_obj_set_height(heat_box_1_17, 23);
         lv_obj_set_style_bg_color(heat_box_1_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_17, 0, 0);
         lv_obj_set_style_radius(heat_box_1_17, 0, 0);
@@ -5301,7 +5375,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_18 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_18, "heat_box_1_18");
         lv_obj_set_width(heat_box_1_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_18, 1, 0);
+        lv_obj_set_height(heat_box_1_18, 23);
         lv_obj_set_style_bg_color(heat_box_1_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_18, 0, 0);
         lv_obj_set_style_radius(heat_box_1_18, 0, 0);
@@ -5310,7 +5384,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_1_19 = lv_obj_create(heat_col_1);
         lv_obj_set_name(heat_box_1_19, "heat_box_1_19");
         lv_obj_set_width(heat_box_1_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_1_19, 1, 0);
+        lv_obj_set_height(heat_box_1_19, 23);
         lv_obj_set_style_bg_color(heat_box_1_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_1_19, 0, 0);
         lv_obj_set_style_radius(heat_box_1_19, 0, 0);
@@ -5332,7 +5406,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_0 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_0, "heat_box_2_0");
         lv_obj_set_width(heat_box_2_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_0, 1, 0);
+        lv_obj_set_height(heat_box_2_0, 23);
         lv_obj_set_style_bg_color(heat_box_2_0, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_0, 0, 0);
         lv_obj_set_style_radius(heat_box_2_0, 0, 0);
@@ -5341,7 +5415,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_1 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_1, "heat_box_2_1");
         lv_obj_set_width(heat_box_2_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_1, 1, 0);
+        lv_obj_set_height(heat_box_2_1, 23);
         lv_obj_set_style_bg_color(heat_box_2_1, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_1, 0, 0);
         lv_obj_set_style_radius(heat_box_2_1, 0, 0);
@@ -5350,7 +5424,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_2 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_2, "heat_box_2_2");
         lv_obj_set_width(heat_box_2_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_2, 1, 0);
+        lv_obj_set_height(heat_box_2_2, 23);
         lv_obj_set_style_bg_color(heat_box_2_2, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_2, 0, 0);
         lv_obj_set_style_radius(heat_box_2_2, 0, 0);
@@ -5359,7 +5433,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_3 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_3, "heat_box_2_3");
         lv_obj_set_width(heat_box_2_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_3, 1, 0);
+        lv_obj_set_height(heat_box_2_3, 23);
         lv_obj_set_style_bg_color(heat_box_2_3, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_3, 0, 0);
         lv_obj_set_style_radius(heat_box_2_3, 0, 0);
@@ -5368,7 +5442,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_4 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_4, "heat_box_2_4");
         lv_obj_set_width(heat_box_2_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_4, 1, 0);
+        lv_obj_set_height(heat_box_2_4, 23);
         lv_obj_set_style_bg_color(heat_box_2_4, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_4, 0, 0);
         lv_obj_set_style_radius(heat_box_2_4, 0, 0);
@@ -5377,7 +5451,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_5 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_5, "heat_box_2_5");
         lv_obj_set_width(heat_box_2_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_5, 1, 0);
+        lv_obj_set_height(heat_box_2_5, 23);
         lv_obj_set_style_bg_color(heat_box_2_5, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_5, 0, 0);
         lv_obj_set_style_radius(heat_box_2_5, 0, 0);
@@ -5386,7 +5460,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_6 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_6, "heat_box_2_6");
         lv_obj_set_width(heat_box_2_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_6, 1, 0);
+        lv_obj_set_height(heat_box_2_6, 23);
         lv_obj_set_style_bg_color(heat_box_2_6, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_6, 0, 0);
         lv_obj_set_style_radius(heat_box_2_6, 0, 0);
@@ -5395,7 +5469,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_7 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_7, "heat_box_2_7");
         lv_obj_set_width(heat_box_2_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_7, 1, 0);
+        lv_obj_set_height(heat_box_2_7, 23);
         lv_obj_set_style_bg_color(heat_box_2_7, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_7, 0, 0);
         lv_obj_set_style_radius(heat_box_2_7, 0, 0);
@@ -5404,7 +5478,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_8 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_8, "heat_box_2_8");
         lv_obj_set_width(heat_box_2_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_8, 1, 0);
+        lv_obj_set_height(heat_box_2_8, 23);
         lv_obj_set_style_bg_color(heat_box_2_8, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_8, 0, 0);
         lv_obj_set_style_radius(heat_box_2_8, 0, 0);
@@ -5413,7 +5487,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_9 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_9, "heat_box_2_9");
         lv_obj_set_width(heat_box_2_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_9, 1, 0);
+        lv_obj_set_height(heat_box_2_9, 23);
         lv_obj_set_style_bg_color(heat_box_2_9, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_9, 0, 0);
         lv_obj_set_style_radius(heat_box_2_9, 0, 0);
@@ -5422,7 +5496,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_10 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_10, "heat_box_2_10");
         lv_obj_set_width(heat_box_2_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_10, 1, 0);
+        lv_obj_set_height(heat_box_2_10, 23);
         lv_obj_set_style_bg_color(heat_box_2_10, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_10, 0, 0);
         lv_obj_set_style_radius(heat_box_2_10, 0, 0);
@@ -5431,7 +5505,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_11 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_11, "heat_box_2_11");
         lv_obj_set_width(heat_box_2_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_11, 1, 0);
+        lv_obj_set_height(heat_box_2_11, 23);
         lv_obj_set_style_bg_color(heat_box_2_11, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_11, 0, 0);
         lv_obj_set_style_radius(heat_box_2_11, 0, 0);
@@ -5440,7 +5514,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_12 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_12, "heat_box_2_12");
         lv_obj_set_width(heat_box_2_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_12, 1, 0);
+        lv_obj_set_height(heat_box_2_12, 23);
         lv_obj_set_style_bg_color(heat_box_2_12, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_12, 0, 0);
         lv_obj_set_style_radius(heat_box_2_12, 0, 0);
@@ -5449,7 +5523,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_13 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_13, "heat_box_2_13");
         lv_obj_set_width(heat_box_2_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_13, 1, 0);
+        lv_obj_set_height(heat_box_2_13, 23);
         lv_obj_set_style_bg_color(heat_box_2_13, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_13, 0, 0);
         lv_obj_set_style_radius(heat_box_2_13, 0, 0);
@@ -5458,7 +5532,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_14 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_14, "heat_box_2_14");
         lv_obj_set_width(heat_box_2_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_14, 1, 0);
+        lv_obj_set_height(heat_box_2_14, 23);
         lv_obj_set_style_bg_color(heat_box_2_14, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_14, 0, 0);
         lv_obj_set_style_radius(heat_box_2_14, 0, 0);
@@ -5467,7 +5541,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_15 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_15, "heat_box_2_15");
         lv_obj_set_width(heat_box_2_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_15, 1, 0);
+        lv_obj_set_height(heat_box_2_15, 23);
         lv_obj_set_style_bg_color(heat_box_2_15, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_15, 0, 0);
         lv_obj_set_style_radius(heat_box_2_15, 0, 0);
@@ -5476,7 +5550,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_16 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_16, "heat_box_2_16");
         lv_obj_set_width(heat_box_2_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_16, 1, 0);
+        lv_obj_set_height(heat_box_2_16, 23);
         lv_obj_set_style_bg_color(heat_box_2_16, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_16, 0, 0);
         lv_obj_set_style_radius(heat_box_2_16, 0, 0);
@@ -5485,7 +5559,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_17 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_17, "heat_box_2_17");
         lv_obj_set_width(heat_box_2_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_17, 1, 0);
+        lv_obj_set_height(heat_box_2_17, 23);
         lv_obj_set_style_bg_color(heat_box_2_17, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_17, 0, 0);
         lv_obj_set_style_radius(heat_box_2_17, 0, 0);
@@ -5494,7 +5568,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_18 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_18, "heat_box_2_18");
         lv_obj_set_width(heat_box_2_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_18, 1, 0);
+        lv_obj_set_height(heat_box_2_18, 23);
         lv_obj_set_style_bg_color(heat_box_2_18, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_18, 0, 0);
         lv_obj_set_style_radius(heat_box_2_18, 0, 0);
@@ -5503,7 +5577,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_2_19 = lv_obj_create(heat_col_2);
         lv_obj_set_name(heat_box_2_19, "heat_box_2_19");
         lv_obj_set_width(heat_box_2_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_2_19, 1, 0);
+        lv_obj_set_height(heat_box_2_19, 23);
         lv_obj_set_style_bg_color(heat_box_2_19, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_2_19, 0, 0);
         lv_obj_set_style_radius(heat_box_2_19, 0, 0);
@@ -5525,7 +5599,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_0 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_0, "heat_box_3_0");
         lv_obj_set_width(heat_box_3_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_0, 1, 0);
+        lv_obj_set_height(heat_box_3_0, 23);
         lv_obj_set_style_bg_color(heat_box_3_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_0, 0, 0);
         lv_obj_set_style_radius(heat_box_3_0, 0, 0);
@@ -5534,7 +5608,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_1 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_1, "heat_box_3_1");
         lv_obj_set_width(heat_box_3_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_1, 1, 0);
+        lv_obj_set_height(heat_box_3_1, 23);
         lv_obj_set_style_bg_color(heat_box_3_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_1, 0, 0);
         lv_obj_set_style_radius(heat_box_3_1, 0, 0);
@@ -5543,7 +5617,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_2 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_2, "heat_box_3_2");
         lv_obj_set_width(heat_box_3_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_2, 1, 0);
+        lv_obj_set_height(heat_box_3_2, 23);
         lv_obj_set_style_bg_color(heat_box_3_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_2, 0, 0);
         lv_obj_set_style_radius(heat_box_3_2, 0, 0);
@@ -5552,7 +5626,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_3 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_3, "heat_box_3_3");
         lv_obj_set_width(heat_box_3_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_3, 1, 0);
+        lv_obj_set_height(heat_box_3_3, 23);
         lv_obj_set_style_bg_color(heat_box_3_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_3, 0, 0);
         lv_obj_set_style_radius(heat_box_3_3, 0, 0);
@@ -5561,7 +5635,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_4 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_4, "heat_box_3_4");
         lv_obj_set_width(heat_box_3_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_4, 1, 0);
+        lv_obj_set_height(heat_box_3_4, 23);
         lv_obj_set_style_bg_color(heat_box_3_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_4, 0, 0);
         lv_obj_set_style_radius(heat_box_3_4, 0, 0);
@@ -5570,7 +5644,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_5 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_5, "heat_box_3_5");
         lv_obj_set_width(heat_box_3_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_5, 1, 0);
+        lv_obj_set_height(heat_box_3_5, 23);
         lv_obj_set_style_bg_color(heat_box_3_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_5, 0, 0);
         lv_obj_set_style_radius(heat_box_3_5, 0, 0);
@@ -5579,7 +5653,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_6 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_6, "heat_box_3_6");
         lv_obj_set_width(heat_box_3_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_6, 1, 0);
+        lv_obj_set_height(heat_box_3_6, 23);
         lv_obj_set_style_bg_color(heat_box_3_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_6, 0, 0);
         lv_obj_set_style_radius(heat_box_3_6, 0, 0);
@@ -5588,7 +5662,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_7 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_7, "heat_box_3_7");
         lv_obj_set_width(heat_box_3_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_7, 1, 0);
+        lv_obj_set_height(heat_box_3_7, 23);
         lv_obj_set_style_bg_color(heat_box_3_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_7, 0, 0);
         lv_obj_set_style_radius(heat_box_3_7, 0, 0);
@@ -5597,7 +5671,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_8 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_8, "heat_box_3_8");
         lv_obj_set_width(heat_box_3_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_8, 1, 0);
+        lv_obj_set_height(heat_box_3_8, 23);
         lv_obj_set_style_bg_color(heat_box_3_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_8, 0, 0);
         lv_obj_set_style_radius(heat_box_3_8, 0, 0);
@@ -5606,7 +5680,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_9 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_9, "heat_box_3_9");
         lv_obj_set_width(heat_box_3_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_9, 1, 0);
+        lv_obj_set_height(heat_box_3_9, 23);
         lv_obj_set_style_bg_color(heat_box_3_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_9, 0, 0);
         lv_obj_set_style_radius(heat_box_3_9, 0, 0);
@@ -5615,7 +5689,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_10 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_10, "heat_box_3_10");
         lv_obj_set_width(heat_box_3_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_10, 1, 0);
+        lv_obj_set_height(heat_box_3_10, 23);
         lv_obj_set_style_bg_color(heat_box_3_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_10, 0, 0);
         lv_obj_set_style_radius(heat_box_3_10, 0, 0);
@@ -5624,7 +5698,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_11 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_11, "heat_box_3_11");
         lv_obj_set_width(heat_box_3_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_11, 1, 0);
+        lv_obj_set_height(heat_box_3_11, 23);
         lv_obj_set_style_bg_color(heat_box_3_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_11, 0, 0);
         lv_obj_set_style_radius(heat_box_3_11, 0, 0);
@@ -5633,7 +5707,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_12 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_12, "heat_box_3_12");
         lv_obj_set_width(heat_box_3_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_12, 1, 0);
+        lv_obj_set_height(heat_box_3_12, 23);
         lv_obj_set_style_bg_color(heat_box_3_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_12, 0, 0);
         lv_obj_set_style_radius(heat_box_3_12, 0, 0);
@@ -5642,7 +5716,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_13 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_13, "heat_box_3_13");
         lv_obj_set_width(heat_box_3_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_13, 1, 0);
+        lv_obj_set_height(heat_box_3_13, 23);
         lv_obj_set_style_bg_color(heat_box_3_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_13, 0, 0);
         lv_obj_set_style_radius(heat_box_3_13, 0, 0);
@@ -5651,7 +5725,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_14 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_14, "heat_box_3_14");
         lv_obj_set_width(heat_box_3_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_14, 1, 0);
+        lv_obj_set_height(heat_box_3_14, 23);
         lv_obj_set_style_bg_color(heat_box_3_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_14, 0, 0);
         lv_obj_set_style_radius(heat_box_3_14, 0, 0);
@@ -5660,7 +5734,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_15 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_15, "heat_box_3_15");
         lv_obj_set_width(heat_box_3_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_15, 1, 0);
+        lv_obj_set_height(heat_box_3_15, 23);
         lv_obj_set_style_bg_color(heat_box_3_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_15, 0, 0);
         lv_obj_set_style_radius(heat_box_3_15, 0, 0);
@@ -5669,7 +5743,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_16 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_16, "heat_box_3_16");
         lv_obj_set_width(heat_box_3_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_16, 1, 0);
+        lv_obj_set_height(heat_box_3_16, 23);
         lv_obj_set_style_bg_color(heat_box_3_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_16, 0, 0);
         lv_obj_set_style_radius(heat_box_3_16, 0, 0);
@@ -5678,7 +5752,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_17 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_17, "heat_box_3_17");
         lv_obj_set_width(heat_box_3_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_17, 1, 0);
+        lv_obj_set_height(heat_box_3_17, 23);
         lv_obj_set_style_bg_color(heat_box_3_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_17, 0, 0);
         lv_obj_set_style_radius(heat_box_3_17, 0, 0);
@@ -5687,7 +5761,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_18 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_18, "heat_box_3_18");
         lv_obj_set_width(heat_box_3_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_18, 1, 0);
+        lv_obj_set_height(heat_box_3_18, 23);
         lv_obj_set_style_bg_color(heat_box_3_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_18, 0, 0);
         lv_obj_set_style_radius(heat_box_3_18, 0, 0);
@@ -5696,7 +5770,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_3_19 = lv_obj_create(heat_col_3);
         lv_obj_set_name(heat_box_3_19, "heat_box_3_19");
         lv_obj_set_width(heat_box_3_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_3_19, 1, 0);
+        lv_obj_set_height(heat_box_3_19, 23);
         lv_obj_set_style_bg_color(heat_box_3_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_3_19, 0, 0);
         lv_obj_set_style_radius(heat_box_3_19, 0, 0);
@@ -5718,7 +5792,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_0 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_0, "heat_box_4_0");
         lv_obj_set_width(heat_box_4_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_0, 1, 0);
+        lv_obj_set_height(heat_box_4_0, 23);
         lv_obj_set_style_bg_color(heat_box_4_0, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_0, 0, 0);
         lv_obj_set_style_radius(heat_box_4_0, 0, 0);
@@ -5727,7 +5801,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_1 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_1, "heat_box_4_1");
         lv_obj_set_width(heat_box_4_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_1, 1, 0);
+        lv_obj_set_height(heat_box_4_1, 23);
         lv_obj_set_style_bg_color(heat_box_4_1, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_1, 0, 0);
         lv_obj_set_style_radius(heat_box_4_1, 0, 0);
@@ -5736,7 +5810,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_2 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_2, "heat_box_4_2");
         lv_obj_set_width(heat_box_4_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_2, 1, 0);
+        lv_obj_set_height(heat_box_4_2, 23);
         lv_obj_set_style_bg_color(heat_box_4_2, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_2, 0, 0);
         lv_obj_set_style_radius(heat_box_4_2, 0, 0);
@@ -5745,7 +5819,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_3 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_3, "heat_box_4_3");
         lv_obj_set_width(heat_box_4_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_3, 1, 0);
+        lv_obj_set_height(heat_box_4_3, 23);
         lv_obj_set_style_bg_color(heat_box_4_3, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_3, 0, 0);
         lv_obj_set_style_radius(heat_box_4_3, 0, 0);
@@ -5754,7 +5828,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_4 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_4, "heat_box_4_4");
         lv_obj_set_width(heat_box_4_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_4, 1, 0);
+        lv_obj_set_height(heat_box_4_4, 23);
         lv_obj_set_style_bg_color(heat_box_4_4, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_4, 0, 0);
         lv_obj_set_style_radius(heat_box_4_4, 0, 0);
@@ -5763,7 +5837,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_5 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_5, "heat_box_4_5");
         lv_obj_set_width(heat_box_4_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_5, 1, 0);
+        lv_obj_set_height(heat_box_4_5, 23);
         lv_obj_set_style_bg_color(heat_box_4_5, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_5, 0, 0);
         lv_obj_set_style_radius(heat_box_4_5, 0, 0);
@@ -5772,7 +5846,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_6 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_6, "heat_box_4_6");
         lv_obj_set_width(heat_box_4_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_6, 1, 0);
+        lv_obj_set_height(heat_box_4_6, 23);
         lv_obj_set_style_bg_color(heat_box_4_6, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_6, 0, 0);
         lv_obj_set_style_radius(heat_box_4_6, 0, 0);
@@ -5781,7 +5855,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_7 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_7, "heat_box_4_7");
         lv_obj_set_width(heat_box_4_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_7, 1, 0);
+        lv_obj_set_height(heat_box_4_7, 23);
         lv_obj_set_style_bg_color(heat_box_4_7, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_7, 0, 0);
         lv_obj_set_style_radius(heat_box_4_7, 0, 0);
@@ -5790,7 +5864,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_8 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_8, "heat_box_4_8");
         lv_obj_set_width(heat_box_4_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_8, 1, 0);
+        lv_obj_set_height(heat_box_4_8, 23);
         lv_obj_set_style_bg_color(heat_box_4_8, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_8, 0, 0);
         lv_obj_set_style_radius(heat_box_4_8, 0, 0);
@@ -5799,7 +5873,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_9 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_9, "heat_box_4_9");
         lv_obj_set_width(heat_box_4_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_9, 1, 0);
+        lv_obj_set_height(heat_box_4_9, 23);
         lv_obj_set_style_bg_color(heat_box_4_9, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_9, 0, 0);
         lv_obj_set_style_radius(heat_box_4_9, 0, 0);
@@ -5808,7 +5882,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_10 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_10, "heat_box_4_10");
         lv_obj_set_width(heat_box_4_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_10, 1, 0);
+        lv_obj_set_height(heat_box_4_10, 23);
         lv_obj_set_style_bg_color(heat_box_4_10, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_10, 0, 0);
         lv_obj_set_style_radius(heat_box_4_10, 0, 0);
@@ -5817,7 +5891,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_11 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_11, "heat_box_4_11");
         lv_obj_set_width(heat_box_4_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_11, 1, 0);
+        lv_obj_set_height(heat_box_4_11, 23);
         lv_obj_set_style_bg_color(heat_box_4_11, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_11, 0, 0);
         lv_obj_set_style_radius(heat_box_4_11, 0, 0);
@@ -5826,7 +5900,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_12 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_12, "heat_box_4_12");
         lv_obj_set_width(heat_box_4_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_12, 1, 0);
+        lv_obj_set_height(heat_box_4_12, 23);
         lv_obj_set_style_bg_color(heat_box_4_12, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_12, 0, 0);
         lv_obj_set_style_radius(heat_box_4_12, 0, 0);
@@ -5835,7 +5909,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_13 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_13, "heat_box_4_13");
         lv_obj_set_width(heat_box_4_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_13, 1, 0);
+        lv_obj_set_height(heat_box_4_13, 23);
         lv_obj_set_style_bg_color(heat_box_4_13, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_13, 0, 0);
         lv_obj_set_style_radius(heat_box_4_13, 0, 0);
@@ -5844,7 +5918,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_14 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_14, "heat_box_4_14");
         lv_obj_set_width(heat_box_4_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_14, 1, 0);
+        lv_obj_set_height(heat_box_4_14, 23);
         lv_obj_set_style_bg_color(heat_box_4_14, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_14, 0, 0);
         lv_obj_set_style_radius(heat_box_4_14, 0, 0);
@@ -5853,7 +5927,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_15 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_15, "heat_box_4_15");
         lv_obj_set_width(heat_box_4_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_15, 1, 0);
+        lv_obj_set_height(heat_box_4_15, 23);
         lv_obj_set_style_bg_color(heat_box_4_15, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_15, 0, 0);
         lv_obj_set_style_radius(heat_box_4_15, 0, 0);
@@ -5862,7 +5936,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_16 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_16, "heat_box_4_16");
         lv_obj_set_width(heat_box_4_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_16, 1, 0);
+        lv_obj_set_height(heat_box_4_16, 23);
         lv_obj_set_style_bg_color(heat_box_4_16, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_16, 0, 0);
         lv_obj_set_style_radius(heat_box_4_16, 0, 0);
@@ -5871,7 +5945,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_17 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_17, "heat_box_4_17");
         lv_obj_set_width(heat_box_4_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_17, 1, 0);
+        lv_obj_set_height(heat_box_4_17, 23);
         lv_obj_set_style_bg_color(heat_box_4_17, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_17, 0, 0);
         lv_obj_set_style_radius(heat_box_4_17, 0, 0);
@@ -5880,7 +5954,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_18 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_18, "heat_box_4_18");
         lv_obj_set_width(heat_box_4_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_18, 1, 0);
+        lv_obj_set_height(heat_box_4_18, 23);
         lv_obj_set_style_bg_color(heat_box_4_18, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_18, 0, 0);
         lv_obj_set_style_radius(heat_box_4_18, 0, 0);
@@ -5889,7 +5963,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_4_19 = lv_obj_create(heat_col_4);
         lv_obj_set_name(heat_box_4_19, "heat_box_4_19");
         lv_obj_set_width(heat_box_4_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_4_19, 1, 0);
+        lv_obj_set_height(heat_box_4_19, 23);
         lv_obj_set_style_bg_color(heat_box_4_19, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_4_19, 0, 0);
         lv_obj_set_style_radius(heat_box_4_19, 0, 0);
@@ -5911,7 +5985,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_0 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_0, "heat_box_5_0");
         lv_obj_set_width(heat_box_5_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_0, 1, 0);
+        lv_obj_set_height(heat_box_5_0, 23);
         lv_obj_set_style_bg_color(heat_box_5_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_0, 0, 0);
         lv_obj_set_style_radius(heat_box_5_0, 0, 0);
@@ -5920,7 +5994,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_1 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_1, "heat_box_5_1");
         lv_obj_set_width(heat_box_5_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_1, 1, 0);
+        lv_obj_set_height(heat_box_5_1, 23);
         lv_obj_set_style_bg_color(heat_box_5_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_1, 0, 0);
         lv_obj_set_style_radius(heat_box_5_1, 0, 0);
@@ -5929,7 +6003,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_2 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_2, "heat_box_5_2");
         lv_obj_set_width(heat_box_5_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_2, 1, 0);
+        lv_obj_set_height(heat_box_5_2, 23);
         lv_obj_set_style_bg_color(heat_box_5_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_2, 0, 0);
         lv_obj_set_style_radius(heat_box_5_2, 0, 0);
@@ -5938,7 +6012,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_3 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_3, "heat_box_5_3");
         lv_obj_set_width(heat_box_5_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_3, 1, 0);
+        lv_obj_set_height(heat_box_5_3, 23);
         lv_obj_set_style_bg_color(heat_box_5_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_3, 0, 0);
         lv_obj_set_style_radius(heat_box_5_3, 0, 0);
@@ -5947,7 +6021,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_4 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_4, "heat_box_5_4");
         lv_obj_set_width(heat_box_5_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_4, 1, 0);
+        lv_obj_set_height(heat_box_5_4, 23);
         lv_obj_set_style_bg_color(heat_box_5_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_4, 0, 0);
         lv_obj_set_style_radius(heat_box_5_4, 0, 0);
@@ -5956,7 +6030,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_5 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_5, "heat_box_5_5");
         lv_obj_set_width(heat_box_5_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_5, 1, 0);
+        lv_obj_set_height(heat_box_5_5, 23);
         lv_obj_set_style_bg_color(heat_box_5_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_5, 0, 0);
         lv_obj_set_style_radius(heat_box_5_5, 0, 0);
@@ -5965,7 +6039,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_6 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_6, "heat_box_5_6");
         lv_obj_set_width(heat_box_5_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_6, 1, 0);
+        lv_obj_set_height(heat_box_5_6, 23);
         lv_obj_set_style_bg_color(heat_box_5_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_6, 0, 0);
         lv_obj_set_style_radius(heat_box_5_6, 0, 0);
@@ -5974,7 +6048,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_7 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_7, "heat_box_5_7");
         lv_obj_set_width(heat_box_5_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_7, 1, 0);
+        lv_obj_set_height(heat_box_5_7, 23);
         lv_obj_set_style_bg_color(heat_box_5_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_7, 0, 0);
         lv_obj_set_style_radius(heat_box_5_7, 0, 0);
@@ -5983,7 +6057,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_8 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_8, "heat_box_5_8");
         lv_obj_set_width(heat_box_5_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_8, 1, 0);
+        lv_obj_set_height(heat_box_5_8, 23);
         lv_obj_set_style_bg_color(heat_box_5_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_8, 0, 0);
         lv_obj_set_style_radius(heat_box_5_8, 0, 0);
@@ -5992,7 +6066,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_9 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_9, "heat_box_5_9");
         lv_obj_set_width(heat_box_5_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_9, 1, 0);
+        lv_obj_set_height(heat_box_5_9, 23);
         lv_obj_set_style_bg_color(heat_box_5_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_9, 0, 0);
         lv_obj_set_style_radius(heat_box_5_9, 0, 0);
@@ -6001,7 +6075,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_10 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_10, "heat_box_5_10");
         lv_obj_set_width(heat_box_5_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_10, 1, 0);
+        lv_obj_set_height(heat_box_5_10, 23);
         lv_obj_set_style_bg_color(heat_box_5_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_10, 0, 0);
         lv_obj_set_style_radius(heat_box_5_10, 0, 0);
@@ -6010,7 +6084,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_11 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_11, "heat_box_5_11");
         lv_obj_set_width(heat_box_5_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_11, 1, 0);
+        lv_obj_set_height(heat_box_5_11, 23);
         lv_obj_set_style_bg_color(heat_box_5_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_11, 0, 0);
         lv_obj_set_style_radius(heat_box_5_11, 0, 0);
@@ -6019,7 +6093,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_12 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_12, "heat_box_5_12");
         lv_obj_set_width(heat_box_5_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_12, 1, 0);
+        lv_obj_set_height(heat_box_5_12, 23);
         lv_obj_set_style_bg_color(heat_box_5_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_12, 0, 0);
         lv_obj_set_style_radius(heat_box_5_12, 0, 0);
@@ -6028,7 +6102,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_13 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_13, "heat_box_5_13");
         lv_obj_set_width(heat_box_5_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_13, 1, 0);
+        lv_obj_set_height(heat_box_5_13, 23);
         lv_obj_set_style_bg_color(heat_box_5_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_13, 0, 0);
         lv_obj_set_style_radius(heat_box_5_13, 0, 0);
@@ -6037,7 +6111,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_14 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_14, "heat_box_5_14");
         lv_obj_set_width(heat_box_5_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_14, 1, 0);
+        lv_obj_set_height(heat_box_5_14, 23);
         lv_obj_set_style_bg_color(heat_box_5_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_14, 0, 0);
         lv_obj_set_style_radius(heat_box_5_14, 0, 0);
@@ -6046,7 +6120,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_15 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_15, "heat_box_5_15");
         lv_obj_set_width(heat_box_5_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_15, 1, 0);
+        lv_obj_set_height(heat_box_5_15, 23);
         lv_obj_set_style_bg_color(heat_box_5_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_15, 0, 0);
         lv_obj_set_style_radius(heat_box_5_15, 0, 0);
@@ -6055,7 +6129,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_16 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_16, "heat_box_5_16");
         lv_obj_set_width(heat_box_5_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_16, 1, 0);
+        lv_obj_set_height(heat_box_5_16, 23);
         lv_obj_set_style_bg_color(heat_box_5_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_16, 0, 0);
         lv_obj_set_style_radius(heat_box_5_16, 0, 0);
@@ -6064,7 +6138,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_17 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_17, "heat_box_5_17");
         lv_obj_set_width(heat_box_5_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_17, 1, 0);
+        lv_obj_set_height(heat_box_5_17, 23);
         lv_obj_set_style_bg_color(heat_box_5_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_17, 0, 0);
         lv_obj_set_style_radius(heat_box_5_17, 0, 0);
@@ -6073,7 +6147,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_18 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_18, "heat_box_5_18");
         lv_obj_set_width(heat_box_5_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_18, 1, 0);
+        lv_obj_set_height(heat_box_5_18, 23);
         lv_obj_set_style_bg_color(heat_box_5_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_18, 0, 0);
         lv_obj_set_style_radius(heat_box_5_18, 0, 0);
@@ -6082,7 +6156,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_5_19 = lv_obj_create(heat_col_5);
         lv_obj_set_name(heat_box_5_19, "heat_box_5_19");
         lv_obj_set_width(heat_box_5_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_5_19, 1, 0);
+        lv_obj_set_height(heat_box_5_19, 23);
         lv_obj_set_style_bg_color(heat_box_5_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_5_19, 0, 0);
         lv_obj_set_style_radius(heat_box_5_19, 0, 0);
@@ -6104,7 +6178,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_0 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_0, "heat_box_6_0");
         lv_obj_set_width(heat_box_6_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_0, 1, 0);
+        lv_obj_set_height(heat_box_6_0, 23);
         lv_obj_set_style_bg_color(heat_box_6_0, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_0, 0, 0);
         lv_obj_set_style_radius(heat_box_6_0, 0, 0);
@@ -6113,7 +6187,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_1 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_1, "heat_box_6_1");
         lv_obj_set_width(heat_box_6_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_1, 1, 0);
+        lv_obj_set_height(heat_box_6_1, 23);
         lv_obj_set_style_bg_color(heat_box_6_1, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_1, 0, 0);
         lv_obj_set_style_radius(heat_box_6_1, 0, 0);
@@ -6122,7 +6196,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_2 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_2, "heat_box_6_2");
         lv_obj_set_width(heat_box_6_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_2, 1, 0);
+        lv_obj_set_height(heat_box_6_2, 23);
         lv_obj_set_style_bg_color(heat_box_6_2, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_2, 0, 0);
         lv_obj_set_style_radius(heat_box_6_2, 0, 0);
@@ -6131,7 +6205,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_3 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_3, "heat_box_6_3");
         lv_obj_set_width(heat_box_6_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_3, 1, 0);
+        lv_obj_set_height(heat_box_6_3, 23);
         lv_obj_set_style_bg_color(heat_box_6_3, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_3, 0, 0);
         lv_obj_set_style_radius(heat_box_6_3, 0, 0);
@@ -6140,7 +6214,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_4 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_4, "heat_box_6_4");
         lv_obj_set_width(heat_box_6_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_4, 1, 0);
+        lv_obj_set_height(heat_box_6_4, 23);
         lv_obj_set_style_bg_color(heat_box_6_4, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_4, 0, 0);
         lv_obj_set_style_radius(heat_box_6_4, 0, 0);
@@ -6149,7 +6223,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_5 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_5, "heat_box_6_5");
         lv_obj_set_width(heat_box_6_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_5, 1, 0);
+        lv_obj_set_height(heat_box_6_5, 23);
         lv_obj_set_style_bg_color(heat_box_6_5, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_5, 0, 0);
         lv_obj_set_style_radius(heat_box_6_5, 0, 0);
@@ -6158,7 +6232,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_6 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_6, "heat_box_6_6");
         lv_obj_set_width(heat_box_6_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_6, 1, 0);
+        lv_obj_set_height(heat_box_6_6, 23);
         lv_obj_set_style_bg_color(heat_box_6_6, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_6, 0, 0);
         lv_obj_set_style_radius(heat_box_6_6, 0, 0);
@@ -6167,7 +6241,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_7 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_7, "heat_box_6_7");
         lv_obj_set_width(heat_box_6_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_7, 1, 0);
+        lv_obj_set_height(heat_box_6_7, 23);
         lv_obj_set_style_bg_color(heat_box_6_7, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_7, 0, 0);
         lv_obj_set_style_radius(heat_box_6_7, 0, 0);
@@ -6176,7 +6250,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_8 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_8, "heat_box_6_8");
         lv_obj_set_width(heat_box_6_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_8, 1, 0);
+        lv_obj_set_height(heat_box_6_8, 23);
         lv_obj_set_style_bg_color(heat_box_6_8, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_8, 0, 0);
         lv_obj_set_style_radius(heat_box_6_8, 0, 0);
@@ -6185,7 +6259,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_9 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_9, "heat_box_6_9");
         lv_obj_set_width(heat_box_6_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_9, 1, 0);
+        lv_obj_set_height(heat_box_6_9, 23);
         lv_obj_set_style_bg_color(heat_box_6_9, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_9, 0, 0);
         lv_obj_set_style_radius(heat_box_6_9, 0, 0);
@@ -6194,7 +6268,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_10 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_10, "heat_box_6_10");
         lv_obj_set_width(heat_box_6_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_10, 1, 0);
+        lv_obj_set_height(heat_box_6_10, 23);
         lv_obj_set_style_bg_color(heat_box_6_10, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_10, 0, 0);
         lv_obj_set_style_radius(heat_box_6_10, 0, 0);
@@ -6203,7 +6277,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_11 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_11, "heat_box_6_11");
         lv_obj_set_width(heat_box_6_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_11, 1, 0);
+        lv_obj_set_height(heat_box_6_11, 23);
         lv_obj_set_style_bg_color(heat_box_6_11, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_11, 0, 0);
         lv_obj_set_style_radius(heat_box_6_11, 0, 0);
@@ -6212,7 +6286,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_12 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_12, "heat_box_6_12");
         lv_obj_set_width(heat_box_6_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_12, 1, 0);
+        lv_obj_set_height(heat_box_6_12, 23);
         lv_obj_set_style_bg_color(heat_box_6_12, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_12, 0, 0);
         lv_obj_set_style_radius(heat_box_6_12, 0, 0);
@@ -6221,7 +6295,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_13 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_13, "heat_box_6_13");
         lv_obj_set_width(heat_box_6_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_13, 1, 0);
+        lv_obj_set_height(heat_box_6_13, 23);
         lv_obj_set_style_bg_color(heat_box_6_13, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_13, 0, 0);
         lv_obj_set_style_radius(heat_box_6_13, 0, 0);
@@ -6230,7 +6304,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_14 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_14, "heat_box_6_14");
         lv_obj_set_width(heat_box_6_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_14, 1, 0);
+        lv_obj_set_height(heat_box_6_14, 23);
         lv_obj_set_style_bg_color(heat_box_6_14, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_14, 0, 0);
         lv_obj_set_style_radius(heat_box_6_14, 0, 0);
@@ -6239,7 +6313,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_15 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_15, "heat_box_6_15");
         lv_obj_set_width(heat_box_6_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_15, 1, 0);
+        lv_obj_set_height(heat_box_6_15, 23);
         lv_obj_set_style_bg_color(heat_box_6_15, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_15, 0, 0);
         lv_obj_set_style_radius(heat_box_6_15, 0, 0);
@@ -6248,7 +6322,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_16 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_16, "heat_box_6_16");
         lv_obj_set_width(heat_box_6_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_16, 1, 0);
+        lv_obj_set_height(heat_box_6_16, 23);
         lv_obj_set_style_bg_color(heat_box_6_16, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_16, 0, 0);
         lv_obj_set_style_radius(heat_box_6_16, 0, 0);
@@ -6257,7 +6331,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_17 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_17, "heat_box_6_17");
         lv_obj_set_width(heat_box_6_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_17, 1, 0);
+        lv_obj_set_height(heat_box_6_17, 23);
         lv_obj_set_style_bg_color(heat_box_6_17, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_17, 0, 0);
         lv_obj_set_style_radius(heat_box_6_17, 0, 0);
@@ -6266,7 +6340,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_18 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_18, "heat_box_6_18");
         lv_obj_set_width(heat_box_6_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_18, 1, 0);
+        lv_obj_set_height(heat_box_6_18, 23);
         lv_obj_set_style_bg_color(heat_box_6_18, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_18, 0, 0);
         lv_obj_set_style_radius(heat_box_6_18, 0, 0);
@@ -6275,7 +6349,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_6_19 = lv_obj_create(heat_col_6);
         lv_obj_set_name(heat_box_6_19, "heat_box_6_19");
         lv_obj_set_width(heat_box_6_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_6_19, 1, 0);
+        lv_obj_set_height(heat_box_6_19, 23);
         lv_obj_set_style_bg_color(heat_box_6_19, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_6_19, 0, 0);
         lv_obj_set_style_radius(heat_box_6_19, 0, 0);
@@ -6297,7 +6371,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_0 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_0, "heat_box_7_0");
         lv_obj_set_width(heat_box_7_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_0, 1, 0);
+        lv_obj_set_height(heat_box_7_0, 23);
         lv_obj_set_style_bg_color(heat_box_7_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_0, 0, 0);
         lv_obj_set_style_radius(heat_box_7_0, 0, 0);
@@ -6306,7 +6380,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_1 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_1, "heat_box_7_1");
         lv_obj_set_width(heat_box_7_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_1, 1, 0);
+        lv_obj_set_height(heat_box_7_1, 23);
         lv_obj_set_style_bg_color(heat_box_7_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_1, 0, 0);
         lv_obj_set_style_radius(heat_box_7_1, 0, 0);
@@ -6315,7 +6389,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_2 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_2, "heat_box_7_2");
         lv_obj_set_width(heat_box_7_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_2, 1, 0);
+        lv_obj_set_height(heat_box_7_2, 23);
         lv_obj_set_style_bg_color(heat_box_7_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_2, 0, 0);
         lv_obj_set_style_radius(heat_box_7_2, 0, 0);
@@ -6324,7 +6398,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_3 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_3, "heat_box_7_3");
         lv_obj_set_width(heat_box_7_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_3, 1, 0);
+        lv_obj_set_height(heat_box_7_3, 23);
         lv_obj_set_style_bg_color(heat_box_7_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_3, 0, 0);
         lv_obj_set_style_radius(heat_box_7_3, 0, 0);
@@ -6333,7 +6407,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_4 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_4, "heat_box_7_4");
         lv_obj_set_width(heat_box_7_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_4, 1, 0);
+        lv_obj_set_height(heat_box_7_4, 23);
         lv_obj_set_style_bg_color(heat_box_7_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_4, 0, 0);
         lv_obj_set_style_radius(heat_box_7_4, 0, 0);
@@ -6342,7 +6416,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_5 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_5, "heat_box_7_5");
         lv_obj_set_width(heat_box_7_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_5, 1, 0);
+        lv_obj_set_height(heat_box_7_5, 23);
         lv_obj_set_style_bg_color(heat_box_7_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_5, 0, 0);
         lv_obj_set_style_radius(heat_box_7_5, 0, 0);
@@ -6351,7 +6425,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_6 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_6, "heat_box_7_6");
         lv_obj_set_width(heat_box_7_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_6, 1, 0);
+        lv_obj_set_height(heat_box_7_6, 23);
         lv_obj_set_style_bg_color(heat_box_7_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_6, 0, 0);
         lv_obj_set_style_radius(heat_box_7_6, 0, 0);
@@ -6360,7 +6434,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_7 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_7, "heat_box_7_7");
         lv_obj_set_width(heat_box_7_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_7, 1, 0);
+        lv_obj_set_height(heat_box_7_7, 23);
         lv_obj_set_style_bg_color(heat_box_7_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_7, 0, 0);
         lv_obj_set_style_radius(heat_box_7_7, 0, 0);
@@ -6369,7 +6443,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_8 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_8, "heat_box_7_8");
         lv_obj_set_width(heat_box_7_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_8, 1, 0);
+        lv_obj_set_height(heat_box_7_8, 23);
         lv_obj_set_style_bg_color(heat_box_7_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_8, 0, 0);
         lv_obj_set_style_radius(heat_box_7_8, 0, 0);
@@ -6378,7 +6452,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_9 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_9, "heat_box_7_9");
         lv_obj_set_width(heat_box_7_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_9, 1, 0);
+        lv_obj_set_height(heat_box_7_9, 23);
         lv_obj_set_style_bg_color(heat_box_7_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_9, 0, 0);
         lv_obj_set_style_radius(heat_box_7_9, 0, 0);
@@ -6387,7 +6461,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_10 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_10, "heat_box_7_10");
         lv_obj_set_width(heat_box_7_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_10, 1, 0);
+        lv_obj_set_height(heat_box_7_10, 23);
         lv_obj_set_style_bg_color(heat_box_7_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_10, 0, 0);
         lv_obj_set_style_radius(heat_box_7_10, 0, 0);
@@ -6396,7 +6470,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_11 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_11, "heat_box_7_11");
         lv_obj_set_width(heat_box_7_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_11, 1, 0);
+        lv_obj_set_height(heat_box_7_11, 23);
         lv_obj_set_style_bg_color(heat_box_7_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_11, 0, 0);
         lv_obj_set_style_radius(heat_box_7_11, 0, 0);
@@ -6405,7 +6479,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_12 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_12, "heat_box_7_12");
         lv_obj_set_width(heat_box_7_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_12, 1, 0);
+        lv_obj_set_height(heat_box_7_12, 23);
         lv_obj_set_style_bg_color(heat_box_7_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_12, 0, 0);
         lv_obj_set_style_radius(heat_box_7_12, 0, 0);
@@ -6414,7 +6488,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_13 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_13, "heat_box_7_13");
         lv_obj_set_width(heat_box_7_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_13, 1, 0);
+        lv_obj_set_height(heat_box_7_13, 23);
         lv_obj_set_style_bg_color(heat_box_7_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_13, 0, 0);
         lv_obj_set_style_radius(heat_box_7_13, 0, 0);
@@ -6423,7 +6497,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_14 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_14, "heat_box_7_14");
         lv_obj_set_width(heat_box_7_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_14, 1, 0);
+        lv_obj_set_height(heat_box_7_14, 23);
         lv_obj_set_style_bg_color(heat_box_7_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_14, 0, 0);
         lv_obj_set_style_radius(heat_box_7_14, 0, 0);
@@ -6432,7 +6506,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_15 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_15, "heat_box_7_15");
         lv_obj_set_width(heat_box_7_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_15, 1, 0);
+        lv_obj_set_height(heat_box_7_15, 23);
         lv_obj_set_style_bg_color(heat_box_7_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_15, 0, 0);
         lv_obj_set_style_radius(heat_box_7_15, 0, 0);
@@ -6441,7 +6515,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_16 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_16, "heat_box_7_16");
         lv_obj_set_width(heat_box_7_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_16, 1, 0);
+        lv_obj_set_height(heat_box_7_16, 23);
         lv_obj_set_style_bg_color(heat_box_7_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_16, 0, 0);
         lv_obj_set_style_radius(heat_box_7_16, 0, 0);
@@ -6450,7 +6524,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_17 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_17, "heat_box_7_17");
         lv_obj_set_width(heat_box_7_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_17, 1, 0);
+        lv_obj_set_height(heat_box_7_17, 23);
         lv_obj_set_style_bg_color(heat_box_7_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_17, 0, 0);
         lv_obj_set_style_radius(heat_box_7_17, 0, 0);
@@ -6459,7 +6533,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_18 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_18, "heat_box_7_18");
         lv_obj_set_width(heat_box_7_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_18, 1, 0);
+        lv_obj_set_height(heat_box_7_18, 23);
         lv_obj_set_style_bg_color(heat_box_7_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_18, 0, 0);
         lv_obj_set_style_radius(heat_box_7_18, 0, 0);
@@ -6468,7 +6542,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_7_19 = lv_obj_create(heat_col_7);
         lv_obj_set_name(heat_box_7_19, "heat_box_7_19");
         lv_obj_set_width(heat_box_7_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_7_19, 1, 0);
+        lv_obj_set_height(heat_box_7_19, 23);
         lv_obj_set_style_bg_color(heat_box_7_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_7_19, 0, 0);
         lv_obj_set_style_radius(heat_box_7_19, 0, 0);
@@ -6490,7 +6564,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_0 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_0, "heat_box_8_0");
         lv_obj_set_width(heat_box_8_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_0, 1, 0);
+        lv_obj_set_height(heat_box_8_0, 23);
         lv_obj_set_style_bg_color(heat_box_8_0, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_0, 0, 0);
         lv_obj_set_style_radius(heat_box_8_0, 0, 0);
@@ -6499,7 +6573,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_1 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_1, "heat_box_8_1");
         lv_obj_set_width(heat_box_8_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_1, 1, 0);
+        lv_obj_set_height(heat_box_8_1, 23);
         lv_obj_set_style_bg_color(heat_box_8_1, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_1, 0, 0);
         lv_obj_set_style_radius(heat_box_8_1, 0, 0);
@@ -6508,7 +6582,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_2 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_2, "heat_box_8_2");
         lv_obj_set_width(heat_box_8_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_2, 1, 0);
+        lv_obj_set_height(heat_box_8_2, 23);
         lv_obj_set_style_bg_color(heat_box_8_2, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_2, 0, 0);
         lv_obj_set_style_radius(heat_box_8_2, 0, 0);
@@ -6517,7 +6591,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_3 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_3, "heat_box_8_3");
         lv_obj_set_width(heat_box_8_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_3, 1, 0);
+        lv_obj_set_height(heat_box_8_3, 23);
         lv_obj_set_style_bg_color(heat_box_8_3, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_3, 0, 0);
         lv_obj_set_style_radius(heat_box_8_3, 0, 0);
@@ -6526,7 +6600,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_4 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_4, "heat_box_8_4");
         lv_obj_set_width(heat_box_8_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_4, 1, 0);
+        lv_obj_set_height(heat_box_8_4, 23);
         lv_obj_set_style_bg_color(heat_box_8_4, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_4, 0, 0);
         lv_obj_set_style_radius(heat_box_8_4, 0, 0);
@@ -6535,7 +6609,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_5 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_5, "heat_box_8_5");
         lv_obj_set_width(heat_box_8_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_5, 1, 0);
+        lv_obj_set_height(heat_box_8_5, 23);
         lv_obj_set_style_bg_color(heat_box_8_5, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_5, 0, 0);
         lv_obj_set_style_radius(heat_box_8_5, 0, 0);
@@ -6544,7 +6618,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_6 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_6, "heat_box_8_6");
         lv_obj_set_width(heat_box_8_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_6, 1, 0);
+        lv_obj_set_height(heat_box_8_6, 23);
         lv_obj_set_style_bg_color(heat_box_8_6, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_6, 0, 0);
         lv_obj_set_style_radius(heat_box_8_6, 0, 0);
@@ -6553,7 +6627,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_7 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_7, "heat_box_8_7");
         lv_obj_set_width(heat_box_8_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_7, 1, 0);
+        lv_obj_set_height(heat_box_8_7, 23);
         lv_obj_set_style_bg_color(heat_box_8_7, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_7, 0, 0);
         lv_obj_set_style_radius(heat_box_8_7, 0, 0);
@@ -6562,7 +6636,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_8 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_8, "heat_box_8_8");
         lv_obj_set_width(heat_box_8_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_8, 1, 0);
+        lv_obj_set_height(heat_box_8_8, 23);
         lv_obj_set_style_bg_color(heat_box_8_8, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_8, 0, 0);
         lv_obj_set_style_radius(heat_box_8_8, 0, 0);
@@ -6571,7 +6645,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_9 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_9, "heat_box_8_9");
         lv_obj_set_width(heat_box_8_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_9, 1, 0);
+        lv_obj_set_height(heat_box_8_9, 23);
         lv_obj_set_style_bg_color(heat_box_8_9, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_9, 0, 0);
         lv_obj_set_style_radius(heat_box_8_9, 0, 0);
@@ -6580,7 +6654,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_10 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_10, "heat_box_8_10");
         lv_obj_set_width(heat_box_8_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_10, 1, 0);
+        lv_obj_set_height(heat_box_8_10, 23);
         lv_obj_set_style_bg_color(heat_box_8_10, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_10, 0, 0);
         lv_obj_set_style_radius(heat_box_8_10, 0, 0);
@@ -6589,7 +6663,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_11 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_11, "heat_box_8_11");
         lv_obj_set_width(heat_box_8_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_11, 1, 0);
+        lv_obj_set_height(heat_box_8_11, 23);
         lv_obj_set_style_bg_color(heat_box_8_11, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_11, 0, 0);
         lv_obj_set_style_radius(heat_box_8_11, 0, 0);
@@ -6598,7 +6672,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_12 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_12, "heat_box_8_12");
         lv_obj_set_width(heat_box_8_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_12, 1, 0);
+        lv_obj_set_height(heat_box_8_12, 23);
         lv_obj_set_style_bg_color(heat_box_8_12, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_12, 0, 0);
         lv_obj_set_style_radius(heat_box_8_12, 0, 0);
@@ -6607,7 +6681,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_13 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_13, "heat_box_8_13");
         lv_obj_set_width(heat_box_8_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_13, 1, 0);
+        lv_obj_set_height(heat_box_8_13, 23);
         lv_obj_set_style_bg_color(heat_box_8_13, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_13, 0, 0);
         lv_obj_set_style_radius(heat_box_8_13, 0, 0);
@@ -6616,7 +6690,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_14 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_14, "heat_box_8_14");
         lv_obj_set_width(heat_box_8_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_14, 1, 0);
+        lv_obj_set_height(heat_box_8_14, 23);
         lv_obj_set_style_bg_color(heat_box_8_14, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_14, 0, 0);
         lv_obj_set_style_radius(heat_box_8_14, 0, 0);
@@ -6625,7 +6699,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_15 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_15, "heat_box_8_15");
         lv_obj_set_width(heat_box_8_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_15, 1, 0);
+        lv_obj_set_height(heat_box_8_15, 23);
         lv_obj_set_style_bg_color(heat_box_8_15, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_15, 0, 0);
         lv_obj_set_style_radius(heat_box_8_15, 0, 0);
@@ -6634,7 +6708,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_16 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_16, "heat_box_8_16");
         lv_obj_set_width(heat_box_8_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_16, 1, 0);
+        lv_obj_set_height(heat_box_8_16, 23);
         lv_obj_set_style_bg_color(heat_box_8_16, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_16, 0, 0);
         lv_obj_set_style_radius(heat_box_8_16, 0, 0);
@@ -6643,7 +6717,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_17 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_17, "heat_box_8_17");
         lv_obj_set_width(heat_box_8_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_17, 1, 0);
+        lv_obj_set_height(heat_box_8_17, 23);
         lv_obj_set_style_bg_color(heat_box_8_17, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_17, 0, 0);
         lv_obj_set_style_radius(heat_box_8_17, 0, 0);
@@ -6652,7 +6726,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_18 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_18, "heat_box_8_18");
         lv_obj_set_width(heat_box_8_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_18, 1, 0);
+        lv_obj_set_height(heat_box_8_18, 23);
         lv_obj_set_style_bg_color(heat_box_8_18, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_18, 0, 0);
         lv_obj_set_style_radius(heat_box_8_18, 0, 0);
@@ -6661,7 +6735,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_8_19 = lv_obj_create(heat_col_8);
         lv_obj_set_name(heat_box_8_19, "heat_box_8_19");
         lv_obj_set_width(heat_box_8_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_8_19, 1, 0);
+        lv_obj_set_height(heat_box_8_19, 23);
         lv_obj_set_style_bg_color(heat_box_8_19, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_8_19, 0, 0);
         lv_obj_set_style_radius(heat_box_8_19, 0, 0);
@@ -6683,7 +6757,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_0 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_0, "heat_box_9_0");
         lv_obj_set_width(heat_box_9_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_0, 1, 0);
+        lv_obj_set_height(heat_box_9_0, 23);
         lv_obj_set_style_bg_color(heat_box_9_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_0, 0, 0);
         lv_obj_set_style_radius(heat_box_9_0, 0, 0);
@@ -6692,7 +6766,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_1 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_1, "heat_box_9_1");
         lv_obj_set_width(heat_box_9_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_1, 1, 0);
+        lv_obj_set_height(heat_box_9_1, 23);
         lv_obj_set_style_bg_color(heat_box_9_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_1, 0, 0);
         lv_obj_set_style_radius(heat_box_9_1, 0, 0);
@@ -6701,7 +6775,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_2 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_2, "heat_box_9_2");
         lv_obj_set_width(heat_box_9_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_2, 1, 0);
+        lv_obj_set_height(heat_box_9_2, 23);
         lv_obj_set_style_bg_color(heat_box_9_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_2, 0, 0);
         lv_obj_set_style_radius(heat_box_9_2, 0, 0);
@@ -6710,7 +6784,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_3 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_3, "heat_box_9_3");
         lv_obj_set_width(heat_box_9_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_3, 1, 0);
+        lv_obj_set_height(heat_box_9_3, 23);
         lv_obj_set_style_bg_color(heat_box_9_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_3, 0, 0);
         lv_obj_set_style_radius(heat_box_9_3, 0, 0);
@@ -6719,7 +6793,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_4 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_4, "heat_box_9_4");
         lv_obj_set_width(heat_box_9_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_4, 1, 0);
+        lv_obj_set_height(heat_box_9_4, 23);
         lv_obj_set_style_bg_color(heat_box_9_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_4, 0, 0);
         lv_obj_set_style_radius(heat_box_9_4, 0, 0);
@@ -6728,7 +6802,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_5 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_5, "heat_box_9_5");
         lv_obj_set_width(heat_box_9_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_5, 1, 0);
+        lv_obj_set_height(heat_box_9_5, 23);
         lv_obj_set_style_bg_color(heat_box_9_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_5, 0, 0);
         lv_obj_set_style_radius(heat_box_9_5, 0, 0);
@@ -6737,7 +6811,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_6 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_6, "heat_box_9_6");
         lv_obj_set_width(heat_box_9_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_6, 1, 0);
+        lv_obj_set_height(heat_box_9_6, 23);
         lv_obj_set_style_bg_color(heat_box_9_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_6, 0, 0);
         lv_obj_set_style_radius(heat_box_9_6, 0, 0);
@@ -6746,7 +6820,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_7 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_7, "heat_box_9_7");
         lv_obj_set_width(heat_box_9_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_7, 1, 0);
+        lv_obj_set_height(heat_box_9_7, 23);
         lv_obj_set_style_bg_color(heat_box_9_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_7, 0, 0);
         lv_obj_set_style_radius(heat_box_9_7, 0, 0);
@@ -6755,7 +6829,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_8 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_8, "heat_box_9_8");
         lv_obj_set_width(heat_box_9_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_8, 1, 0);
+        lv_obj_set_height(heat_box_9_8, 23);
         lv_obj_set_style_bg_color(heat_box_9_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_8, 0, 0);
         lv_obj_set_style_radius(heat_box_9_8, 0, 0);
@@ -6764,7 +6838,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_9 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_9, "heat_box_9_9");
         lv_obj_set_width(heat_box_9_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_9, 1, 0);
+        lv_obj_set_height(heat_box_9_9, 23);
         lv_obj_set_style_bg_color(heat_box_9_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_9, 0, 0);
         lv_obj_set_style_radius(heat_box_9_9, 0, 0);
@@ -6773,7 +6847,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_10 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_10, "heat_box_9_10");
         lv_obj_set_width(heat_box_9_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_10, 1, 0);
+        lv_obj_set_height(heat_box_9_10, 23);
         lv_obj_set_style_bg_color(heat_box_9_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_10, 0, 0);
         lv_obj_set_style_radius(heat_box_9_10, 0, 0);
@@ -6782,7 +6856,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_11 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_11, "heat_box_9_11");
         lv_obj_set_width(heat_box_9_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_11, 1, 0);
+        lv_obj_set_height(heat_box_9_11, 23);
         lv_obj_set_style_bg_color(heat_box_9_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_11, 0, 0);
         lv_obj_set_style_radius(heat_box_9_11, 0, 0);
@@ -6791,7 +6865,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_12 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_12, "heat_box_9_12");
         lv_obj_set_width(heat_box_9_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_12, 1, 0);
+        lv_obj_set_height(heat_box_9_12, 23);
         lv_obj_set_style_bg_color(heat_box_9_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_12, 0, 0);
         lv_obj_set_style_radius(heat_box_9_12, 0, 0);
@@ -6800,7 +6874,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_13 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_13, "heat_box_9_13");
         lv_obj_set_width(heat_box_9_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_13, 1, 0);
+        lv_obj_set_height(heat_box_9_13, 23);
         lv_obj_set_style_bg_color(heat_box_9_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_13, 0, 0);
         lv_obj_set_style_radius(heat_box_9_13, 0, 0);
@@ -6809,7 +6883,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_14 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_14, "heat_box_9_14");
         lv_obj_set_width(heat_box_9_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_14, 1, 0);
+        lv_obj_set_height(heat_box_9_14, 23);
         lv_obj_set_style_bg_color(heat_box_9_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_14, 0, 0);
         lv_obj_set_style_radius(heat_box_9_14, 0, 0);
@@ -6818,7 +6892,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_15 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_15, "heat_box_9_15");
         lv_obj_set_width(heat_box_9_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_15, 1, 0);
+        lv_obj_set_height(heat_box_9_15, 23);
         lv_obj_set_style_bg_color(heat_box_9_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_15, 0, 0);
         lv_obj_set_style_radius(heat_box_9_15, 0, 0);
@@ -6827,7 +6901,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_16 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_16, "heat_box_9_16");
         lv_obj_set_width(heat_box_9_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_16, 1, 0);
+        lv_obj_set_height(heat_box_9_16, 23);
         lv_obj_set_style_bg_color(heat_box_9_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_16, 0, 0);
         lv_obj_set_style_radius(heat_box_9_16, 0, 0);
@@ -6836,7 +6910,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_17 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_17, "heat_box_9_17");
         lv_obj_set_width(heat_box_9_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_17, 1, 0);
+        lv_obj_set_height(heat_box_9_17, 23);
         lv_obj_set_style_bg_color(heat_box_9_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_17, 0, 0);
         lv_obj_set_style_radius(heat_box_9_17, 0, 0);
@@ -6845,7 +6919,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_18 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_18, "heat_box_9_18");
         lv_obj_set_width(heat_box_9_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_18, 1, 0);
+        lv_obj_set_height(heat_box_9_18, 23);
         lv_obj_set_style_bg_color(heat_box_9_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_18, 0, 0);
         lv_obj_set_style_radius(heat_box_9_18, 0, 0);
@@ -6854,7 +6928,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_9_19 = lv_obj_create(heat_col_9);
         lv_obj_set_name(heat_box_9_19, "heat_box_9_19");
         lv_obj_set_width(heat_box_9_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_9_19, 1, 0);
+        lv_obj_set_height(heat_box_9_19, 23);
         lv_obj_set_style_bg_color(heat_box_9_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_9_19, 0, 0);
         lv_obj_set_style_radius(heat_box_9_19, 0, 0);
@@ -6876,7 +6950,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_0 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_0, "heat_box_10_0");
         lv_obj_set_width(heat_box_10_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_0, 1, 0);
+        lv_obj_set_height(heat_box_10_0, 23);
         lv_obj_set_style_bg_color(heat_box_10_0, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_0, 0, 0);
         lv_obj_set_style_radius(heat_box_10_0, 0, 0);
@@ -6885,7 +6959,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_1 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_1, "heat_box_10_1");
         lv_obj_set_width(heat_box_10_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_1, 1, 0);
+        lv_obj_set_height(heat_box_10_1, 23);
         lv_obj_set_style_bg_color(heat_box_10_1, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_1, 0, 0);
         lv_obj_set_style_radius(heat_box_10_1, 0, 0);
@@ -6894,7 +6968,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_2 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_2, "heat_box_10_2");
         lv_obj_set_width(heat_box_10_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_2, 1, 0);
+        lv_obj_set_height(heat_box_10_2, 23);
         lv_obj_set_style_bg_color(heat_box_10_2, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_2, 0, 0);
         lv_obj_set_style_radius(heat_box_10_2, 0, 0);
@@ -6903,7 +6977,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_3 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_3, "heat_box_10_3");
         lv_obj_set_width(heat_box_10_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_3, 1, 0);
+        lv_obj_set_height(heat_box_10_3, 23);
         lv_obj_set_style_bg_color(heat_box_10_3, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_3, 0, 0);
         lv_obj_set_style_radius(heat_box_10_3, 0, 0);
@@ -6912,7 +6986,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_4 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_4, "heat_box_10_4");
         lv_obj_set_width(heat_box_10_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_4, 1, 0);
+        lv_obj_set_height(heat_box_10_4, 23);
         lv_obj_set_style_bg_color(heat_box_10_4, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_4, 0, 0);
         lv_obj_set_style_radius(heat_box_10_4, 0, 0);
@@ -6921,7 +6995,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_5 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_5, "heat_box_10_5");
         lv_obj_set_width(heat_box_10_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_5, 1, 0);
+        lv_obj_set_height(heat_box_10_5, 23);
         lv_obj_set_style_bg_color(heat_box_10_5, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_5, 0, 0);
         lv_obj_set_style_radius(heat_box_10_5, 0, 0);
@@ -6930,7 +7004,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_6 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_6, "heat_box_10_6");
         lv_obj_set_width(heat_box_10_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_6, 1, 0);
+        lv_obj_set_height(heat_box_10_6, 23);
         lv_obj_set_style_bg_color(heat_box_10_6, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_6, 0, 0);
         lv_obj_set_style_radius(heat_box_10_6, 0, 0);
@@ -6939,7 +7013,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_7 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_7, "heat_box_10_7");
         lv_obj_set_width(heat_box_10_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_7, 1, 0);
+        lv_obj_set_height(heat_box_10_7, 23);
         lv_obj_set_style_bg_color(heat_box_10_7, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_7, 0, 0);
         lv_obj_set_style_radius(heat_box_10_7, 0, 0);
@@ -6948,7 +7022,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_8 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_8, "heat_box_10_8");
         lv_obj_set_width(heat_box_10_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_8, 1, 0);
+        lv_obj_set_height(heat_box_10_8, 23);
         lv_obj_set_style_bg_color(heat_box_10_8, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_8, 0, 0);
         lv_obj_set_style_radius(heat_box_10_8, 0, 0);
@@ -6957,7 +7031,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_9 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_9, "heat_box_10_9");
         lv_obj_set_width(heat_box_10_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_9, 1, 0);
+        lv_obj_set_height(heat_box_10_9, 23);
         lv_obj_set_style_bg_color(heat_box_10_9, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_9, 0, 0);
         lv_obj_set_style_radius(heat_box_10_9, 0, 0);
@@ -6966,7 +7040,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_10 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_10, "heat_box_10_10");
         lv_obj_set_width(heat_box_10_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_10, 1, 0);
+        lv_obj_set_height(heat_box_10_10, 23);
         lv_obj_set_style_bg_color(heat_box_10_10, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_10, 0, 0);
         lv_obj_set_style_radius(heat_box_10_10, 0, 0);
@@ -6975,7 +7049,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_11 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_11, "heat_box_10_11");
         lv_obj_set_width(heat_box_10_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_11, 1, 0);
+        lv_obj_set_height(heat_box_10_11, 23);
         lv_obj_set_style_bg_color(heat_box_10_11, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_11, 0, 0);
         lv_obj_set_style_radius(heat_box_10_11, 0, 0);
@@ -6984,7 +7058,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_12 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_12, "heat_box_10_12");
         lv_obj_set_width(heat_box_10_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_12, 1, 0);
+        lv_obj_set_height(heat_box_10_12, 23);
         lv_obj_set_style_bg_color(heat_box_10_12, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_12, 0, 0);
         lv_obj_set_style_radius(heat_box_10_12, 0, 0);
@@ -6993,7 +7067,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_13 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_13, "heat_box_10_13");
         lv_obj_set_width(heat_box_10_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_13, 1, 0);
+        lv_obj_set_height(heat_box_10_13, 23);
         lv_obj_set_style_bg_color(heat_box_10_13, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_13, 0, 0);
         lv_obj_set_style_radius(heat_box_10_13, 0, 0);
@@ -7002,7 +7076,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_14 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_14, "heat_box_10_14");
         lv_obj_set_width(heat_box_10_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_14, 1, 0);
+        lv_obj_set_height(heat_box_10_14, 23);
         lv_obj_set_style_bg_color(heat_box_10_14, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_14, 0, 0);
         lv_obj_set_style_radius(heat_box_10_14, 0, 0);
@@ -7011,7 +7085,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_15 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_15, "heat_box_10_15");
         lv_obj_set_width(heat_box_10_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_15, 1, 0);
+        lv_obj_set_height(heat_box_10_15, 23);
         lv_obj_set_style_bg_color(heat_box_10_15, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_15, 0, 0);
         lv_obj_set_style_radius(heat_box_10_15, 0, 0);
@@ -7020,7 +7094,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_16 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_16, "heat_box_10_16");
         lv_obj_set_width(heat_box_10_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_16, 1, 0);
+        lv_obj_set_height(heat_box_10_16, 23);
         lv_obj_set_style_bg_color(heat_box_10_16, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_16, 0, 0);
         lv_obj_set_style_radius(heat_box_10_16, 0, 0);
@@ -7029,7 +7103,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_17 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_17, "heat_box_10_17");
         lv_obj_set_width(heat_box_10_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_17, 1, 0);
+        lv_obj_set_height(heat_box_10_17, 23);
         lv_obj_set_style_bg_color(heat_box_10_17, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_17, 0, 0);
         lv_obj_set_style_radius(heat_box_10_17, 0, 0);
@@ -7038,7 +7112,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_18 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_18, "heat_box_10_18");
         lv_obj_set_width(heat_box_10_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_18, 1, 0);
+        lv_obj_set_height(heat_box_10_18, 23);
         lv_obj_set_style_bg_color(heat_box_10_18, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_18, 0, 0);
         lv_obj_set_style_radius(heat_box_10_18, 0, 0);
@@ -7047,7 +7121,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_10_19 = lv_obj_create(heat_col_10);
         lv_obj_set_name(heat_box_10_19, "heat_box_10_19");
         lv_obj_set_width(heat_box_10_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_10_19, 1, 0);
+        lv_obj_set_height(heat_box_10_19, 23);
         lv_obj_set_style_bg_color(heat_box_10_19, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_10_19, 0, 0);
         lv_obj_set_style_radius(heat_box_10_19, 0, 0);
@@ -7069,7 +7143,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_0 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_0, "heat_box_11_0");
         lv_obj_set_width(heat_box_11_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_0, 1, 0);
+        lv_obj_set_height(heat_box_11_0, 23);
         lv_obj_set_style_bg_color(heat_box_11_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_0, 0, 0);
         lv_obj_set_style_radius(heat_box_11_0, 0, 0);
@@ -7078,7 +7152,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_1 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_1, "heat_box_11_1");
         lv_obj_set_width(heat_box_11_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_1, 1, 0);
+        lv_obj_set_height(heat_box_11_1, 23);
         lv_obj_set_style_bg_color(heat_box_11_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_1, 0, 0);
         lv_obj_set_style_radius(heat_box_11_1, 0, 0);
@@ -7087,7 +7161,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_2 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_2, "heat_box_11_2");
         lv_obj_set_width(heat_box_11_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_2, 1, 0);
+        lv_obj_set_height(heat_box_11_2, 23);
         lv_obj_set_style_bg_color(heat_box_11_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_2, 0, 0);
         lv_obj_set_style_radius(heat_box_11_2, 0, 0);
@@ -7096,7 +7170,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_3 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_3, "heat_box_11_3");
         lv_obj_set_width(heat_box_11_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_3, 1, 0);
+        lv_obj_set_height(heat_box_11_3, 23);
         lv_obj_set_style_bg_color(heat_box_11_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_3, 0, 0);
         lv_obj_set_style_radius(heat_box_11_3, 0, 0);
@@ -7105,7 +7179,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_4 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_4, "heat_box_11_4");
         lv_obj_set_width(heat_box_11_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_4, 1, 0);
+        lv_obj_set_height(heat_box_11_4, 23);
         lv_obj_set_style_bg_color(heat_box_11_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_4, 0, 0);
         lv_obj_set_style_radius(heat_box_11_4, 0, 0);
@@ -7114,7 +7188,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_5 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_5, "heat_box_11_5");
         lv_obj_set_width(heat_box_11_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_5, 1, 0);
+        lv_obj_set_height(heat_box_11_5, 23);
         lv_obj_set_style_bg_color(heat_box_11_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_5, 0, 0);
         lv_obj_set_style_radius(heat_box_11_5, 0, 0);
@@ -7123,7 +7197,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_6 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_6, "heat_box_11_6");
         lv_obj_set_width(heat_box_11_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_6, 1, 0);
+        lv_obj_set_height(heat_box_11_6, 23);
         lv_obj_set_style_bg_color(heat_box_11_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_6, 0, 0);
         lv_obj_set_style_radius(heat_box_11_6, 0, 0);
@@ -7132,7 +7206,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_7 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_7, "heat_box_11_7");
         lv_obj_set_width(heat_box_11_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_7, 1, 0);
+        lv_obj_set_height(heat_box_11_7, 23);
         lv_obj_set_style_bg_color(heat_box_11_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_7, 0, 0);
         lv_obj_set_style_radius(heat_box_11_7, 0, 0);
@@ -7141,7 +7215,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_8 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_8, "heat_box_11_8");
         lv_obj_set_width(heat_box_11_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_8, 1, 0);
+        lv_obj_set_height(heat_box_11_8, 23);
         lv_obj_set_style_bg_color(heat_box_11_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_8, 0, 0);
         lv_obj_set_style_radius(heat_box_11_8, 0, 0);
@@ -7150,7 +7224,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_9 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_9, "heat_box_11_9");
         lv_obj_set_width(heat_box_11_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_9, 1, 0);
+        lv_obj_set_height(heat_box_11_9, 23);
         lv_obj_set_style_bg_color(heat_box_11_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_9, 0, 0);
         lv_obj_set_style_radius(heat_box_11_9, 0, 0);
@@ -7159,7 +7233,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_10 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_10, "heat_box_11_10");
         lv_obj_set_width(heat_box_11_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_10, 1, 0);
+        lv_obj_set_height(heat_box_11_10, 23);
         lv_obj_set_style_bg_color(heat_box_11_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_10, 0, 0);
         lv_obj_set_style_radius(heat_box_11_10, 0, 0);
@@ -7168,7 +7242,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_11 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_11, "heat_box_11_11");
         lv_obj_set_width(heat_box_11_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_11, 1, 0);
+        lv_obj_set_height(heat_box_11_11, 23);
         lv_obj_set_style_bg_color(heat_box_11_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_11, 0, 0);
         lv_obj_set_style_radius(heat_box_11_11, 0, 0);
@@ -7177,7 +7251,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_12 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_12, "heat_box_11_12");
         lv_obj_set_width(heat_box_11_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_12, 1, 0);
+        lv_obj_set_height(heat_box_11_12, 23);
         lv_obj_set_style_bg_color(heat_box_11_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_12, 0, 0);
         lv_obj_set_style_radius(heat_box_11_12, 0, 0);
@@ -7186,7 +7260,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_13 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_13, "heat_box_11_13");
         lv_obj_set_width(heat_box_11_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_13, 1, 0);
+        lv_obj_set_height(heat_box_11_13, 23);
         lv_obj_set_style_bg_color(heat_box_11_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_13, 0, 0);
         lv_obj_set_style_radius(heat_box_11_13, 0, 0);
@@ -7195,7 +7269,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_14 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_14, "heat_box_11_14");
         lv_obj_set_width(heat_box_11_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_14, 1, 0);
+        lv_obj_set_height(heat_box_11_14, 23);
         lv_obj_set_style_bg_color(heat_box_11_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_14, 0, 0);
         lv_obj_set_style_radius(heat_box_11_14, 0, 0);
@@ -7204,7 +7278,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_15 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_15, "heat_box_11_15");
         lv_obj_set_width(heat_box_11_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_15, 1, 0);
+        lv_obj_set_height(heat_box_11_15, 23);
         lv_obj_set_style_bg_color(heat_box_11_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_15, 0, 0);
         lv_obj_set_style_radius(heat_box_11_15, 0, 0);
@@ -7213,7 +7287,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_16 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_16, "heat_box_11_16");
         lv_obj_set_width(heat_box_11_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_16, 1, 0);
+        lv_obj_set_height(heat_box_11_16, 23);
         lv_obj_set_style_bg_color(heat_box_11_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_16, 0, 0);
         lv_obj_set_style_radius(heat_box_11_16, 0, 0);
@@ -7222,7 +7296,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_17 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_17, "heat_box_11_17");
         lv_obj_set_width(heat_box_11_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_17, 1, 0);
+        lv_obj_set_height(heat_box_11_17, 23);
         lv_obj_set_style_bg_color(heat_box_11_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_17, 0, 0);
         lv_obj_set_style_radius(heat_box_11_17, 0, 0);
@@ -7231,7 +7305,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_18 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_18, "heat_box_11_18");
         lv_obj_set_width(heat_box_11_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_18, 1, 0);
+        lv_obj_set_height(heat_box_11_18, 23);
         lv_obj_set_style_bg_color(heat_box_11_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_18, 0, 0);
         lv_obj_set_style_radius(heat_box_11_18, 0, 0);
@@ -7240,7 +7314,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_11_19 = lv_obj_create(heat_col_11);
         lv_obj_set_name(heat_box_11_19, "heat_box_11_19");
         lv_obj_set_width(heat_box_11_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_11_19, 1, 0);
+        lv_obj_set_height(heat_box_11_19, 23);
         lv_obj_set_style_bg_color(heat_box_11_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_11_19, 0, 0);
         lv_obj_set_style_radius(heat_box_11_19, 0, 0);
@@ -7262,7 +7336,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_0 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_0, "heat_box_12_0");
         lv_obj_set_width(heat_box_12_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_0, 1, 0);
+        lv_obj_set_height(heat_box_12_0, 23);
         lv_obj_set_style_bg_color(heat_box_12_0, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_0, 0, 0);
         lv_obj_set_style_radius(heat_box_12_0, 0, 0);
@@ -7271,7 +7345,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_1 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_1, "heat_box_12_1");
         lv_obj_set_width(heat_box_12_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_1, 1, 0);
+        lv_obj_set_height(heat_box_12_1, 23);
         lv_obj_set_style_bg_color(heat_box_12_1, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_1, 0, 0);
         lv_obj_set_style_radius(heat_box_12_1, 0, 0);
@@ -7280,7 +7354,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_2 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_2, "heat_box_12_2");
         lv_obj_set_width(heat_box_12_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_2, 1, 0);
+        lv_obj_set_height(heat_box_12_2, 23);
         lv_obj_set_style_bg_color(heat_box_12_2, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_2, 0, 0);
         lv_obj_set_style_radius(heat_box_12_2, 0, 0);
@@ -7289,7 +7363,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_3 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_3, "heat_box_12_3");
         lv_obj_set_width(heat_box_12_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_3, 1, 0);
+        lv_obj_set_height(heat_box_12_3, 23);
         lv_obj_set_style_bg_color(heat_box_12_3, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_3, 0, 0);
         lv_obj_set_style_radius(heat_box_12_3, 0, 0);
@@ -7298,7 +7372,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_4 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_4, "heat_box_12_4");
         lv_obj_set_width(heat_box_12_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_4, 1, 0);
+        lv_obj_set_height(heat_box_12_4, 23);
         lv_obj_set_style_bg_color(heat_box_12_4, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_4, 0, 0);
         lv_obj_set_style_radius(heat_box_12_4, 0, 0);
@@ -7307,7 +7381,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_5 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_5, "heat_box_12_5");
         lv_obj_set_width(heat_box_12_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_5, 1, 0);
+        lv_obj_set_height(heat_box_12_5, 23);
         lv_obj_set_style_bg_color(heat_box_12_5, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_5, 0, 0);
         lv_obj_set_style_radius(heat_box_12_5, 0, 0);
@@ -7316,7 +7390,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_6 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_6, "heat_box_12_6");
         lv_obj_set_width(heat_box_12_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_6, 1, 0);
+        lv_obj_set_height(heat_box_12_6, 23);
         lv_obj_set_style_bg_color(heat_box_12_6, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_6, 0, 0);
         lv_obj_set_style_radius(heat_box_12_6, 0, 0);
@@ -7325,7 +7399,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_7 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_7, "heat_box_12_7");
         lv_obj_set_width(heat_box_12_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_7, 1, 0);
+        lv_obj_set_height(heat_box_12_7, 23);
         lv_obj_set_style_bg_color(heat_box_12_7, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_7, 0, 0);
         lv_obj_set_style_radius(heat_box_12_7, 0, 0);
@@ -7334,7 +7408,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_8 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_8, "heat_box_12_8");
         lv_obj_set_width(heat_box_12_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_8, 1, 0);
+        lv_obj_set_height(heat_box_12_8, 23);
         lv_obj_set_style_bg_color(heat_box_12_8, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_8, 0, 0);
         lv_obj_set_style_radius(heat_box_12_8, 0, 0);
@@ -7343,7 +7417,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_9 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_9, "heat_box_12_9");
         lv_obj_set_width(heat_box_12_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_9, 1, 0);
+        lv_obj_set_height(heat_box_12_9, 23);
         lv_obj_set_style_bg_color(heat_box_12_9, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_9, 0, 0);
         lv_obj_set_style_radius(heat_box_12_9, 0, 0);
@@ -7352,7 +7426,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_10 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_10, "heat_box_12_10");
         lv_obj_set_width(heat_box_12_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_10, 1, 0);
+        lv_obj_set_height(heat_box_12_10, 23);
         lv_obj_set_style_bg_color(heat_box_12_10, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_10, 0, 0);
         lv_obj_set_style_radius(heat_box_12_10, 0, 0);
@@ -7361,7 +7435,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_11 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_11, "heat_box_12_11");
         lv_obj_set_width(heat_box_12_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_11, 1, 0);
+        lv_obj_set_height(heat_box_12_11, 23);
         lv_obj_set_style_bg_color(heat_box_12_11, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_11, 0, 0);
         lv_obj_set_style_radius(heat_box_12_11, 0, 0);
@@ -7370,7 +7444,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_12 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_12, "heat_box_12_12");
         lv_obj_set_width(heat_box_12_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_12, 1, 0);
+        lv_obj_set_height(heat_box_12_12, 23);
         lv_obj_set_style_bg_color(heat_box_12_12, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_12, 0, 0);
         lv_obj_set_style_radius(heat_box_12_12, 0, 0);
@@ -7379,7 +7453,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_13 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_13, "heat_box_12_13");
         lv_obj_set_width(heat_box_12_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_13, 1, 0);
+        lv_obj_set_height(heat_box_12_13, 23);
         lv_obj_set_style_bg_color(heat_box_12_13, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_13, 0, 0);
         lv_obj_set_style_radius(heat_box_12_13, 0, 0);
@@ -7388,7 +7462,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_14 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_14, "heat_box_12_14");
         lv_obj_set_width(heat_box_12_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_14, 1, 0);
+        lv_obj_set_height(heat_box_12_14, 23);
         lv_obj_set_style_bg_color(heat_box_12_14, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_14, 0, 0);
         lv_obj_set_style_radius(heat_box_12_14, 0, 0);
@@ -7397,7 +7471,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_15 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_15, "heat_box_12_15");
         lv_obj_set_width(heat_box_12_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_15, 1, 0);
+        lv_obj_set_height(heat_box_12_15, 23);
         lv_obj_set_style_bg_color(heat_box_12_15, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_15, 0, 0);
         lv_obj_set_style_radius(heat_box_12_15, 0, 0);
@@ -7406,7 +7480,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_16 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_16, "heat_box_12_16");
         lv_obj_set_width(heat_box_12_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_16, 1, 0);
+        lv_obj_set_height(heat_box_12_16, 23);
         lv_obj_set_style_bg_color(heat_box_12_16, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_16, 0, 0);
         lv_obj_set_style_radius(heat_box_12_16, 0, 0);
@@ -7415,7 +7489,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_17 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_17, "heat_box_12_17");
         lv_obj_set_width(heat_box_12_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_17, 1, 0);
+        lv_obj_set_height(heat_box_12_17, 23);
         lv_obj_set_style_bg_color(heat_box_12_17, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_17, 0, 0);
         lv_obj_set_style_radius(heat_box_12_17, 0, 0);
@@ -7424,7 +7498,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_18 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_18, "heat_box_12_18");
         lv_obj_set_width(heat_box_12_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_18, 1, 0);
+        lv_obj_set_height(heat_box_12_18, 23);
         lv_obj_set_style_bg_color(heat_box_12_18, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_18, 0, 0);
         lv_obj_set_style_radius(heat_box_12_18, 0, 0);
@@ -7433,7 +7507,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_12_19 = lv_obj_create(heat_col_12);
         lv_obj_set_name(heat_box_12_19, "heat_box_12_19");
         lv_obj_set_width(heat_box_12_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_12_19, 1, 0);
+        lv_obj_set_height(heat_box_12_19, 23);
         lv_obj_set_style_bg_color(heat_box_12_19, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_12_19, 0, 0);
         lv_obj_set_style_radius(heat_box_12_19, 0, 0);
@@ -7455,7 +7529,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_0 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_0, "heat_box_13_0");
         lv_obj_set_width(heat_box_13_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_0, 1, 0);
+        lv_obj_set_height(heat_box_13_0, 23);
         lv_obj_set_style_bg_color(heat_box_13_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_0, 0, 0);
         lv_obj_set_style_radius(heat_box_13_0, 0, 0);
@@ -7464,7 +7538,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_1 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_1, "heat_box_13_1");
         lv_obj_set_width(heat_box_13_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_1, 1, 0);
+        lv_obj_set_height(heat_box_13_1, 23);
         lv_obj_set_style_bg_color(heat_box_13_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_1, 0, 0);
         lv_obj_set_style_radius(heat_box_13_1, 0, 0);
@@ -7473,7 +7547,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_2 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_2, "heat_box_13_2");
         lv_obj_set_width(heat_box_13_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_2, 1, 0);
+        lv_obj_set_height(heat_box_13_2, 23);
         lv_obj_set_style_bg_color(heat_box_13_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_2, 0, 0);
         lv_obj_set_style_radius(heat_box_13_2, 0, 0);
@@ -7482,7 +7556,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_3 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_3, "heat_box_13_3");
         lv_obj_set_width(heat_box_13_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_3, 1, 0);
+        lv_obj_set_height(heat_box_13_3, 23);
         lv_obj_set_style_bg_color(heat_box_13_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_3, 0, 0);
         lv_obj_set_style_radius(heat_box_13_3, 0, 0);
@@ -7491,7 +7565,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_4 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_4, "heat_box_13_4");
         lv_obj_set_width(heat_box_13_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_4, 1, 0);
+        lv_obj_set_height(heat_box_13_4, 23);
         lv_obj_set_style_bg_color(heat_box_13_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_4, 0, 0);
         lv_obj_set_style_radius(heat_box_13_4, 0, 0);
@@ -7500,7 +7574,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_5 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_5, "heat_box_13_5");
         lv_obj_set_width(heat_box_13_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_5, 1, 0);
+        lv_obj_set_height(heat_box_13_5, 23);
         lv_obj_set_style_bg_color(heat_box_13_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_5, 0, 0);
         lv_obj_set_style_radius(heat_box_13_5, 0, 0);
@@ -7509,7 +7583,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_6 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_6, "heat_box_13_6");
         lv_obj_set_width(heat_box_13_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_6, 1, 0);
+        lv_obj_set_height(heat_box_13_6, 23);
         lv_obj_set_style_bg_color(heat_box_13_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_6, 0, 0);
         lv_obj_set_style_radius(heat_box_13_6, 0, 0);
@@ -7518,7 +7592,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_7 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_7, "heat_box_13_7");
         lv_obj_set_width(heat_box_13_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_7, 1, 0);
+        lv_obj_set_height(heat_box_13_7, 23);
         lv_obj_set_style_bg_color(heat_box_13_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_7, 0, 0);
         lv_obj_set_style_radius(heat_box_13_7, 0, 0);
@@ -7527,7 +7601,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_8 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_8, "heat_box_13_8");
         lv_obj_set_width(heat_box_13_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_8, 1, 0);
+        lv_obj_set_height(heat_box_13_8, 23);
         lv_obj_set_style_bg_color(heat_box_13_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_8, 0, 0);
         lv_obj_set_style_radius(heat_box_13_8, 0, 0);
@@ -7536,7 +7610,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_9 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_9, "heat_box_13_9");
         lv_obj_set_width(heat_box_13_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_9, 1, 0);
+        lv_obj_set_height(heat_box_13_9, 23);
         lv_obj_set_style_bg_color(heat_box_13_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_9, 0, 0);
         lv_obj_set_style_radius(heat_box_13_9, 0, 0);
@@ -7545,7 +7619,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_10 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_10, "heat_box_13_10");
         lv_obj_set_width(heat_box_13_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_10, 1, 0);
+        lv_obj_set_height(heat_box_13_10, 23);
         lv_obj_set_style_bg_color(heat_box_13_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_10, 0, 0);
         lv_obj_set_style_radius(heat_box_13_10, 0, 0);
@@ -7554,7 +7628,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_11 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_11, "heat_box_13_11");
         lv_obj_set_width(heat_box_13_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_11, 1, 0);
+        lv_obj_set_height(heat_box_13_11, 23);
         lv_obj_set_style_bg_color(heat_box_13_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_11, 0, 0);
         lv_obj_set_style_radius(heat_box_13_11, 0, 0);
@@ -7563,7 +7637,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_12 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_12, "heat_box_13_12");
         lv_obj_set_width(heat_box_13_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_12, 1, 0);
+        lv_obj_set_height(heat_box_13_12, 23);
         lv_obj_set_style_bg_color(heat_box_13_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_12, 0, 0);
         lv_obj_set_style_radius(heat_box_13_12, 0, 0);
@@ -7572,7 +7646,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_13 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_13, "heat_box_13_13");
         lv_obj_set_width(heat_box_13_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_13, 1, 0);
+        lv_obj_set_height(heat_box_13_13, 23);
         lv_obj_set_style_bg_color(heat_box_13_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_13, 0, 0);
         lv_obj_set_style_radius(heat_box_13_13, 0, 0);
@@ -7581,7 +7655,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_14 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_14, "heat_box_13_14");
         lv_obj_set_width(heat_box_13_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_14, 1, 0);
+        lv_obj_set_height(heat_box_13_14, 23);
         lv_obj_set_style_bg_color(heat_box_13_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_14, 0, 0);
         lv_obj_set_style_radius(heat_box_13_14, 0, 0);
@@ -7590,7 +7664,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_15 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_15, "heat_box_13_15");
         lv_obj_set_width(heat_box_13_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_15, 1, 0);
+        lv_obj_set_height(heat_box_13_15, 23);
         lv_obj_set_style_bg_color(heat_box_13_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_15, 0, 0);
         lv_obj_set_style_radius(heat_box_13_15, 0, 0);
@@ -7599,7 +7673,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_16 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_16, "heat_box_13_16");
         lv_obj_set_width(heat_box_13_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_16, 1, 0);
+        lv_obj_set_height(heat_box_13_16, 23);
         lv_obj_set_style_bg_color(heat_box_13_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_16, 0, 0);
         lv_obj_set_style_radius(heat_box_13_16, 0, 0);
@@ -7608,7 +7682,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_17 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_17, "heat_box_13_17");
         lv_obj_set_width(heat_box_13_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_17, 1, 0);
+        lv_obj_set_height(heat_box_13_17, 23);
         lv_obj_set_style_bg_color(heat_box_13_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_17, 0, 0);
         lv_obj_set_style_radius(heat_box_13_17, 0, 0);
@@ -7617,7 +7691,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_18 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_18, "heat_box_13_18");
         lv_obj_set_width(heat_box_13_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_18, 1, 0);
+        lv_obj_set_height(heat_box_13_18, 23);
         lv_obj_set_style_bg_color(heat_box_13_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_18, 0, 0);
         lv_obj_set_style_radius(heat_box_13_18, 0, 0);
@@ -7626,7 +7700,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_13_19 = lv_obj_create(heat_col_13);
         lv_obj_set_name(heat_box_13_19, "heat_box_13_19");
         lv_obj_set_width(heat_box_13_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_13_19, 1, 0);
+        lv_obj_set_height(heat_box_13_19, 23);
         lv_obj_set_style_bg_color(heat_box_13_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_13_19, 0, 0);
         lv_obj_set_style_radius(heat_box_13_19, 0, 0);
@@ -7648,7 +7722,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_0 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_0, "heat_box_14_0");
         lv_obj_set_width(heat_box_14_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_0, 1, 0);
+        lv_obj_set_height(heat_box_14_0, 23);
         lv_obj_set_style_bg_color(heat_box_14_0, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_0, 0, 0);
         lv_obj_set_style_radius(heat_box_14_0, 0, 0);
@@ -7657,7 +7731,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_1 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_1, "heat_box_14_1");
         lv_obj_set_width(heat_box_14_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_1, 1, 0);
+        lv_obj_set_height(heat_box_14_1, 23);
         lv_obj_set_style_bg_color(heat_box_14_1, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_1, 0, 0);
         lv_obj_set_style_radius(heat_box_14_1, 0, 0);
@@ -7666,7 +7740,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_2 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_2, "heat_box_14_2");
         lv_obj_set_width(heat_box_14_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_2, 1, 0);
+        lv_obj_set_height(heat_box_14_2, 23);
         lv_obj_set_style_bg_color(heat_box_14_2, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_2, 0, 0);
         lv_obj_set_style_radius(heat_box_14_2, 0, 0);
@@ -7675,7 +7749,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_3 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_3, "heat_box_14_3");
         lv_obj_set_width(heat_box_14_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_3, 1, 0);
+        lv_obj_set_height(heat_box_14_3, 23);
         lv_obj_set_style_bg_color(heat_box_14_3, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_3, 0, 0);
         lv_obj_set_style_radius(heat_box_14_3, 0, 0);
@@ -7684,7 +7758,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_4 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_4, "heat_box_14_4");
         lv_obj_set_width(heat_box_14_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_4, 1, 0);
+        lv_obj_set_height(heat_box_14_4, 23);
         lv_obj_set_style_bg_color(heat_box_14_4, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_4, 0, 0);
         lv_obj_set_style_radius(heat_box_14_4, 0, 0);
@@ -7693,7 +7767,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_5 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_5, "heat_box_14_5");
         lv_obj_set_width(heat_box_14_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_5, 1, 0);
+        lv_obj_set_height(heat_box_14_5, 23);
         lv_obj_set_style_bg_color(heat_box_14_5, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_5, 0, 0);
         lv_obj_set_style_radius(heat_box_14_5, 0, 0);
@@ -7702,7 +7776,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_6 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_6, "heat_box_14_6");
         lv_obj_set_width(heat_box_14_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_6, 1, 0);
+        lv_obj_set_height(heat_box_14_6, 23);
         lv_obj_set_style_bg_color(heat_box_14_6, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_6, 0, 0);
         lv_obj_set_style_radius(heat_box_14_6, 0, 0);
@@ -7711,7 +7785,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_7 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_7, "heat_box_14_7");
         lv_obj_set_width(heat_box_14_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_7, 1, 0);
+        lv_obj_set_height(heat_box_14_7, 23);
         lv_obj_set_style_bg_color(heat_box_14_7, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_7, 0, 0);
         lv_obj_set_style_radius(heat_box_14_7, 0, 0);
@@ -7720,7 +7794,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_8 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_8, "heat_box_14_8");
         lv_obj_set_width(heat_box_14_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_8, 1, 0);
+        lv_obj_set_height(heat_box_14_8, 23);
         lv_obj_set_style_bg_color(heat_box_14_8, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_8, 0, 0);
         lv_obj_set_style_radius(heat_box_14_8, 0, 0);
@@ -7729,7 +7803,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_9 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_9, "heat_box_14_9");
         lv_obj_set_width(heat_box_14_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_9, 1, 0);
+        lv_obj_set_height(heat_box_14_9, 23);
         lv_obj_set_style_bg_color(heat_box_14_9, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_9, 0, 0);
         lv_obj_set_style_radius(heat_box_14_9, 0, 0);
@@ -7738,7 +7812,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_10 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_10, "heat_box_14_10");
         lv_obj_set_width(heat_box_14_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_10, 1, 0);
+        lv_obj_set_height(heat_box_14_10, 23);
         lv_obj_set_style_bg_color(heat_box_14_10, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_10, 0, 0);
         lv_obj_set_style_radius(heat_box_14_10, 0, 0);
@@ -7747,7 +7821,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_11 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_11, "heat_box_14_11");
         lv_obj_set_width(heat_box_14_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_11, 1, 0);
+        lv_obj_set_height(heat_box_14_11, 23);
         lv_obj_set_style_bg_color(heat_box_14_11, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_11, 0, 0);
         lv_obj_set_style_radius(heat_box_14_11, 0, 0);
@@ -7756,7 +7830,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_12 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_12, "heat_box_14_12");
         lv_obj_set_width(heat_box_14_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_12, 1, 0);
+        lv_obj_set_height(heat_box_14_12, 23);
         lv_obj_set_style_bg_color(heat_box_14_12, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_12, 0, 0);
         lv_obj_set_style_radius(heat_box_14_12, 0, 0);
@@ -7765,7 +7839,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_13 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_13, "heat_box_14_13");
         lv_obj_set_width(heat_box_14_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_13, 1, 0);
+        lv_obj_set_height(heat_box_14_13, 23);
         lv_obj_set_style_bg_color(heat_box_14_13, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_13, 0, 0);
         lv_obj_set_style_radius(heat_box_14_13, 0, 0);
@@ -7774,7 +7848,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_14 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_14, "heat_box_14_14");
         lv_obj_set_width(heat_box_14_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_14, 1, 0);
+        lv_obj_set_height(heat_box_14_14, 23);
         lv_obj_set_style_bg_color(heat_box_14_14, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_14, 0, 0);
         lv_obj_set_style_radius(heat_box_14_14, 0, 0);
@@ -7783,7 +7857,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_15 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_15, "heat_box_14_15");
         lv_obj_set_width(heat_box_14_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_15, 1, 0);
+        lv_obj_set_height(heat_box_14_15, 23);
         lv_obj_set_style_bg_color(heat_box_14_15, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_15, 0, 0);
         lv_obj_set_style_radius(heat_box_14_15, 0, 0);
@@ -7792,7 +7866,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_16 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_16, "heat_box_14_16");
         lv_obj_set_width(heat_box_14_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_16, 1, 0);
+        lv_obj_set_height(heat_box_14_16, 23);
         lv_obj_set_style_bg_color(heat_box_14_16, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_16, 0, 0);
         lv_obj_set_style_radius(heat_box_14_16, 0, 0);
@@ -7801,7 +7875,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_17 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_17, "heat_box_14_17");
         lv_obj_set_width(heat_box_14_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_17, 1, 0);
+        lv_obj_set_height(heat_box_14_17, 23);
         lv_obj_set_style_bg_color(heat_box_14_17, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_17, 0, 0);
         lv_obj_set_style_radius(heat_box_14_17, 0, 0);
@@ -7810,7 +7884,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_18 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_18, "heat_box_14_18");
         lv_obj_set_width(heat_box_14_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_18, 1, 0);
+        lv_obj_set_height(heat_box_14_18, 23);
         lv_obj_set_style_bg_color(heat_box_14_18, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_18, 0, 0);
         lv_obj_set_style_radius(heat_box_14_18, 0, 0);
@@ -7819,7 +7893,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_14_19 = lv_obj_create(heat_col_14);
         lv_obj_set_name(heat_box_14_19, "heat_box_14_19");
         lv_obj_set_width(heat_box_14_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_14_19, 1, 0);
+        lv_obj_set_height(heat_box_14_19, 23);
         lv_obj_set_style_bg_color(heat_box_14_19, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_14_19, 0, 0);
         lv_obj_set_style_radius(heat_box_14_19, 0, 0);
@@ -7841,7 +7915,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_0 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_0, "heat_box_15_0");
         lv_obj_set_width(heat_box_15_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_0, 1, 0);
+        lv_obj_set_height(heat_box_15_0, 23);
         lv_obj_set_style_bg_color(heat_box_15_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_0, 0, 0);
         lv_obj_set_style_radius(heat_box_15_0, 0, 0);
@@ -7850,7 +7924,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_1 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_1, "heat_box_15_1");
         lv_obj_set_width(heat_box_15_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_1, 1, 0);
+        lv_obj_set_height(heat_box_15_1, 23);
         lv_obj_set_style_bg_color(heat_box_15_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_1, 0, 0);
         lv_obj_set_style_radius(heat_box_15_1, 0, 0);
@@ -7859,7 +7933,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_2 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_2, "heat_box_15_2");
         lv_obj_set_width(heat_box_15_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_2, 1, 0);
+        lv_obj_set_height(heat_box_15_2, 23);
         lv_obj_set_style_bg_color(heat_box_15_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_2, 0, 0);
         lv_obj_set_style_radius(heat_box_15_2, 0, 0);
@@ -7868,7 +7942,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_3 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_3, "heat_box_15_3");
         lv_obj_set_width(heat_box_15_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_3, 1, 0);
+        lv_obj_set_height(heat_box_15_3, 23);
         lv_obj_set_style_bg_color(heat_box_15_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_3, 0, 0);
         lv_obj_set_style_radius(heat_box_15_3, 0, 0);
@@ -7877,7 +7951,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_4 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_4, "heat_box_15_4");
         lv_obj_set_width(heat_box_15_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_4, 1, 0);
+        lv_obj_set_height(heat_box_15_4, 23);
         lv_obj_set_style_bg_color(heat_box_15_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_4, 0, 0);
         lv_obj_set_style_radius(heat_box_15_4, 0, 0);
@@ -7886,7 +7960,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_5 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_5, "heat_box_15_5");
         lv_obj_set_width(heat_box_15_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_5, 1, 0);
+        lv_obj_set_height(heat_box_15_5, 23);
         lv_obj_set_style_bg_color(heat_box_15_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_5, 0, 0);
         lv_obj_set_style_radius(heat_box_15_5, 0, 0);
@@ -7895,7 +7969,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_6 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_6, "heat_box_15_6");
         lv_obj_set_width(heat_box_15_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_6, 1, 0);
+        lv_obj_set_height(heat_box_15_6, 23);
         lv_obj_set_style_bg_color(heat_box_15_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_6, 0, 0);
         lv_obj_set_style_radius(heat_box_15_6, 0, 0);
@@ -7904,7 +7978,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_7 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_7, "heat_box_15_7");
         lv_obj_set_width(heat_box_15_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_7, 1, 0);
+        lv_obj_set_height(heat_box_15_7, 23);
         lv_obj_set_style_bg_color(heat_box_15_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_7, 0, 0);
         lv_obj_set_style_radius(heat_box_15_7, 0, 0);
@@ -7913,7 +7987,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_8 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_8, "heat_box_15_8");
         lv_obj_set_width(heat_box_15_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_8, 1, 0);
+        lv_obj_set_height(heat_box_15_8, 23);
         lv_obj_set_style_bg_color(heat_box_15_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_8, 0, 0);
         lv_obj_set_style_radius(heat_box_15_8, 0, 0);
@@ -7922,7 +7996,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_9 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_9, "heat_box_15_9");
         lv_obj_set_width(heat_box_15_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_9, 1, 0);
+        lv_obj_set_height(heat_box_15_9, 23);
         lv_obj_set_style_bg_color(heat_box_15_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_9, 0, 0);
         lv_obj_set_style_radius(heat_box_15_9, 0, 0);
@@ -7931,7 +8005,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_10 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_10, "heat_box_15_10");
         lv_obj_set_width(heat_box_15_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_10, 1, 0);
+        lv_obj_set_height(heat_box_15_10, 23);
         lv_obj_set_style_bg_color(heat_box_15_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_10, 0, 0);
         lv_obj_set_style_radius(heat_box_15_10, 0, 0);
@@ -7940,7 +8014,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_11 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_11, "heat_box_15_11");
         lv_obj_set_width(heat_box_15_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_11, 1, 0);
+        lv_obj_set_height(heat_box_15_11, 23);
         lv_obj_set_style_bg_color(heat_box_15_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_11, 0, 0);
         lv_obj_set_style_radius(heat_box_15_11, 0, 0);
@@ -7949,7 +8023,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_12 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_12, "heat_box_15_12");
         lv_obj_set_width(heat_box_15_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_12, 1, 0);
+        lv_obj_set_height(heat_box_15_12, 23);
         lv_obj_set_style_bg_color(heat_box_15_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_12, 0, 0);
         lv_obj_set_style_radius(heat_box_15_12, 0, 0);
@@ -7958,7 +8032,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_13 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_13, "heat_box_15_13");
         lv_obj_set_width(heat_box_15_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_13, 1, 0);
+        lv_obj_set_height(heat_box_15_13, 23);
         lv_obj_set_style_bg_color(heat_box_15_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_13, 0, 0);
         lv_obj_set_style_radius(heat_box_15_13, 0, 0);
@@ -7967,7 +8041,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_14 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_14, "heat_box_15_14");
         lv_obj_set_width(heat_box_15_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_14, 1, 0);
+        lv_obj_set_height(heat_box_15_14, 23);
         lv_obj_set_style_bg_color(heat_box_15_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_14, 0, 0);
         lv_obj_set_style_radius(heat_box_15_14, 0, 0);
@@ -7976,7 +8050,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_15 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_15, "heat_box_15_15");
         lv_obj_set_width(heat_box_15_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_15, 1, 0);
+        lv_obj_set_height(heat_box_15_15, 23);
         lv_obj_set_style_bg_color(heat_box_15_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_15, 0, 0);
         lv_obj_set_style_radius(heat_box_15_15, 0, 0);
@@ -7985,7 +8059,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_16 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_16, "heat_box_15_16");
         lv_obj_set_width(heat_box_15_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_16, 1, 0);
+        lv_obj_set_height(heat_box_15_16, 23);
         lv_obj_set_style_bg_color(heat_box_15_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_16, 0, 0);
         lv_obj_set_style_radius(heat_box_15_16, 0, 0);
@@ -7994,7 +8068,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_17 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_17, "heat_box_15_17");
         lv_obj_set_width(heat_box_15_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_17, 1, 0);
+        lv_obj_set_height(heat_box_15_17, 23);
         lv_obj_set_style_bg_color(heat_box_15_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_17, 0, 0);
         lv_obj_set_style_radius(heat_box_15_17, 0, 0);
@@ -8003,7 +8077,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_18 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_18, "heat_box_15_18");
         lv_obj_set_width(heat_box_15_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_18, 1, 0);
+        lv_obj_set_height(heat_box_15_18, 23);
         lv_obj_set_style_bg_color(heat_box_15_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_18, 0, 0);
         lv_obj_set_style_radius(heat_box_15_18, 0, 0);
@@ -8012,7 +8086,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_15_19 = lv_obj_create(heat_col_15);
         lv_obj_set_name(heat_box_15_19, "heat_box_15_19");
         lv_obj_set_width(heat_box_15_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_15_19, 1, 0);
+        lv_obj_set_height(heat_box_15_19, 23);
         lv_obj_set_style_bg_color(heat_box_15_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_15_19, 0, 0);
         lv_obj_set_style_radius(heat_box_15_19, 0, 0);
@@ -8034,7 +8108,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_0 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_0, "heat_box_16_0");
         lv_obj_set_width(heat_box_16_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_0, 1, 0);
+        lv_obj_set_height(heat_box_16_0, 23);
         lv_obj_set_style_bg_color(heat_box_16_0, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_0, 0, 0);
         lv_obj_set_style_radius(heat_box_16_0, 0, 0);
@@ -8043,7 +8117,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_1 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_1, "heat_box_16_1");
         lv_obj_set_width(heat_box_16_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_1, 1, 0);
+        lv_obj_set_height(heat_box_16_1, 23);
         lv_obj_set_style_bg_color(heat_box_16_1, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_1, 0, 0);
         lv_obj_set_style_radius(heat_box_16_1, 0, 0);
@@ -8052,7 +8126,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_2 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_2, "heat_box_16_2");
         lv_obj_set_width(heat_box_16_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_2, 1, 0);
+        lv_obj_set_height(heat_box_16_2, 23);
         lv_obj_set_style_bg_color(heat_box_16_2, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_2, 0, 0);
         lv_obj_set_style_radius(heat_box_16_2, 0, 0);
@@ -8061,7 +8135,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_3 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_3, "heat_box_16_3");
         lv_obj_set_width(heat_box_16_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_3, 1, 0);
+        lv_obj_set_height(heat_box_16_3, 23);
         lv_obj_set_style_bg_color(heat_box_16_3, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_3, 0, 0);
         lv_obj_set_style_radius(heat_box_16_3, 0, 0);
@@ -8070,7 +8144,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_4 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_4, "heat_box_16_4");
         lv_obj_set_width(heat_box_16_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_4, 1, 0);
+        lv_obj_set_height(heat_box_16_4, 23);
         lv_obj_set_style_bg_color(heat_box_16_4, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_4, 0, 0);
         lv_obj_set_style_radius(heat_box_16_4, 0, 0);
@@ -8079,7 +8153,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_5 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_5, "heat_box_16_5");
         lv_obj_set_width(heat_box_16_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_5, 1, 0);
+        lv_obj_set_height(heat_box_16_5, 23);
         lv_obj_set_style_bg_color(heat_box_16_5, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_5, 0, 0);
         lv_obj_set_style_radius(heat_box_16_5, 0, 0);
@@ -8088,7 +8162,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_6 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_6, "heat_box_16_6");
         lv_obj_set_width(heat_box_16_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_6, 1, 0);
+        lv_obj_set_height(heat_box_16_6, 23);
         lv_obj_set_style_bg_color(heat_box_16_6, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_6, 0, 0);
         lv_obj_set_style_radius(heat_box_16_6, 0, 0);
@@ -8097,7 +8171,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_7 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_7, "heat_box_16_7");
         lv_obj_set_width(heat_box_16_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_7, 1, 0);
+        lv_obj_set_height(heat_box_16_7, 23);
         lv_obj_set_style_bg_color(heat_box_16_7, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_7, 0, 0);
         lv_obj_set_style_radius(heat_box_16_7, 0, 0);
@@ -8106,7 +8180,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_8 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_8, "heat_box_16_8");
         lv_obj_set_width(heat_box_16_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_8, 1, 0);
+        lv_obj_set_height(heat_box_16_8, 23);
         lv_obj_set_style_bg_color(heat_box_16_8, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_8, 0, 0);
         lv_obj_set_style_radius(heat_box_16_8, 0, 0);
@@ -8115,7 +8189,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_9 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_9, "heat_box_16_9");
         lv_obj_set_width(heat_box_16_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_9, 1, 0);
+        lv_obj_set_height(heat_box_16_9, 23);
         lv_obj_set_style_bg_color(heat_box_16_9, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_9, 0, 0);
         lv_obj_set_style_radius(heat_box_16_9, 0, 0);
@@ -8124,7 +8198,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_10 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_10, "heat_box_16_10");
         lv_obj_set_width(heat_box_16_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_10, 1, 0);
+        lv_obj_set_height(heat_box_16_10, 23);
         lv_obj_set_style_bg_color(heat_box_16_10, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_10, 0, 0);
         lv_obj_set_style_radius(heat_box_16_10, 0, 0);
@@ -8133,7 +8207,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_11 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_11, "heat_box_16_11");
         lv_obj_set_width(heat_box_16_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_11, 1, 0);
+        lv_obj_set_height(heat_box_16_11, 23);
         lv_obj_set_style_bg_color(heat_box_16_11, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_11, 0, 0);
         lv_obj_set_style_radius(heat_box_16_11, 0, 0);
@@ -8142,7 +8216,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_12 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_12, "heat_box_16_12");
         lv_obj_set_width(heat_box_16_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_12, 1, 0);
+        lv_obj_set_height(heat_box_16_12, 23);
         lv_obj_set_style_bg_color(heat_box_16_12, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_12, 0, 0);
         lv_obj_set_style_radius(heat_box_16_12, 0, 0);
@@ -8151,7 +8225,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_13 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_13, "heat_box_16_13");
         lv_obj_set_width(heat_box_16_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_13, 1, 0);
+        lv_obj_set_height(heat_box_16_13, 23);
         lv_obj_set_style_bg_color(heat_box_16_13, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_13, 0, 0);
         lv_obj_set_style_radius(heat_box_16_13, 0, 0);
@@ -8160,7 +8234,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_14 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_14, "heat_box_16_14");
         lv_obj_set_width(heat_box_16_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_14, 1, 0);
+        lv_obj_set_height(heat_box_16_14, 23);
         lv_obj_set_style_bg_color(heat_box_16_14, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_14, 0, 0);
         lv_obj_set_style_radius(heat_box_16_14, 0, 0);
@@ -8169,7 +8243,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_15 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_15, "heat_box_16_15");
         lv_obj_set_width(heat_box_16_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_15, 1, 0);
+        lv_obj_set_height(heat_box_16_15, 23);
         lv_obj_set_style_bg_color(heat_box_16_15, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_15, 0, 0);
         lv_obj_set_style_radius(heat_box_16_15, 0, 0);
@@ -8178,7 +8252,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_16 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_16, "heat_box_16_16");
         lv_obj_set_width(heat_box_16_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_16, 1, 0);
+        lv_obj_set_height(heat_box_16_16, 23);
         lv_obj_set_style_bg_color(heat_box_16_16, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_16, 0, 0);
         lv_obj_set_style_radius(heat_box_16_16, 0, 0);
@@ -8187,7 +8261,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_17 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_17, "heat_box_16_17");
         lv_obj_set_width(heat_box_16_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_17, 1, 0);
+        lv_obj_set_height(heat_box_16_17, 23);
         lv_obj_set_style_bg_color(heat_box_16_17, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_17, 0, 0);
         lv_obj_set_style_radius(heat_box_16_17, 0, 0);
@@ -8196,7 +8270,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_18 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_18, "heat_box_16_18");
         lv_obj_set_width(heat_box_16_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_18, 1, 0);
+        lv_obj_set_height(heat_box_16_18, 23);
         lv_obj_set_style_bg_color(heat_box_16_18, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_18, 0, 0);
         lv_obj_set_style_radius(heat_box_16_18, 0, 0);
@@ -8205,7 +8279,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_16_19 = lv_obj_create(heat_col_16);
         lv_obj_set_name(heat_box_16_19, "heat_box_16_19");
         lv_obj_set_width(heat_box_16_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_16_19, 1, 0);
+        lv_obj_set_height(heat_box_16_19, 23);
         lv_obj_set_style_bg_color(heat_box_16_19, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_16_19, 0, 0);
         lv_obj_set_style_radius(heat_box_16_19, 0, 0);
@@ -8227,7 +8301,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_0 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_0, "heat_box_17_0");
         lv_obj_set_width(heat_box_17_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_0, 1, 0);
+        lv_obj_set_height(heat_box_17_0, 23);
         lv_obj_set_style_bg_color(heat_box_17_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_0, 0, 0);
         lv_obj_set_style_radius(heat_box_17_0, 0, 0);
@@ -8236,7 +8310,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_1 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_1, "heat_box_17_1");
         lv_obj_set_width(heat_box_17_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_1, 1, 0);
+        lv_obj_set_height(heat_box_17_1, 23);
         lv_obj_set_style_bg_color(heat_box_17_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_1, 0, 0);
         lv_obj_set_style_radius(heat_box_17_1, 0, 0);
@@ -8245,7 +8319,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_2 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_2, "heat_box_17_2");
         lv_obj_set_width(heat_box_17_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_2, 1, 0);
+        lv_obj_set_height(heat_box_17_2, 23);
         lv_obj_set_style_bg_color(heat_box_17_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_2, 0, 0);
         lv_obj_set_style_radius(heat_box_17_2, 0, 0);
@@ -8254,7 +8328,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_3 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_3, "heat_box_17_3");
         lv_obj_set_width(heat_box_17_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_3, 1, 0);
+        lv_obj_set_height(heat_box_17_3, 23);
         lv_obj_set_style_bg_color(heat_box_17_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_3, 0, 0);
         lv_obj_set_style_radius(heat_box_17_3, 0, 0);
@@ -8263,7 +8337,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_4 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_4, "heat_box_17_4");
         lv_obj_set_width(heat_box_17_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_4, 1, 0);
+        lv_obj_set_height(heat_box_17_4, 23);
         lv_obj_set_style_bg_color(heat_box_17_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_4, 0, 0);
         lv_obj_set_style_radius(heat_box_17_4, 0, 0);
@@ -8272,7 +8346,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_5 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_5, "heat_box_17_5");
         lv_obj_set_width(heat_box_17_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_5, 1, 0);
+        lv_obj_set_height(heat_box_17_5, 23);
         lv_obj_set_style_bg_color(heat_box_17_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_5, 0, 0);
         lv_obj_set_style_radius(heat_box_17_5, 0, 0);
@@ -8281,7 +8355,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_6 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_6, "heat_box_17_6");
         lv_obj_set_width(heat_box_17_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_6, 1, 0);
+        lv_obj_set_height(heat_box_17_6, 23);
         lv_obj_set_style_bg_color(heat_box_17_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_6, 0, 0);
         lv_obj_set_style_radius(heat_box_17_6, 0, 0);
@@ -8290,7 +8364,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_7 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_7, "heat_box_17_7");
         lv_obj_set_width(heat_box_17_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_7, 1, 0);
+        lv_obj_set_height(heat_box_17_7, 23);
         lv_obj_set_style_bg_color(heat_box_17_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_7, 0, 0);
         lv_obj_set_style_radius(heat_box_17_7, 0, 0);
@@ -8299,7 +8373,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_8 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_8, "heat_box_17_8");
         lv_obj_set_width(heat_box_17_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_8, 1, 0);
+        lv_obj_set_height(heat_box_17_8, 23);
         lv_obj_set_style_bg_color(heat_box_17_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_8, 0, 0);
         lv_obj_set_style_radius(heat_box_17_8, 0, 0);
@@ -8308,7 +8382,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_9 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_9, "heat_box_17_9");
         lv_obj_set_width(heat_box_17_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_9, 1, 0);
+        lv_obj_set_height(heat_box_17_9, 23);
         lv_obj_set_style_bg_color(heat_box_17_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_9, 0, 0);
         lv_obj_set_style_radius(heat_box_17_9, 0, 0);
@@ -8317,7 +8391,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_10 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_10, "heat_box_17_10");
         lv_obj_set_width(heat_box_17_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_10, 1, 0);
+        lv_obj_set_height(heat_box_17_10, 23);
         lv_obj_set_style_bg_color(heat_box_17_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_10, 0, 0);
         lv_obj_set_style_radius(heat_box_17_10, 0, 0);
@@ -8326,7 +8400,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_11 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_11, "heat_box_17_11");
         lv_obj_set_width(heat_box_17_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_11, 1, 0);
+        lv_obj_set_height(heat_box_17_11, 23);
         lv_obj_set_style_bg_color(heat_box_17_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_11, 0, 0);
         lv_obj_set_style_radius(heat_box_17_11, 0, 0);
@@ -8335,7 +8409,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_12 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_12, "heat_box_17_12");
         lv_obj_set_width(heat_box_17_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_12, 1, 0);
+        lv_obj_set_height(heat_box_17_12, 23);
         lv_obj_set_style_bg_color(heat_box_17_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_12, 0, 0);
         lv_obj_set_style_radius(heat_box_17_12, 0, 0);
@@ -8344,7 +8418,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_13 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_13, "heat_box_17_13");
         lv_obj_set_width(heat_box_17_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_13, 1, 0);
+        lv_obj_set_height(heat_box_17_13, 23);
         lv_obj_set_style_bg_color(heat_box_17_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_13, 0, 0);
         lv_obj_set_style_radius(heat_box_17_13, 0, 0);
@@ -8353,7 +8427,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_14 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_14, "heat_box_17_14");
         lv_obj_set_width(heat_box_17_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_14, 1, 0);
+        lv_obj_set_height(heat_box_17_14, 23);
         lv_obj_set_style_bg_color(heat_box_17_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_14, 0, 0);
         lv_obj_set_style_radius(heat_box_17_14, 0, 0);
@@ -8362,7 +8436,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_15 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_15, "heat_box_17_15");
         lv_obj_set_width(heat_box_17_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_15, 1, 0);
+        lv_obj_set_height(heat_box_17_15, 23);
         lv_obj_set_style_bg_color(heat_box_17_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_15, 0, 0);
         lv_obj_set_style_radius(heat_box_17_15, 0, 0);
@@ -8371,7 +8445,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_16 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_16, "heat_box_17_16");
         lv_obj_set_width(heat_box_17_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_16, 1, 0);
+        lv_obj_set_height(heat_box_17_16, 23);
         lv_obj_set_style_bg_color(heat_box_17_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_16, 0, 0);
         lv_obj_set_style_radius(heat_box_17_16, 0, 0);
@@ -8380,7 +8454,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_17 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_17, "heat_box_17_17");
         lv_obj_set_width(heat_box_17_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_17, 1, 0);
+        lv_obj_set_height(heat_box_17_17, 23);
         lv_obj_set_style_bg_color(heat_box_17_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_17, 0, 0);
         lv_obj_set_style_radius(heat_box_17_17, 0, 0);
@@ -8389,7 +8463,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_18 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_18, "heat_box_17_18");
         lv_obj_set_width(heat_box_17_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_18, 1, 0);
+        lv_obj_set_height(heat_box_17_18, 23);
         lv_obj_set_style_bg_color(heat_box_17_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_18, 0, 0);
         lv_obj_set_style_radius(heat_box_17_18, 0, 0);
@@ -8398,7 +8472,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_17_19 = lv_obj_create(heat_col_17);
         lv_obj_set_name(heat_box_17_19, "heat_box_17_19");
         lv_obj_set_width(heat_box_17_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_17_19, 1, 0);
+        lv_obj_set_height(heat_box_17_19, 23);
         lv_obj_set_style_bg_color(heat_box_17_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_17_19, 0, 0);
         lv_obj_set_style_radius(heat_box_17_19, 0, 0);
@@ -8420,7 +8494,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_0 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_0, "heat_box_18_0");
         lv_obj_set_width(heat_box_18_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_0, 1, 0);
+        lv_obj_set_height(heat_box_18_0, 23);
         lv_obj_set_style_bg_color(heat_box_18_0, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_0, 0, 0);
         lv_obj_set_style_radius(heat_box_18_0, 0, 0);
@@ -8429,7 +8503,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_1 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_1, "heat_box_18_1");
         lv_obj_set_width(heat_box_18_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_1, 1, 0);
+        lv_obj_set_height(heat_box_18_1, 23);
         lv_obj_set_style_bg_color(heat_box_18_1, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_1, 0, 0);
         lv_obj_set_style_radius(heat_box_18_1, 0, 0);
@@ -8438,7 +8512,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_2 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_2, "heat_box_18_2");
         lv_obj_set_width(heat_box_18_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_2, 1, 0);
+        lv_obj_set_height(heat_box_18_2, 23);
         lv_obj_set_style_bg_color(heat_box_18_2, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_2, 0, 0);
         lv_obj_set_style_radius(heat_box_18_2, 0, 0);
@@ -8447,7 +8521,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_3 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_3, "heat_box_18_3");
         lv_obj_set_width(heat_box_18_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_3, 1, 0);
+        lv_obj_set_height(heat_box_18_3, 23);
         lv_obj_set_style_bg_color(heat_box_18_3, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_3, 0, 0);
         lv_obj_set_style_radius(heat_box_18_3, 0, 0);
@@ -8456,7 +8530,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_4 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_4, "heat_box_18_4");
         lv_obj_set_width(heat_box_18_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_4, 1, 0);
+        lv_obj_set_height(heat_box_18_4, 23);
         lv_obj_set_style_bg_color(heat_box_18_4, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_4, 0, 0);
         lv_obj_set_style_radius(heat_box_18_4, 0, 0);
@@ -8465,7 +8539,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_5 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_5, "heat_box_18_5");
         lv_obj_set_width(heat_box_18_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_5, 1, 0);
+        lv_obj_set_height(heat_box_18_5, 23);
         lv_obj_set_style_bg_color(heat_box_18_5, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_5, 0, 0);
         lv_obj_set_style_radius(heat_box_18_5, 0, 0);
@@ -8474,7 +8548,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_6 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_6, "heat_box_18_6");
         lv_obj_set_width(heat_box_18_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_6, 1, 0);
+        lv_obj_set_height(heat_box_18_6, 23);
         lv_obj_set_style_bg_color(heat_box_18_6, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_6, 0, 0);
         lv_obj_set_style_radius(heat_box_18_6, 0, 0);
@@ -8483,7 +8557,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_7 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_7, "heat_box_18_7");
         lv_obj_set_width(heat_box_18_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_7, 1, 0);
+        lv_obj_set_height(heat_box_18_7, 23);
         lv_obj_set_style_bg_color(heat_box_18_7, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_7, 0, 0);
         lv_obj_set_style_radius(heat_box_18_7, 0, 0);
@@ -8492,7 +8566,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_8 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_8, "heat_box_18_8");
         lv_obj_set_width(heat_box_18_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_8, 1, 0);
+        lv_obj_set_height(heat_box_18_8, 23);
         lv_obj_set_style_bg_color(heat_box_18_8, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_8, 0, 0);
         lv_obj_set_style_radius(heat_box_18_8, 0, 0);
@@ -8501,7 +8575,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_9 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_9, "heat_box_18_9");
         lv_obj_set_width(heat_box_18_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_9, 1, 0);
+        lv_obj_set_height(heat_box_18_9, 23);
         lv_obj_set_style_bg_color(heat_box_18_9, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_9, 0, 0);
         lv_obj_set_style_radius(heat_box_18_9, 0, 0);
@@ -8510,7 +8584,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_10 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_10, "heat_box_18_10");
         lv_obj_set_width(heat_box_18_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_10, 1, 0);
+        lv_obj_set_height(heat_box_18_10, 23);
         lv_obj_set_style_bg_color(heat_box_18_10, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_10, 0, 0);
         lv_obj_set_style_radius(heat_box_18_10, 0, 0);
@@ -8519,7 +8593,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_11 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_11, "heat_box_18_11");
         lv_obj_set_width(heat_box_18_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_11, 1, 0);
+        lv_obj_set_height(heat_box_18_11, 23);
         lv_obj_set_style_bg_color(heat_box_18_11, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_11, 0, 0);
         lv_obj_set_style_radius(heat_box_18_11, 0, 0);
@@ -8528,7 +8602,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_12 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_12, "heat_box_18_12");
         lv_obj_set_width(heat_box_18_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_12, 1, 0);
+        lv_obj_set_height(heat_box_18_12, 23);
         lv_obj_set_style_bg_color(heat_box_18_12, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_12, 0, 0);
         lv_obj_set_style_radius(heat_box_18_12, 0, 0);
@@ -8537,7 +8611,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_13 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_13, "heat_box_18_13");
         lv_obj_set_width(heat_box_18_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_13, 1, 0);
+        lv_obj_set_height(heat_box_18_13, 23);
         lv_obj_set_style_bg_color(heat_box_18_13, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_13, 0, 0);
         lv_obj_set_style_radius(heat_box_18_13, 0, 0);
@@ -8546,7 +8620,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_14 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_14, "heat_box_18_14");
         lv_obj_set_width(heat_box_18_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_14, 1, 0);
+        lv_obj_set_height(heat_box_18_14, 23);
         lv_obj_set_style_bg_color(heat_box_18_14, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_14, 0, 0);
         lv_obj_set_style_radius(heat_box_18_14, 0, 0);
@@ -8555,7 +8629,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_15 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_15, "heat_box_18_15");
         lv_obj_set_width(heat_box_18_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_15, 1, 0);
+        lv_obj_set_height(heat_box_18_15, 23);
         lv_obj_set_style_bg_color(heat_box_18_15, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_15, 0, 0);
         lv_obj_set_style_radius(heat_box_18_15, 0, 0);
@@ -8564,7 +8638,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_16 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_16, "heat_box_18_16");
         lv_obj_set_width(heat_box_18_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_16, 1, 0);
+        lv_obj_set_height(heat_box_18_16, 23);
         lv_obj_set_style_bg_color(heat_box_18_16, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_16, 0, 0);
         lv_obj_set_style_radius(heat_box_18_16, 0, 0);
@@ -8573,7 +8647,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_17 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_17, "heat_box_18_17");
         lv_obj_set_width(heat_box_18_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_17, 1, 0);
+        lv_obj_set_height(heat_box_18_17, 23);
         lv_obj_set_style_bg_color(heat_box_18_17, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_17, 0, 0);
         lv_obj_set_style_radius(heat_box_18_17, 0, 0);
@@ -8582,7 +8656,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_18 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_18, "heat_box_18_18");
         lv_obj_set_width(heat_box_18_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_18, 1, 0);
+        lv_obj_set_height(heat_box_18_18, 23);
         lv_obj_set_style_bg_color(heat_box_18_18, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_18, 0, 0);
         lv_obj_set_style_radius(heat_box_18_18, 0, 0);
@@ -8591,7 +8665,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_18_19 = lv_obj_create(heat_col_18);
         lv_obj_set_name(heat_box_18_19, "heat_box_18_19");
         lv_obj_set_width(heat_box_18_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_18_19, 1, 0);
+        lv_obj_set_height(heat_box_18_19, 23);
         lv_obj_set_style_bg_color(heat_box_18_19, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_18_19, 0, 0);
         lv_obj_set_style_radius(heat_box_18_19, 0, 0);
@@ -8613,7 +8687,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_0 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_0, "heat_box_19_0");
         lv_obj_set_width(heat_box_19_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_0, 1, 0);
+        lv_obj_set_height(heat_box_19_0, 23);
         lv_obj_set_style_bg_color(heat_box_19_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_0, 0, 0);
         lv_obj_set_style_radius(heat_box_19_0, 0, 0);
@@ -8622,7 +8696,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_1 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_1, "heat_box_19_1");
         lv_obj_set_width(heat_box_19_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_1, 1, 0);
+        lv_obj_set_height(heat_box_19_1, 23);
         lv_obj_set_style_bg_color(heat_box_19_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_1, 0, 0);
         lv_obj_set_style_radius(heat_box_19_1, 0, 0);
@@ -8631,7 +8705,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_2 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_2, "heat_box_19_2");
         lv_obj_set_width(heat_box_19_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_2, 1, 0);
+        lv_obj_set_height(heat_box_19_2, 23);
         lv_obj_set_style_bg_color(heat_box_19_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_2, 0, 0);
         lv_obj_set_style_radius(heat_box_19_2, 0, 0);
@@ -8640,7 +8714,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_3 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_3, "heat_box_19_3");
         lv_obj_set_width(heat_box_19_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_3, 1, 0);
+        lv_obj_set_height(heat_box_19_3, 23);
         lv_obj_set_style_bg_color(heat_box_19_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_3, 0, 0);
         lv_obj_set_style_radius(heat_box_19_3, 0, 0);
@@ -8649,7 +8723,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_4 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_4, "heat_box_19_4");
         lv_obj_set_width(heat_box_19_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_4, 1, 0);
+        lv_obj_set_height(heat_box_19_4, 23);
         lv_obj_set_style_bg_color(heat_box_19_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_4, 0, 0);
         lv_obj_set_style_radius(heat_box_19_4, 0, 0);
@@ -8658,7 +8732,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_5 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_5, "heat_box_19_5");
         lv_obj_set_width(heat_box_19_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_5, 1, 0);
+        lv_obj_set_height(heat_box_19_5, 23);
         lv_obj_set_style_bg_color(heat_box_19_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_5, 0, 0);
         lv_obj_set_style_radius(heat_box_19_5, 0, 0);
@@ -8667,7 +8741,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_6 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_6, "heat_box_19_6");
         lv_obj_set_width(heat_box_19_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_6, 1, 0);
+        lv_obj_set_height(heat_box_19_6, 23);
         lv_obj_set_style_bg_color(heat_box_19_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_6, 0, 0);
         lv_obj_set_style_radius(heat_box_19_6, 0, 0);
@@ -8676,7 +8750,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_7 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_7, "heat_box_19_7");
         lv_obj_set_width(heat_box_19_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_7, 1, 0);
+        lv_obj_set_height(heat_box_19_7, 23);
         lv_obj_set_style_bg_color(heat_box_19_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_7, 0, 0);
         lv_obj_set_style_radius(heat_box_19_7, 0, 0);
@@ -8685,7 +8759,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_8 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_8, "heat_box_19_8");
         lv_obj_set_width(heat_box_19_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_8, 1, 0);
+        lv_obj_set_height(heat_box_19_8, 23);
         lv_obj_set_style_bg_color(heat_box_19_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_8, 0, 0);
         lv_obj_set_style_radius(heat_box_19_8, 0, 0);
@@ -8694,7 +8768,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_9 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_9, "heat_box_19_9");
         lv_obj_set_width(heat_box_19_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_9, 1, 0);
+        lv_obj_set_height(heat_box_19_9, 23);
         lv_obj_set_style_bg_color(heat_box_19_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_9, 0, 0);
         lv_obj_set_style_radius(heat_box_19_9, 0, 0);
@@ -8703,7 +8777,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_10 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_10, "heat_box_19_10");
         lv_obj_set_width(heat_box_19_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_10, 1, 0);
+        lv_obj_set_height(heat_box_19_10, 23);
         lv_obj_set_style_bg_color(heat_box_19_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_10, 0, 0);
         lv_obj_set_style_radius(heat_box_19_10, 0, 0);
@@ -8712,7 +8786,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_11 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_11, "heat_box_19_11");
         lv_obj_set_width(heat_box_19_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_11, 1, 0);
+        lv_obj_set_height(heat_box_19_11, 23);
         lv_obj_set_style_bg_color(heat_box_19_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_11, 0, 0);
         lv_obj_set_style_radius(heat_box_19_11, 0, 0);
@@ -8721,7 +8795,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_12 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_12, "heat_box_19_12");
         lv_obj_set_width(heat_box_19_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_12, 1, 0);
+        lv_obj_set_height(heat_box_19_12, 23);
         lv_obj_set_style_bg_color(heat_box_19_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_12, 0, 0);
         lv_obj_set_style_radius(heat_box_19_12, 0, 0);
@@ -8730,7 +8804,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_13 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_13, "heat_box_19_13");
         lv_obj_set_width(heat_box_19_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_13, 1, 0);
+        lv_obj_set_height(heat_box_19_13, 23);
         lv_obj_set_style_bg_color(heat_box_19_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_13, 0, 0);
         lv_obj_set_style_radius(heat_box_19_13, 0, 0);
@@ -8739,7 +8813,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_14 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_14, "heat_box_19_14");
         lv_obj_set_width(heat_box_19_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_14, 1, 0);
+        lv_obj_set_height(heat_box_19_14, 23);
         lv_obj_set_style_bg_color(heat_box_19_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_14, 0, 0);
         lv_obj_set_style_radius(heat_box_19_14, 0, 0);
@@ -8748,7 +8822,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_15 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_15, "heat_box_19_15");
         lv_obj_set_width(heat_box_19_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_15, 1, 0);
+        lv_obj_set_height(heat_box_19_15, 23);
         lv_obj_set_style_bg_color(heat_box_19_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_15, 0, 0);
         lv_obj_set_style_radius(heat_box_19_15, 0, 0);
@@ -8757,7 +8831,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_16 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_16, "heat_box_19_16");
         lv_obj_set_width(heat_box_19_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_16, 1, 0);
+        lv_obj_set_height(heat_box_19_16, 23);
         lv_obj_set_style_bg_color(heat_box_19_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_16, 0, 0);
         lv_obj_set_style_radius(heat_box_19_16, 0, 0);
@@ -8766,7 +8840,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_17 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_17, "heat_box_19_17");
         lv_obj_set_width(heat_box_19_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_17, 1, 0);
+        lv_obj_set_height(heat_box_19_17, 23);
         lv_obj_set_style_bg_color(heat_box_19_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_17, 0, 0);
         lv_obj_set_style_radius(heat_box_19_17, 0, 0);
@@ -8775,7 +8849,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_18 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_18, "heat_box_19_18");
         lv_obj_set_width(heat_box_19_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_18, 1, 0);
+        lv_obj_set_height(heat_box_19_18, 23);
         lv_obj_set_style_bg_color(heat_box_19_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_18, 0, 0);
         lv_obj_set_style_radius(heat_box_19_18, 0, 0);
@@ -8784,7 +8858,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_19_19 = lv_obj_create(heat_col_19);
         lv_obj_set_name(heat_box_19_19, "heat_box_19_19");
         lv_obj_set_width(heat_box_19_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_19_19, 1, 0);
+        lv_obj_set_height(heat_box_19_19, 23);
         lv_obj_set_style_bg_color(heat_box_19_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_19_19, 0, 0);
         lv_obj_set_style_radius(heat_box_19_19, 0, 0);
@@ -8806,7 +8880,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_0 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_0, "heat_box_20_0");
         lv_obj_set_width(heat_box_20_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_0, 1, 0);
+        lv_obj_set_height(heat_box_20_0, 23);
         lv_obj_set_style_bg_color(heat_box_20_0, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_0, 0, 0);
         lv_obj_set_style_radius(heat_box_20_0, 0, 0);
@@ -8815,7 +8889,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_1 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_1, "heat_box_20_1");
         lv_obj_set_width(heat_box_20_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_1, 1, 0);
+        lv_obj_set_height(heat_box_20_1, 23);
         lv_obj_set_style_bg_color(heat_box_20_1, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_1, 0, 0);
         lv_obj_set_style_radius(heat_box_20_1, 0, 0);
@@ -8824,7 +8898,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_2 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_2, "heat_box_20_2");
         lv_obj_set_width(heat_box_20_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_2, 1, 0);
+        lv_obj_set_height(heat_box_20_2, 23);
         lv_obj_set_style_bg_color(heat_box_20_2, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_2, 0, 0);
         lv_obj_set_style_radius(heat_box_20_2, 0, 0);
@@ -8833,7 +8907,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_3 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_3, "heat_box_20_3");
         lv_obj_set_width(heat_box_20_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_3, 1, 0);
+        lv_obj_set_height(heat_box_20_3, 23);
         lv_obj_set_style_bg_color(heat_box_20_3, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_3, 0, 0);
         lv_obj_set_style_radius(heat_box_20_3, 0, 0);
@@ -8842,7 +8916,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_4 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_4, "heat_box_20_4");
         lv_obj_set_width(heat_box_20_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_4, 1, 0);
+        lv_obj_set_height(heat_box_20_4, 23);
         lv_obj_set_style_bg_color(heat_box_20_4, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_4, 0, 0);
         lv_obj_set_style_radius(heat_box_20_4, 0, 0);
@@ -8851,7 +8925,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_5 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_5, "heat_box_20_5");
         lv_obj_set_width(heat_box_20_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_5, 1, 0);
+        lv_obj_set_height(heat_box_20_5, 23);
         lv_obj_set_style_bg_color(heat_box_20_5, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_5, 0, 0);
         lv_obj_set_style_radius(heat_box_20_5, 0, 0);
@@ -8860,7 +8934,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_6 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_6, "heat_box_20_6");
         lv_obj_set_width(heat_box_20_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_6, 1, 0);
+        lv_obj_set_height(heat_box_20_6, 23);
         lv_obj_set_style_bg_color(heat_box_20_6, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_6, 0, 0);
         lv_obj_set_style_radius(heat_box_20_6, 0, 0);
@@ -8869,7 +8943,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_7 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_7, "heat_box_20_7");
         lv_obj_set_width(heat_box_20_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_7, 1, 0);
+        lv_obj_set_height(heat_box_20_7, 23);
         lv_obj_set_style_bg_color(heat_box_20_7, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_7, 0, 0);
         lv_obj_set_style_radius(heat_box_20_7, 0, 0);
@@ -8878,7 +8952,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_8 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_8, "heat_box_20_8");
         lv_obj_set_width(heat_box_20_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_8, 1, 0);
+        lv_obj_set_height(heat_box_20_8, 23);
         lv_obj_set_style_bg_color(heat_box_20_8, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_8, 0, 0);
         lv_obj_set_style_radius(heat_box_20_8, 0, 0);
@@ -8887,7 +8961,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_9 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_9, "heat_box_20_9");
         lv_obj_set_width(heat_box_20_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_9, 1, 0);
+        lv_obj_set_height(heat_box_20_9, 23);
         lv_obj_set_style_bg_color(heat_box_20_9, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_9, 0, 0);
         lv_obj_set_style_radius(heat_box_20_9, 0, 0);
@@ -8896,7 +8970,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_10 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_10, "heat_box_20_10");
         lv_obj_set_width(heat_box_20_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_10, 1, 0);
+        lv_obj_set_height(heat_box_20_10, 23);
         lv_obj_set_style_bg_color(heat_box_20_10, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_10, 0, 0);
         lv_obj_set_style_radius(heat_box_20_10, 0, 0);
@@ -8905,7 +8979,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_11 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_11, "heat_box_20_11");
         lv_obj_set_width(heat_box_20_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_11, 1, 0);
+        lv_obj_set_height(heat_box_20_11, 23);
         lv_obj_set_style_bg_color(heat_box_20_11, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_11, 0, 0);
         lv_obj_set_style_radius(heat_box_20_11, 0, 0);
@@ -8914,7 +8988,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_12 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_12, "heat_box_20_12");
         lv_obj_set_width(heat_box_20_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_12, 1, 0);
+        lv_obj_set_height(heat_box_20_12, 23);
         lv_obj_set_style_bg_color(heat_box_20_12, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_12, 0, 0);
         lv_obj_set_style_radius(heat_box_20_12, 0, 0);
@@ -8923,7 +8997,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_13 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_13, "heat_box_20_13");
         lv_obj_set_width(heat_box_20_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_13, 1, 0);
+        lv_obj_set_height(heat_box_20_13, 23);
         lv_obj_set_style_bg_color(heat_box_20_13, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_13, 0, 0);
         lv_obj_set_style_radius(heat_box_20_13, 0, 0);
@@ -8932,7 +9006,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_14 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_14, "heat_box_20_14");
         lv_obj_set_width(heat_box_20_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_14, 1, 0);
+        lv_obj_set_height(heat_box_20_14, 23);
         lv_obj_set_style_bg_color(heat_box_20_14, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_14, 0, 0);
         lv_obj_set_style_radius(heat_box_20_14, 0, 0);
@@ -8941,7 +9015,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_15 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_15, "heat_box_20_15");
         lv_obj_set_width(heat_box_20_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_15, 1, 0);
+        lv_obj_set_height(heat_box_20_15, 23);
         lv_obj_set_style_bg_color(heat_box_20_15, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_15, 0, 0);
         lv_obj_set_style_radius(heat_box_20_15, 0, 0);
@@ -8950,7 +9024,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_16 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_16, "heat_box_20_16");
         lv_obj_set_width(heat_box_20_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_16, 1, 0);
+        lv_obj_set_height(heat_box_20_16, 23);
         lv_obj_set_style_bg_color(heat_box_20_16, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_16, 0, 0);
         lv_obj_set_style_radius(heat_box_20_16, 0, 0);
@@ -8959,7 +9033,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_17 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_17, "heat_box_20_17");
         lv_obj_set_width(heat_box_20_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_17, 1, 0);
+        lv_obj_set_height(heat_box_20_17, 23);
         lv_obj_set_style_bg_color(heat_box_20_17, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_17, 0, 0);
         lv_obj_set_style_radius(heat_box_20_17, 0, 0);
@@ -8968,7 +9042,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_18 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_18, "heat_box_20_18");
         lv_obj_set_width(heat_box_20_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_18, 1, 0);
+        lv_obj_set_height(heat_box_20_18, 23);
         lv_obj_set_style_bg_color(heat_box_20_18, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_18, 0, 0);
         lv_obj_set_style_radius(heat_box_20_18, 0, 0);
@@ -8977,7 +9051,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_20_19 = lv_obj_create(heat_col_20);
         lv_obj_set_name(heat_box_20_19, "heat_box_20_19");
         lv_obj_set_width(heat_box_20_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_20_19, 1, 0);
+        lv_obj_set_height(heat_box_20_19, 23);
         lv_obj_set_style_bg_color(heat_box_20_19, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_20_19, 0, 0);
         lv_obj_set_style_radius(heat_box_20_19, 0, 0);
@@ -8999,7 +9073,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_0 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_0, "heat_box_21_0");
         lv_obj_set_width(heat_box_21_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_0, 1, 0);
+        lv_obj_set_height(heat_box_21_0, 23);
         lv_obj_set_style_bg_color(heat_box_21_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_0, 0, 0);
         lv_obj_set_style_radius(heat_box_21_0, 0, 0);
@@ -9008,7 +9082,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_1 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_1, "heat_box_21_1");
         lv_obj_set_width(heat_box_21_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_1, 1, 0);
+        lv_obj_set_height(heat_box_21_1, 23);
         lv_obj_set_style_bg_color(heat_box_21_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_1, 0, 0);
         lv_obj_set_style_radius(heat_box_21_1, 0, 0);
@@ -9017,7 +9091,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_2 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_2, "heat_box_21_2");
         lv_obj_set_width(heat_box_21_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_2, 1, 0);
+        lv_obj_set_height(heat_box_21_2, 23);
         lv_obj_set_style_bg_color(heat_box_21_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_2, 0, 0);
         lv_obj_set_style_radius(heat_box_21_2, 0, 0);
@@ -9026,7 +9100,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_3 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_3, "heat_box_21_3");
         lv_obj_set_width(heat_box_21_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_3, 1, 0);
+        lv_obj_set_height(heat_box_21_3, 23);
         lv_obj_set_style_bg_color(heat_box_21_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_3, 0, 0);
         lv_obj_set_style_radius(heat_box_21_3, 0, 0);
@@ -9035,7 +9109,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_4 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_4, "heat_box_21_4");
         lv_obj_set_width(heat_box_21_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_4, 1, 0);
+        lv_obj_set_height(heat_box_21_4, 23);
         lv_obj_set_style_bg_color(heat_box_21_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_4, 0, 0);
         lv_obj_set_style_radius(heat_box_21_4, 0, 0);
@@ -9044,7 +9118,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_5 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_5, "heat_box_21_5");
         lv_obj_set_width(heat_box_21_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_5, 1, 0);
+        lv_obj_set_height(heat_box_21_5, 23);
         lv_obj_set_style_bg_color(heat_box_21_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_5, 0, 0);
         lv_obj_set_style_radius(heat_box_21_5, 0, 0);
@@ -9053,7 +9127,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_6 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_6, "heat_box_21_6");
         lv_obj_set_width(heat_box_21_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_6, 1, 0);
+        lv_obj_set_height(heat_box_21_6, 23);
         lv_obj_set_style_bg_color(heat_box_21_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_6, 0, 0);
         lv_obj_set_style_radius(heat_box_21_6, 0, 0);
@@ -9062,7 +9136,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_7 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_7, "heat_box_21_7");
         lv_obj_set_width(heat_box_21_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_7, 1, 0);
+        lv_obj_set_height(heat_box_21_7, 23);
         lv_obj_set_style_bg_color(heat_box_21_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_7, 0, 0);
         lv_obj_set_style_radius(heat_box_21_7, 0, 0);
@@ -9071,7 +9145,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_8 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_8, "heat_box_21_8");
         lv_obj_set_width(heat_box_21_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_8, 1, 0);
+        lv_obj_set_height(heat_box_21_8, 23);
         lv_obj_set_style_bg_color(heat_box_21_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_8, 0, 0);
         lv_obj_set_style_radius(heat_box_21_8, 0, 0);
@@ -9080,7 +9154,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_9 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_9, "heat_box_21_9");
         lv_obj_set_width(heat_box_21_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_9, 1, 0);
+        lv_obj_set_height(heat_box_21_9, 23);
         lv_obj_set_style_bg_color(heat_box_21_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_9, 0, 0);
         lv_obj_set_style_radius(heat_box_21_9, 0, 0);
@@ -9089,7 +9163,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_10 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_10, "heat_box_21_10");
         lv_obj_set_width(heat_box_21_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_10, 1, 0);
+        lv_obj_set_height(heat_box_21_10, 23);
         lv_obj_set_style_bg_color(heat_box_21_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_10, 0, 0);
         lv_obj_set_style_radius(heat_box_21_10, 0, 0);
@@ -9098,7 +9172,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_11 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_11, "heat_box_21_11");
         lv_obj_set_width(heat_box_21_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_11, 1, 0);
+        lv_obj_set_height(heat_box_21_11, 23);
         lv_obj_set_style_bg_color(heat_box_21_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_11, 0, 0);
         lv_obj_set_style_radius(heat_box_21_11, 0, 0);
@@ -9107,7 +9181,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_12 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_12, "heat_box_21_12");
         lv_obj_set_width(heat_box_21_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_12, 1, 0);
+        lv_obj_set_height(heat_box_21_12, 23);
         lv_obj_set_style_bg_color(heat_box_21_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_12, 0, 0);
         lv_obj_set_style_radius(heat_box_21_12, 0, 0);
@@ -9116,7 +9190,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_13 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_13, "heat_box_21_13");
         lv_obj_set_width(heat_box_21_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_13, 1, 0);
+        lv_obj_set_height(heat_box_21_13, 23);
         lv_obj_set_style_bg_color(heat_box_21_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_13, 0, 0);
         lv_obj_set_style_radius(heat_box_21_13, 0, 0);
@@ -9125,7 +9199,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_14 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_14, "heat_box_21_14");
         lv_obj_set_width(heat_box_21_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_14, 1, 0);
+        lv_obj_set_height(heat_box_21_14, 23);
         lv_obj_set_style_bg_color(heat_box_21_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_14, 0, 0);
         lv_obj_set_style_radius(heat_box_21_14, 0, 0);
@@ -9134,7 +9208,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_15 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_15, "heat_box_21_15");
         lv_obj_set_width(heat_box_21_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_15, 1, 0);
+        lv_obj_set_height(heat_box_21_15, 23);
         lv_obj_set_style_bg_color(heat_box_21_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_15, 0, 0);
         lv_obj_set_style_radius(heat_box_21_15, 0, 0);
@@ -9143,7 +9217,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_16 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_16, "heat_box_21_16");
         lv_obj_set_width(heat_box_21_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_16, 1, 0);
+        lv_obj_set_height(heat_box_21_16, 23);
         lv_obj_set_style_bg_color(heat_box_21_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_16, 0, 0);
         lv_obj_set_style_radius(heat_box_21_16, 0, 0);
@@ -9152,7 +9226,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_17 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_17, "heat_box_21_17");
         lv_obj_set_width(heat_box_21_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_17, 1, 0);
+        lv_obj_set_height(heat_box_21_17, 23);
         lv_obj_set_style_bg_color(heat_box_21_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_17, 0, 0);
         lv_obj_set_style_radius(heat_box_21_17, 0, 0);
@@ -9161,7 +9235,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_18 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_18, "heat_box_21_18");
         lv_obj_set_width(heat_box_21_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_18, 1, 0);
+        lv_obj_set_height(heat_box_21_18, 23);
         lv_obj_set_style_bg_color(heat_box_21_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_18, 0, 0);
         lv_obj_set_style_radius(heat_box_21_18, 0, 0);
@@ -9170,7 +9244,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_21_19 = lv_obj_create(heat_col_21);
         lv_obj_set_name(heat_box_21_19, "heat_box_21_19");
         lv_obj_set_width(heat_box_21_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_21_19, 1, 0);
+        lv_obj_set_height(heat_box_21_19, 23);
         lv_obj_set_style_bg_color(heat_box_21_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_21_19, 0, 0);
         lv_obj_set_style_radius(heat_box_21_19, 0, 0);
@@ -9192,7 +9266,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_0 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_0, "heat_box_22_0");
         lv_obj_set_width(heat_box_22_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_0, 1, 0);
+        lv_obj_set_height(heat_box_22_0, 23);
         lv_obj_set_style_bg_color(heat_box_22_0, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_0, 0, 0);
         lv_obj_set_style_radius(heat_box_22_0, 0, 0);
@@ -9201,7 +9275,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_1 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_1, "heat_box_22_1");
         lv_obj_set_width(heat_box_22_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_1, 1, 0);
+        lv_obj_set_height(heat_box_22_1, 23);
         lv_obj_set_style_bg_color(heat_box_22_1, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_1, 0, 0);
         lv_obj_set_style_radius(heat_box_22_1, 0, 0);
@@ -9210,7 +9284,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_2 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_2, "heat_box_22_2");
         lv_obj_set_width(heat_box_22_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_2, 1, 0);
+        lv_obj_set_height(heat_box_22_2, 23);
         lv_obj_set_style_bg_color(heat_box_22_2, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_2, 0, 0);
         lv_obj_set_style_radius(heat_box_22_2, 0, 0);
@@ -9219,7 +9293,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_3 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_3, "heat_box_22_3");
         lv_obj_set_width(heat_box_22_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_3, 1, 0);
+        lv_obj_set_height(heat_box_22_3, 23);
         lv_obj_set_style_bg_color(heat_box_22_3, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_3, 0, 0);
         lv_obj_set_style_radius(heat_box_22_3, 0, 0);
@@ -9228,7 +9302,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_4 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_4, "heat_box_22_4");
         lv_obj_set_width(heat_box_22_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_4, 1, 0);
+        lv_obj_set_height(heat_box_22_4, 23);
         lv_obj_set_style_bg_color(heat_box_22_4, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_4, 0, 0);
         lv_obj_set_style_radius(heat_box_22_4, 0, 0);
@@ -9237,7 +9311,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_5 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_5, "heat_box_22_5");
         lv_obj_set_width(heat_box_22_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_5, 1, 0);
+        lv_obj_set_height(heat_box_22_5, 23);
         lv_obj_set_style_bg_color(heat_box_22_5, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_5, 0, 0);
         lv_obj_set_style_radius(heat_box_22_5, 0, 0);
@@ -9246,7 +9320,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_6 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_6, "heat_box_22_6");
         lv_obj_set_width(heat_box_22_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_6, 1, 0);
+        lv_obj_set_height(heat_box_22_6, 23);
         lv_obj_set_style_bg_color(heat_box_22_6, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_6, 0, 0);
         lv_obj_set_style_radius(heat_box_22_6, 0, 0);
@@ -9255,7 +9329,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_7 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_7, "heat_box_22_7");
         lv_obj_set_width(heat_box_22_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_7, 1, 0);
+        lv_obj_set_height(heat_box_22_7, 23);
         lv_obj_set_style_bg_color(heat_box_22_7, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_7, 0, 0);
         lv_obj_set_style_radius(heat_box_22_7, 0, 0);
@@ -9264,7 +9338,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_8 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_8, "heat_box_22_8");
         lv_obj_set_width(heat_box_22_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_8, 1, 0);
+        lv_obj_set_height(heat_box_22_8, 23);
         lv_obj_set_style_bg_color(heat_box_22_8, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_8, 0, 0);
         lv_obj_set_style_radius(heat_box_22_8, 0, 0);
@@ -9273,7 +9347,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_9 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_9, "heat_box_22_9");
         lv_obj_set_width(heat_box_22_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_9, 1, 0);
+        lv_obj_set_height(heat_box_22_9, 23);
         lv_obj_set_style_bg_color(heat_box_22_9, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_9, 0, 0);
         lv_obj_set_style_radius(heat_box_22_9, 0, 0);
@@ -9282,7 +9356,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_10 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_10, "heat_box_22_10");
         lv_obj_set_width(heat_box_22_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_10, 1, 0);
+        lv_obj_set_height(heat_box_22_10, 23);
         lv_obj_set_style_bg_color(heat_box_22_10, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_10, 0, 0);
         lv_obj_set_style_radius(heat_box_22_10, 0, 0);
@@ -9291,7 +9365,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_11 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_11, "heat_box_22_11");
         lv_obj_set_width(heat_box_22_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_11, 1, 0);
+        lv_obj_set_height(heat_box_22_11, 23);
         lv_obj_set_style_bg_color(heat_box_22_11, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_11, 0, 0);
         lv_obj_set_style_radius(heat_box_22_11, 0, 0);
@@ -9300,7 +9374,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_12 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_12, "heat_box_22_12");
         lv_obj_set_width(heat_box_22_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_12, 1, 0);
+        lv_obj_set_height(heat_box_22_12, 23);
         lv_obj_set_style_bg_color(heat_box_22_12, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_12, 0, 0);
         lv_obj_set_style_radius(heat_box_22_12, 0, 0);
@@ -9309,7 +9383,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_13 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_13, "heat_box_22_13");
         lv_obj_set_width(heat_box_22_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_13, 1, 0);
+        lv_obj_set_height(heat_box_22_13, 23);
         lv_obj_set_style_bg_color(heat_box_22_13, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_13, 0, 0);
         lv_obj_set_style_radius(heat_box_22_13, 0, 0);
@@ -9318,7 +9392,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_14 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_14, "heat_box_22_14");
         lv_obj_set_width(heat_box_22_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_14, 1, 0);
+        lv_obj_set_height(heat_box_22_14, 23);
         lv_obj_set_style_bg_color(heat_box_22_14, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_14, 0, 0);
         lv_obj_set_style_radius(heat_box_22_14, 0, 0);
@@ -9327,7 +9401,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_15 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_15, "heat_box_22_15");
         lv_obj_set_width(heat_box_22_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_15, 1, 0);
+        lv_obj_set_height(heat_box_22_15, 23);
         lv_obj_set_style_bg_color(heat_box_22_15, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_15, 0, 0);
         lv_obj_set_style_radius(heat_box_22_15, 0, 0);
@@ -9336,7 +9410,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_16 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_16, "heat_box_22_16");
         lv_obj_set_width(heat_box_22_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_16, 1, 0);
+        lv_obj_set_height(heat_box_22_16, 23);
         lv_obj_set_style_bg_color(heat_box_22_16, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_16, 0, 0);
         lv_obj_set_style_radius(heat_box_22_16, 0, 0);
@@ -9345,7 +9419,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_17 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_17, "heat_box_22_17");
         lv_obj_set_width(heat_box_22_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_17, 1, 0);
+        lv_obj_set_height(heat_box_22_17, 23);
         lv_obj_set_style_bg_color(heat_box_22_17, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_17, 0, 0);
         lv_obj_set_style_radius(heat_box_22_17, 0, 0);
@@ -9354,7 +9428,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_18 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_18, "heat_box_22_18");
         lv_obj_set_width(heat_box_22_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_18, 1, 0);
+        lv_obj_set_height(heat_box_22_18, 23);
         lv_obj_set_style_bg_color(heat_box_22_18, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_18, 0, 0);
         lv_obj_set_style_radius(heat_box_22_18, 0, 0);
@@ -9363,7 +9437,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_22_19 = lv_obj_create(heat_col_22);
         lv_obj_set_name(heat_box_22_19, "heat_box_22_19");
         lv_obj_set_width(heat_box_22_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_22_19, 1, 0);
+        lv_obj_set_height(heat_box_22_19, 23);
         lv_obj_set_style_bg_color(heat_box_22_19, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_22_19, 0, 0);
         lv_obj_set_style_radius(heat_box_22_19, 0, 0);
@@ -9385,7 +9459,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_0 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_0, "heat_box_23_0");
         lv_obj_set_width(heat_box_23_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_0, 1, 0);
+        lv_obj_set_height(heat_box_23_0, 23);
         lv_obj_set_style_bg_color(heat_box_23_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_0, 0, 0);
         lv_obj_set_style_radius(heat_box_23_0, 0, 0);
@@ -9394,7 +9468,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_1 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_1, "heat_box_23_1");
         lv_obj_set_width(heat_box_23_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_1, 1, 0);
+        lv_obj_set_height(heat_box_23_1, 23);
         lv_obj_set_style_bg_color(heat_box_23_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_1, 0, 0);
         lv_obj_set_style_radius(heat_box_23_1, 0, 0);
@@ -9403,7 +9477,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_2 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_2, "heat_box_23_2");
         lv_obj_set_width(heat_box_23_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_2, 1, 0);
+        lv_obj_set_height(heat_box_23_2, 23);
         lv_obj_set_style_bg_color(heat_box_23_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_2, 0, 0);
         lv_obj_set_style_radius(heat_box_23_2, 0, 0);
@@ -9412,7 +9486,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_3 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_3, "heat_box_23_3");
         lv_obj_set_width(heat_box_23_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_3, 1, 0);
+        lv_obj_set_height(heat_box_23_3, 23);
         lv_obj_set_style_bg_color(heat_box_23_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_3, 0, 0);
         lv_obj_set_style_radius(heat_box_23_3, 0, 0);
@@ -9421,7 +9495,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_4 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_4, "heat_box_23_4");
         lv_obj_set_width(heat_box_23_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_4, 1, 0);
+        lv_obj_set_height(heat_box_23_4, 23);
         lv_obj_set_style_bg_color(heat_box_23_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_4, 0, 0);
         lv_obj_set_style_radius(heat_box_23_4, 0, 0);
@@ -9430,7 +9504,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_5 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_5, "heat_box_23_5");
         lv_obj_set_width(heat_box_23_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_5, 1, 0);
+        lv_obj_set_height(heat_box_23_5, 23);
         lv_obj_set_style_bg_color(heat_box_23_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_5, 0, 0);
         lv_obj_set_style_radius(heat_box_23_5, 0, 0);
@@ -9439,7 +9513,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_6 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_6, "heat_box_23_6");
         lv_obj_set_width(heat_box_23_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_6, 1, 0);
+        lv_obj_set_height(heat_box_23_6, 23);
         lv_obj_set_style_bg_color(heat_box_23_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_6, 0, 0);
         lv_obj_set_style_radius(heat_box_23_6, 0, 0);
@@ -9448,7 +9522,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_7 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_7, "heat_box_23_7");
         lv_obj_set_width(heat_box_23_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_7, 1, 0);
+        lv_obj_set_height(heat_box_23_7, 23);
         lv_obj_set_style_bg_color(heat_box_23_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_7, 0, 0);
         lv_obj_set_style_radius(heat_box_23_7, 0, 0);
@@ -9457,7 +9531,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_8 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_8, "heat_box_23_8");
         lv_obj_set_width(heat_box_23_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_8, 1, 0);
+        lv_obj_set_height(heat_box_23_8, 23);
         lv_obj_set_style_bg_color(heat_box_23_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_8, 0, 0);
         lv_obj_set_style_radius(heat_box_23_8, 0, 0);
@@ -9466,7 +9540,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_9 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_9, "heat_box_23_9");
         lv_obj_set_width(heat_box_23_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_9, 1, 0);
+        lv_obj_set_height(heat_box_23_9, 23);
         lv_obj_set_style_bg_color(heat_box_23_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_9, 0, 0);
         lv_obj_set_style_radius(heat_box_23_9, 0, 0);
@@ -9475,7 +9549,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_10 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_10, "heat_box_23_10");
         lv_obj_set_width(heat_box_23_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_10, 1, 0);
+        lv_obj_set_height(heat_box_23_10, 23);
         lv_obj_set_style_bg_color(heat_box_23_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_10, 0, 0);
         lv_obj_set_style_radius(heat_box_23_10, 0, 0);
@@ -9484,7 +9558,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_11 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_11, "heat_box_23_11");
         lv_obj_set_width(heat_box_23_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_11, 1, 0);
+        lv_obj_set_height(heat_box_23_11, 23);
         lv_obj_set_style_bg_color(heat_box_23_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_11, 0, 0);
         lv_obj_set_style_radius(heat_box_23_11, 0, 0);
@@ -9493,7 +9567,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_12 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_12, "heat_box_23_12");
         lv_obj_set_width(heat_box_23_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_12, 1, 0);
+        lv_obj_set_height(heat_box_23_12, 23);
         lv_obj_set_style_bg_color(heat_box_23_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_12, 0, 0);
         lv_obj_set_style_radius(heat_box_23_12, 0, 0);
@@ -9502,7 +9576,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_13 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_13, "heat_box_23_13");
         lv_obj_set_width(heat_box_23_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_13, 1, 0);
+        lv_obj_set_height(heat_box_23_13, 23);
         lv_obj_set_style_bg_color(heat_box_23_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_13, 0, 0);
         lv_obj_set_style_radius(heat_box_23_13, 0, 0);
@@ -9511,7 +9585,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_14 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_14, "heat_box_23_14");
         lv_obj_set_width(heat_box_23_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_14, 1, 0);
+        lv_obj_set_height(heat_box_23_14, 23);
         lv_obj_set_style_bg_color(heat_box_23_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_14, 0, 0);
         lv_obj_set_style_radius(heat_box_23_14, 0, 0);
@@ -9520,7 +9594,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_15 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_15, "heat_box_23_15");
         lv_obj_set_width(heat_box_23_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_15, 1, 0);
+        lv_obj_set_height(heat_box_23_15, 23);
         lv_obj_set_style_bg_color(heat_box_23_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_15, 0, 0);
         lv_obj_set_style_radius(heat_box_23_15, 0, 0);
@@ -9529,7 +9603,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_16 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_16, "heat_box_23_16");
         lv_obj_set_width(heat_box_23_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_16, 1, 0);
+        lv_obj_set_height(heat_box_23_16, 23);
         lv_obj_set_style_bg_color(heat_box_23_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_16, 0, 0);
         lv_obj_set_style_radius(heat_box_23_16, 0, 0);
@@ -9538,7 +9612,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_17 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_17, "heat_box_23_17");
         lv_obj_set_width(heat_box_23_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_17, 1, 0);
+        lv_obj_set_height(heat_box_23_17, 23);
         lv_obj_set_style_bg_color(heat_box_23_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_17, 0, 0);
         lv_obj_set_style_radius(heat_box_23_17, 0, 0);
@@ -9547,7 +9621,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_18 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_18, "heat_box_23_18");
         lv_obj_set_width(heat_box_23_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_18, 1, 0);
+        lv_obj_set_height(heat_box_23_18, 23);
         lv_obj_set_style_bg_color(heat_box_23_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_18, 0, 0);
         lv_obj_set_style_radius(heat_box_23_18, 0, 0);
@@ -9556,7 +9630,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_23_19 = lv_obj_create(heat_col_23);
         lv_obj_set_name(heat_box_23_19, "heat_box_23_19");
         lv_obj_set_width(heat_box_23_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_23_19, 1, 0);
+        lv_obj_set_height(heat_box_23_19, 23);
         lv_obj_set_style_bg_color(heat_box_23_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_23_19, 0, 0);
         lv_obj_set_style_radius(heat_box_23_19, 0, 0);
@@ -9578,7 +9652,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_0 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_0, "heat_box_24_0");
         lv_obj_set_width(heat_box_24_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_0, 1, 0);
+        lv_obj_set_height(heat_box_24_0, 23);
         lv_obj_set_style_bg_color(heat_box_24_0, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_0, 0, 0);
         lv_obj_set_style_radius(heat_box_24_0, 0, 0);
@@ -9587,7 +9661,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_1 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_1, "heat_box_24_1");
         lv_obj_set_width(heat_box_24_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_1, 1, 0);
+        lv_obj_set_height(heat_box_24_1, 23);
         lv_obj_set_style_bg_color(heat_box_24_1, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_1, 0, 0);
         lv_obj_set_style_radius(heat_box_24_1, 0, 0);
@@ -9596,7 +9670,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_2 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_2, "heat_box_24_2");
         lv_obj_set_width(heat_box_24_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_2, 1, 0);
+        lv_obj_set_height(heat_box_24_2, 23);
         lv_obj_set_style_bg_color(heat_box_24_2, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_2, 0, 0);
         lv_obj_set_style_radius(heat_box_24_2, 0, 0);
@@ -9605,7 +9679,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_3 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_3, "heat_box_24_3");
         lv_obj_set_width(heat_box_24_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_3, 1, 0);
+        lv_obj_set_height(heat_box_24_3, 23);
         lv_obj_set_style_bg_color(heat_box_24_3, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_3, 0, 0);
         lv_obj_set_style_radius(heat_box_24_3, 0, 0);
@@ -9614,7 +9688,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_4 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_4, "heat_box_24_4");
         lv_obj_set_width(heat_box_24_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_4, 1, 0);
+        lv_obj_set_height(heat_box_24_4, 23);
         lv_obj_set_style_bg_color(heat_box_24_4, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_4, 0, 0);
         lv_obj_set_style_radius(heat_box_24_4, 0, 0);
@@ -9623,7 +9697,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_5 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_5, "heat_box_24_5");
         lv_obj_set_width(heat_box_24_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_5, 1, 0);
+        lv_obj_set_height(heat_box_24_5, 23);
         lv_obj_set_style_bg_color(heat_box_24_5, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_5, 0, 0);
         lv_obj_set_style_radius(heat_box_24_5, 0, 0);
@@ -9632,7 +9706,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_6 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_6, "heat_box_24_6");
         lv_obj_set_width(heat_box_24_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_6, 1, 0);
+        lv_obj_set_height(heat_box_24_6, 23);
         lv_obj_set_style_bg_color(heat_box_24_6, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_6, 0, 0);
         lv_obj_set_style_radius(heat_box_24_6, 0, 0);
@@ -9641,7 +9715,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_7 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_7, "heat_box_24_7");
         lv_obj_set_width(heat_box_24_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_7, 1, 0);
+        lv_obj_set_height(heat_box_24_7, 23);
         lv_obj_set_style_bg_color(heat_box_24_7, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_7, 0, 0);
         lv_obj_set_style_radius(heat_box_24_7, 0, 0);
@@ -9650,7 +9724,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_8 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_8, "heat_box_24_8");
         lv_obj_set_width(heat_box_24_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_8, 1, 0);
+        lv_obj_set_height(heat_box_24_8, 23);
         lv_obj_set_style_bg_color(heat_box_24_8, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_8, 0, 0);
         lv_obj_set_style_radius(heat_box_24_8, 0, 0);
@@ -9659,7 +9733,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_9 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_9, "heat_box_24_9");
         lv_obj_set_width(heat_box_24_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_9, 1, 0);
+        lv_obj_set_height(heat_box_24_9, 23);
         lv_obj_set_style_bg_color(heat_box_24_9, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_9, 0, 0);
         lv_obj_set_style_radius(heat_box_24_9, 0, 0);
@@ -9668,7 +9742,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_10 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_10, "heat_box_24_10");
         lv_obj_set_width(heat_box_24_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_10, 1, 0);
+        lv_obj_set_height(heat_box_24_10, 23);
         lv_obj_set_style_bg_color(heat_box_24_10, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_10, 0, 0);
         lv_obj_set_style_radius(heat_box_24_10, 0, 0);
@@ -9677,7 +9751,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_11 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_11, "heat_box_24_11");
         lv_obj_set_width(heat_box_24_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_11, 1, 0);
+        lv_obj_set_height(heat_box_24_11, 23);
         lv_obj_set_style_bg_color(heat_box_24_11, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_11, 0, 0);
         lv_obj_set_style_radius(heat_box_24_11, 0, 0);
@@ -9686,7 +9760,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_12 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_12, "heat_box_24_12");
         lv_obj_set_width(heat_box_24_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_12, 1, 0);
+        lv_obj_set_height(heat_box_24_12, 23);
         lv_obj_set_style_bg_color(heat_box_24_12, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_12, 0, 0);
         lv_obj_set_style_radius(heat_box_24_12, 0, 0);
@@ -9695,7 +9769,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_13 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_13, "heat_box_24_13");
         lv_obj_set_width(heat_box_24_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_13, 1, 0);
+        lv_obj_set_height(heat_box_24_13, 23);
         lv_obj_set_style_bg_color(heat_box_24_13, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_13, 0, 0);
         lv_obj_set_style_radius(heat_box_24_13, 0, 0);
@@ -9704,7 +9778,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_14 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_14, "heat_box_24_14");
         lv_obj_set_width(heat_box_24_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_14, 1, 0);
+        lv_obj_set_height(heat_box_24_14, 23);
         lv_obj_set_style_bg_color(heat_box_24_14, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_14, 0, 0);
         lv_obj_set_style_radius(heat_box_24_14, 0, 0);
@@ -9713,7 +9787,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_15 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_15, "heat_box_24_15");
         lv_obj_set_width(heat_box_24_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_15, 1, 0);
+        lv_obj_set_height(heat_box_24_15, 23);
         lv_obj_set_style_bg_color(heat_box_24_15, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_15, 0, 0);
         lv_obj_set_style_radius(heat_box_24_15, 0, 0);
@@ -9722,7 +9796,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_16 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_16, "heat_box_24_16");
         lv_obj_set_width(heat_box_24_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_16, 1, 0);
+        lv_obj_set_height(heat_box_24_16, 23);
         lv_obj_set_style_bg_color(heat_box_24_16, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_16, 0, 0);
         lv_obj_set_style_radius(heat_box_24_16, 0, 0);
@@ -9731,7 +9805,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_17 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_17, "heat_box_24_17");
         lv_obj_set_width(heat_box_24_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_17, 1, 0);
+        lv_obj_set_height(heat_box_24_17, 23);
         lv_obj_set_style_bg_color(heat_box_24_17, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_17, 0, 0);
         lv_obj_set_style_radius(heat_box_24_17, 0, 0);
@@ -9740,7 +9814,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_18 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_18, "heat_box_24_18");
         lv_obj_set_width(heat_box_24_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_18, 1, 0);
+        lv_obj_set_height(heat_box_24_18, 23);
         lv_obj_set_style_bg_color(heat_box_24_18, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_18, 0, 0);
         lv_obj_set_style_radius(heat_box_24_18, 0, 0);
@@ -9749,7 +9823,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_24_19 = lv_obj_create(heat_col_24);
         lv_obj_set_name(heat_box_24_19, "heat_box_24_19");
         lv_obj_set_width(heat_box_24_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_24_19, 1, 0);
+        lv_obj_set_height(heat_box_24_19, 23);
         lv_obj_set_style_bg_color(heat_box_24_19, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_24_19, 0, 0);
         lv_obj_set_style_radius(heat_box_24_19, 0, 0);
@@ -9771,7 +9845,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_0 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_0, "heat_box_25_0");
         lv_obj_set_width(heat_box_25_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_0, 1, 0);
+        lv_obj_set_height(heat_box_25_0, 23);
         lv_obj_set_style_bg_color(heat_box_25_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_0, 0, 0);
         lv_obj_set_style_radius(heat_box_25_0, 0, 0);
@@ -9780,7 +9854,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_1 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_1, "heat_box_25_1");
         lv_obj_set_width(heat_box_25_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_1, 1, 0);
+        lv_obj_set_height(heat_box_25_1, 23);
         lv_obj_set_style_bg_color(heat_box_25_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_1, 0, 0);
         lv_obj_set_style_radius(heat_box_25_1, 0, 0);
@@ -9789,7 +9863,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_2 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_2, "heat_box_25_2");
         lv_obj_set_width(heat_box_25_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_2, 1, 0);
+        lv_obj_set_height(heat_box_25_2, 23);
         lv_obj_set_style_bg_color(heat_box_25_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_2, 0, 0);
         lv_obj_set_style_radius(heat_box_25_2, 0, 0);
@@ -9798,7 +9872,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_3 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_3, "heat_box_25_3");
         lv_obj_set_width(heat_box_25_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_3, 1, 0);
+        lv_obj_set_height(heat_box_25_3, 23);
         lv_obj_set_style_bg_color(heat_box_25_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_3, 0, 0);
         lv_obj_set_style_radius(heat_box_25_3, 0, 0);
@@ -9807,7 +9881,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_4 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_4, "heat_box_25_4");
         lv_obj_set_width(heat_box_25_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_4, 1, 0);
+        lv_obj_set_height(heat_box_25_4, 23);
         lv_obj_set_style_bg_color(heat_box_25_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_4, 0, 0);
         lv_obj_set_style_radius(heat_box_25_4, 0, 0);
@@ -9816,7 +9890,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_5 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_5, "heat_box_25_5");
         lv_obj_set_width(heat_box_25_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_5, 1, 0);
+        lv_obj_set_height(heat_box_25_5, 23);
         lv_obj_set_style_bg_color(heat_box_25_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_5, 0, 0);
         lv_obj_set_style_radius(heat_box_25_5, 0, 0);
@@ -9825,7 +9899,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_6 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_6, "heat_box_25_6");
         lv_obj_set_width(heat_box_25_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_6, 1, 0);
+        lv_obj_set_height(heat_box_25_6, 23);
         lv_obj_set_style_bg_color(heat_box_25_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_6, 0, 0);
         lv_obj_set_style_radius(heat_box_25_6, 0, 0);
@@ -9834,7 +9908,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_7 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_7, "heat_box_25_7");
         lv_obj_set_width(heat_box_25_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_7, 1, 0);
+        lv_obj_set_height(heat_box_25_7, 23);
         lv_obj_set_style_bg_color(heat_box_25_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_7, 0, 0);
         lv_obj_set_style_radius(heat_box_25_7, 0, 0);
@@ -9843,7 +9917,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_8 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_8, "heat_box_25_8");
         lv_obj_set_width(heat_box_25_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_8, 1, 0);
+        lv_obj_set_height(heat_box_25_8, 23);
         lv_obj_set_style_bg_color(heat_box_25_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_8, 0, 0);
         lv_obj_set_style_radius(heat_box_25_8, 0, 0);
@@ -9852,7 +9926,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_9 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_9, "heat_box_25_9");
         lv_obj_set_width(heat_box_25_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_9, 1, 0);
+        lv_obj_set_height(heat_box_25_9, 23);
         lv_obj_set_style_bg_color(heat_box_25_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_9, 0, 0);
         lv_obj_set_style_radius(heat_box_25_9, 0, 0);
@@ -9861,7 +9935,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_10 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_10, "heat_box_25_10");
         lv_obj_set_width(heat_box_25_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_10, 1, 0);
+        lv_obj_set_height(heat_box_25_10, 23);
         lv_obj_set_style_bg_color(heat_box_25_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_10, 0, 0);
         lv_obj_set_style_radius(heat_box_25_10, 0, 0);
@@ -9870,7 +9944,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_11 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_11, "heat_box_25_11");
         lv_obj_set_width(heat_box_25_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_11, 1, 0);
+        lv_obj_set_height(heat_box_25_11, 23);
         lv_obj_set_style_bg_color(heat_box_25_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_11, 0, 0);
         lv_obj_set_style_radius(heat_box_25_11, 0, 0);
@@ -9879,7 +9953,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_12 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_12, "heat_box_25_12");
         lv_obj_set_width(heat_box_25_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_12, 1, 0);
+        lv_obj_set_height(heat_box_25_12, 23);
         lv_obj_set_style_bg_color(heat_box_25_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_12, 0, 0);
         lv_obj_set_style_radius(heat_box_25_12, 0, 0);
@@ -9888,7 +9962,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_13 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_13, "heat_box_25_13");
         lv_obj_set_width(heat_box_25_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_13, 1, 0);
+        lv_obj_set_height(heat_box_25_13, 23);
         lv_obj_set_style_bg_color(heat_box_25_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_13, 0, 0);
         lv_obj_set_style_radius(heat_box_25_13, 0, 0);
@@ -9897,7 +9971,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_14 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_14, "heat_box_25_14");
         lv_obj_set_width(heat_box_25_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_14, 1, 0);
+        lv_obj_set_height(heat_box_25_14, 23);
         lv_obj_set_style_bg_color(heat_box_25_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_14, 0, 0);
         lv_obj_set_style_radius(heat_box_25_14, 0, 0);
@@ -9906,7 +9980,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_15 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_15, "heat_box_25_15");
         lv_obj_set_width(heat_box_25_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_15, 1, 0);
+        lv_obj_set_height(heat_box_25_15, 23);
         lv_obj_set_style_bg_color(heat_box_25_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_15, 0, 0);
         lv_obj_set_style_radius(heat_box_25_15, 0, 0);
@@ -9915,7 +9989,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_16 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_16, "heat_box_25_16");
         lv_obj_set_width(heat_box_25_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_16, 1, 0);
+        lv_obj_set_height(heat_box_25_16, 23);
         lv_obj_set_style_bg_color(heat_box_25_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_16, 0, 0);
         lv_obj_set_style_radius(heat_box_25_16, 0, 0);
@@ -9924,7 +9998,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_17 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_17, "heat_box_25_17");
         lv_obj_set_width(heat_box_25_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_17, 1, 0);
+        lv_obj_set_height(heat_box_25_17, 23);
         lv_obj_set_style_bg_color(heat_box_25_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_17, 0, 0);
         lv_obj_set_style_radius(heat_box_25_17, 0, 0);
@@ -9933,7 +10007,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_18 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_18, "heat_box_25_18");
         lv_obj_set_width(heat_box_25_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_18, 1, 0);
+        lv_obj_set_height(heat_box_25_18, 23);
         lv_obj_set_style_bg_color(heat_box_25_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_18, 0, 0);
         lv_obj_set_style_radius(heat_box_25_18, 0, 0);
@@ -9942,7 +10016,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_25_19 = lv_obj_create(heat_col_25);
         lv_obj_set_name(heat_box_25_19, "heat_box_25_19");
         lv_obj_set_width(heat_box_25_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_25_19, 1, 0);
+        lv_obj_set_height(heat_box_25_19, 23);
         lv_obj_set_style_bg_color(heat_box_25_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_25_19, 0, 0);
         lv_obj_set_style_radius(heat_box_25_19, 0, 0);
@@ -9964,7 +10038,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_0 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_0, "heat_box_26_0");
         lv_obj_set_width(heat_box_26_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_0, 1, 0);
+        lv_obj_set_height(heat_box_26_0, 23);
         lv_obj_set_style_bg_color(heat_box_26_0, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_0, 0, 0);
         lv_obj_set_style_radius(heat_box_26_0, 0, 0);
@@ -9973,7 +10047,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_1 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_1, "heat_box_26_1");
         lv_obj_set_width(heat_box_26_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_1, 1, 0);
+        lv_obj_set_height(heat_box_26_1, 23);
         lv_obj_set_style_bg_color(heat_box_26_1, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_1, 0, 0);
         lv_obj_set_style_radius(heat_box_26_1, 0, 0);
@@ -9982,7 +10056,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_2 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_2, "heat_box_26_2");
         lv_obj_set_width(heat_box_26_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_2, 1, 0);
+        lv_obj_set_height(heat_box_26_2, 23);
         lv_obj_set_style_bg_color(heat_box_26_2, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_2, 0, 0);
         lv_obj_set_style_radius(heat_box_26_2, 0, 0);
@@ -9991,7 +10065,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_3 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_3, "heat_box_26_3");
         lv_obj_set_width(heat_box_26_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_3, 1, 0);
+        lv_obj_set_height(heat_box_26_3, 23);
         lv_obj_set_style_bg_color(heat_box_26_3, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_3, 0, 0);
         lv_obj_set_style_radius(heat_box_26_3, 0, 0);
@@ -10000,7 +10074,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_4 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_4, "heat_box_26_4");
         lv_obj_set_width(heat_box_26_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_4, 1, 0);
+        lv_obj_set_height(heat_box_26_4, 23);
         lv_obj_set_style_bg_color(heat_box_26_4, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_4, 0, 0);
         lv_obj_set_style_radius(heat_box_26_4, 0, 0);
@@ -10009,7 +10083,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_5 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_5, "heat_box_26_5");
         lv_obj_set_width(heat_box_26_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_5, 1, 0);
+        lv_obj_set_height(heat_box_26_5, 23);
         lv_obj_set_style_bg_color(heat_box_26_5, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_5, 0, 0);
         lv_obj_set_style_radius(heat_box_26_5, 0, 0);
@@ -10018,7 +10092,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_6 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_6, "heat_box_26_6");
         lv_obj_set_width(heat_box_26_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_6, 1, 0);
+        lv_obj_set_height(heat_box_26_6, 23);
         lv_obj_set_style_bg_color(heat_box_26_6, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_6, 0, 0);
         lv_obj_set_style_radius(heat_box_26_6, 0, 0);
@@ -10027,7 +10101,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_7 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_7, "heat_box_26_7");
         lv_obj_set_width(heat_box_26_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_7, 1, 0);
+        lv_obj_set_height(heat_box_26_7, 23);
         lv_obj_set_style_bg_color(heat_box_26_7, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_7, 0, 0);
         lv_obj_set_style_radius(heat_box_26_7, 0, 0);
@@ -10036,7 +10110,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_8 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_8, "heat_box_26_8");
         lv_obj_set_width(heat_box_26_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_8, 1, 0);
+        lv_obj_set_height(heat_box_26_8, 23);
         lv_obj_set_style_bg_color(heat_box_26_8, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_8, 0, 0);
         lv_obj_set_style_radius(heat_box_26_8, 0, 0);
@@ -10045,7 +10119,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_9 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_9, "heat_box_26_9");
         lv_obj_set_width(heat_box_26_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_9, 1, 0);
+        lv_obj_set_height(heat_box_26_9, 23);
         lv_obj_set_style_bg_color(heat_box_26_9, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_9, 0, 0);
         lv_obj_set_style_radius(heat_box_26_9, 0, 0);
@@ -10054,7 +10128,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_10 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_10, "heat_box_26_10");
         lv_obj_set_width(heat_box_26_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_10, 1, 0);
+        lv_obj_set_height(heat_box_26_10, 23);
         lv_obj_set_style_bg_color(heat_box_26_10, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_10, 0, 0);
         lv_obj_set_style_radius(heat_box_26_10, 0, 0);
@@ -10063,7 +10137,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_11 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_11, "heat_box_26_11");
         lv_obj_set_width(heat_box_26_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_11, 1, 0);
+        lv_obj_set_height(heat_box_26_11, 23);
         lv_obj_set_style_bg_color(heat_box_26_11, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_11, 0, 0);
         lv_obj_set_style_radius(heat_box_26_11, 0, 0);
@@ -10072,7 +10146,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_12 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_12, "heat_box_26_12");
         lv_obj_set_width(heat_box_26_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_12, 1, 0);
+        lv_obj_set_height(heat_box_26_12, 23);
         lv_obj_set_style_bg_color(heat_box_26_12, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_12, 0, 0);
         lv_obj_set_style_radius(heat_box_26_12, 0, 0);
@@ -10081,7 +10155,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_13 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_13, "heat_box_26_13");
         lv_obj_set_width(heat_box_26_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_13, 1, 0);
+        lv_obj_set_height(heat_box_26_13, 23);
         lv_obj_set_style_bg_color(heat_box_26_13, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_13, 0, 0);
         lv_obj_set_style_radius(heat_box_26_13, 0, 0);
@@ -10090,7 +10164,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_14 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_14, "heat_box_26_14");
         lv_obj_set_width(heat_box_26_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_14, 1, 0);
+        lv_obj_set_height(heat_box_26_14, 23);
         lv_obj_set_style_bg_color(heat_box_26_14, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_14, 0, 0);
         lv_obj_set_style_radius(heat_box_26_14, 0, 0);
@@ -10099,7 +10173,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_15 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_15, "heat_box_26_15");
         lv_obj_set_width(heat_box_26_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_15, 1, 0);
+        lv_obj_set_height(heat_box_26_15, 23);
         lv_obj_set_style_bg_color(heat_box_26_15, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_15, 0, 0);
         lv_obj_set_style_radius(heat_box_26_15, 0, 0);
@@ -10108,7 +10182,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_16 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_16, "heat_box_26_16");
         lv_obj_set_width(heat_box_26_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_16, 1, 0);
+        lv_obj_set_height(heat_box_26_16, 23);
         lv_obj_set_style_bg_color(heat_box_26_16, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_16, 0, 0);
         lv_obj_set_style_radius(heat_box_26_16, 0, 0);
@@ -10117,7 +10191,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_17 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_17, "heat_box_26_17");
         lv_obj_set_width(heat_box_26_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_17, 1, 0);
+        lv_obj_set_height(heat_box_26_17, 23);
         lv_obj_set_style_bg_color(heat_box_26_17, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_17, 0, 0);
         lv_obj_set_style_radius(heat_box_26_17, 0, 0);
@@ -10126,7 +10200,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_18 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_18, "heat_box_26_18");
         lv_obj_set_width(heat_box_26_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_18, 1, 0);
+        lv_obj_set_height(heat_box_26_18, 23);
         lv_obj_set_style_bg_color(heat_box_26_18, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_18, 0, 0);
         lv_obj_set_style_radius(heat_box_26_18, 0, 0);
@@ -10135,7 +10209,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_26_19 = lv_obj_create(heat_col_26);
         lv_obj_set_name(heat_box_26_19, "heat_box_26_19");
         lv_obj_set_width(heat_box_26_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_26_19, 1, 0);
+        lv_obj_set_height(heat_box_26_19, 23);
         lv_obj_set_style_bg_color(heat_box_26_19, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_26_19, 0, 0);
         lv_obj_set_style_radius(heat_box_26_19, 0, 0);
@@ -10157,7 +10231,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_0 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_0, "heat_box_27_0");
         lv_obj_set_width(heat_box_27_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_0, 1, 0);
+        lv_obj_set_height(heat_box_27_0, 23);
         lv_obj_set_style_bg_color(heat_box_27_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_0, 0, 0);
         lv_obj_set_style_radius(heat_box_27_0, 0, 0);
@@ -10166,7 +10240,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_1 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_1, "heat_box_27_1");
         lv_obj_set_width(heat_box_27_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_1, 1, 0);
+        lv_obj_set_height(heat_box_27_1, 23);
         lv_obj_set_style_bg_color(heat_box_27_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_1, 0, 0);
         lv_obj_set_style_radius(heat_box_27_1, 0, 0);
@@ -10175,7 +10249,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_2 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_2, "heat_box_27_2");
         lv_obj_set_width(heat_box_27_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_2, 1, 0);
+        lv_obj_set_height(heat_box_27_2, 23);
         lv_obj_set_style_bg_color(heat_box_27_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_2, 0, 0);
         lv_obj_set_style_radius(heat_box_27_2, 0, 0);
@@ -10184,7 +10258,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_3 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_3, "heat_box_27_3");
         lv_obj_set_width(heat_box_27_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_3, 1, 0);
+        lv_obj_set_height(heat_box_27_3, 23);
         lv_obj_set_style_bg_color(heat_box_27_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_3, 0, 0);
         lv_obj_set_style_radius(heat_box_27_3, 0, 0);
@@ -10193,7 +10267,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_4 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_4, "heat_box_27_4");
         lv_obj_set_width(heat_box_27_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_4, 1, 0);
+        lv_obj_set_height(heat_box_27_4, 23);
         lv_obj_set_style_bg_color(heat_box_27_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_4, 0, 0);
         lv_obj_set_style_radius(heat_box_27_4, 0, 0);
@@ -10202,7 +10276,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_5 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_5, "heat_box_27_5");
         lv_obj_set_width(heat_box_27_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_5, 1, 0);
+        lv_obj_set_height(heat_box_27_5, 23);
         lv_obj_set_style_bg_color(heat_box_27_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_5, 0, 0);
         lv_obj_set_style_radius(heat_box_27_5, 0, 0);
@@ -10211,7 +10285,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_6 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_6, "heat_box_27_6");
         lv_obj_set_width(heat_box_27_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_6, 1, 0);
+        lv_obj_set_height(heat_box_27_6, 23);
         lv_obj_set_style_bg_color(heat_box_27_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_6, 0, 0);
         lv_obj_set_style_radius(heat_box_27_6, 0, 0);
@@ -10220,7 +10294,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_7 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_7, "heat_box_27_7");
         lv_obj_set_width(heat_box_27_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_7, 1, 0);
+        lv_obj_set_height(heat_box_27_7, 23);
         lv_obj_set_style_bg_color(heat_box_27_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_7, 0, 0);
         lv_obj_set_style_radius(heat_box_27_7, 0, 0);
@@ -10229,7 +10303,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_8 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_8, "heat_box_27_8");
         lv_obj_set_width(heat_box_27_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_8, 1, 0);
+        lv_obj_set_height(heat_box_27_8, 23);
         lv_obj_set_style_bg_color(heat_box_27_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_8, 0, 0);
         lv_obj_set_style_radius(heat_box_27_8, 0, 0);
@@ -10238,7 +10312,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_9 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_9, "heat_box_27_9");
         lv_obj_set_width(heat_box_27_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_9, 1, 0);
+        lv_obj_set_height(heat_box_27_9, 23);
         lv_obj_set_style_bg_color(heat_box_27_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_9, 0, 0);
         lv_obj_set_style_radius(heat_box_27_9, 0, 0);
@@ -10247,7 +10321,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_10 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_10, "heat_box_27_10");
         lv_obj_set_width(heat_box_27_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_10, 1, 0);
+        lv_obj_set_height(heat_box_27_10, 23);
         lv_obj_set_style_bg_color(heat_box_27_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_10, 0, 0);
         lv_obj_set_style_radius(heat_box_27_10, 0, 0);
@@ -10256,7 +10330,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_11 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_11, "heat_box_27_11");
         lv_obj_set_width(heat_box_27_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_11, 1, 0);
+        lv_obj_set_height(heat_box_27_11, 23);
         lv_obj_set_style_bg_color(heat_box_27_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_11, 0, 0);
         lv_obj_set_style_radius(heat_box_27_11, 0, 0);
@@ -10265,7 +10339,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_12 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_12, "heat_box_27_12");
         lv_obj_set_width(heat_box_27_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_12, 1, 0);
+        lv_obj_set_height(heat_box_27_12, 23);
         lv_obj_set_style_bg_color(heat_box_27_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_12, 0, 0);
         lv_obj_set_style_radius(heat_box_27_12, 0, 0);
@@ -10274,7 +10348,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_13 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_13, "heat_box_27_13");
         lv_obj_set_width(heat_box_27_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_13, 1, 0);
+        lv_obj_set_height(heat_box_27_13, 23);
         lv_obj_set_style_bg_color(heat_box_27_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_13, 0, 0);
         lv_obj_set_style_radius(heat_box_27_13, 0, 0);
@@ -10283,7 +10357,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_14 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_14, "heat_box_27_14");
         lv_obj_set_width(heat_box_27_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_14, 1, 0);
+        lv_obj_set_height(heat_box_27_14, 23);
         lv_obj_set_style_bg_color(heat_box_27_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_14, 0, 0);
         lv_obj_set_style_radius(heat_box_27_14, 0, 0);
@@ -10292,7 +10366,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_15 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_15, "heat_box_27_15");
         lv_obj_set_width(heat_box_27_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_15, 1, 0);
+        lv_obj_set_height(heat_box_27_15, 23);
         lv_obj_set_style_bg_color(heat_box_27_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_15, 0, 0);
         lv_obj_set_style_radius(heat_box_27_15, 0, 0);
@@ -10301,7 +10375,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_16 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_16, "heat_box_27_16");
         lv_obj_set_width(heat_box_27_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_16, 1, 0);
+        lv_obj_set_height(heat_box_27_16, 23);
         lv_obj_set_style_bg_color(heat_box_27_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_16, 0, 0);
         lv_obj_set_style_radius(heat_box_27_16, 0, 0);
@@ -10310,7 +10384,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_17 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_17, "heat_box_27_17");
         lv_obj_set_width(heat_box_27_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_17, 1, 0);
+        lv_obj_set_height(heat_box_27_17, 23);
         lv_obj_set_style_bg_color(heat_box_27_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_17, 0, 0);
         lv_obj_set_style_radius(heat_box_27_17, 0, 0);
@@ -10319,7 +10393,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_18 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_18, "heat_box_27_18");
         lv_obj_set_width(heat_box_27_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_18, 1, 0);
+        lv_obj_set_height(heat_box_27_18, 23);
         lv_obj_set_style_bg_color(heat_box_27_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_18, 0, 0);
         lv_obj_set_style_radius(heat_box_27_18, 0, 0);
@@ -10328,7 +10402,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_27_19 = lv_obj_create(heat_col_27);
         lv_obj_set_name(heat_box_27_19, "heat_box_27_19");
         lv_obj_set_width(heat_box_27_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_27_19, 1, 0);
+        lv_obj_set_height(heat_box_27_19, 23);
         lv_obj_set_style_bg_color(heat_box_27_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_27_19, 0, 0);
         lv_obj_set_style_radius(heat_box_27_19, 0, 0);
@@ -10350,7 +10424,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_0 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_0, "heat_box_28_0");
         lv_obj_set_width(heat_box_28_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_0, 1, 0);
+        lv_obj_set_height(heat_box_28_0, 23);
         lv_obj_set_style_bg_color(heat_box_28_0, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_0, 0, 0);
         lv_obj_set_style_radius(heat_box_28_0, 0, 0);
@@ -10359,7 +10433,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_1 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_1, "heat_box_28_1");
         lv_obj_set_width(heat_box_28_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_1, 1, 0);
+        lv_obj_set_height(heat_box_28_1, 23);
         lv_obj_set_style_bg_color(heat_box_28_1, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_1, 0, 0);
         lv_obj_set_style_radius(heat_box_28_1, 0, 0);
@@ -10368,7 +10442,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_2 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_2, "heat_box_28_2");
         lv_obj_set_width(heat_box_28_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_2, 1, 0);
+        lv_obj_set_height(heat_box_28_2, 23);
         lv_obj_set_style_bg_color(heat_box_28_2, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_2, 0, 0);
         lv_obj_set_style_radius(heat_box_28_2, 0, 0);
@@ -10377,7 +10451,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_3 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_3, "heat_box_28_3");
         lv_obj_set_width(heat_box_28_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_3, 1, 0);
+        lv_obj_set_height(heat_box_28_3, 23);
         lv_obj_set_style_bg_color(heat_box_28_3, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_3, 0, 0);
         lv_obj_set_style_radius(heat_box_28_3, 0, 0);
@@ -10386,7 +10460,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_4 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_4, "heat_box_28_4");
         lv_obj_set_width(heat_box_28_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_4, 1, 0);
+        lv_obj_set_height(heat_box_28_4, 23);
         lv_obj_set_style_bg_color(heat_box_28_4, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_4, 0, 0);
         lv_obj_set_style_radius(heat_box_28_4, 0, 0);
@@ -10395,7 +10469,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_5 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_5, "heat_box_28_5");
         lv_obj_set_width(heat_box_28_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_5, 1, 0);
+        lv_obj_set_height(heat_box_28_5, 23);
         lv_obj_set_style_bg_color(heat_box_28_5, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_5, 0, 0);
         lv_obj_set_style_radius(heat_box_28_5, 0, 0);
@@ -10404,7 +10478,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_6 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_6, "heat_box_28_6");
         lv_obj_set_width(heat_box_28_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_6, 1, 0);
+        lv_obj_set_height(heat_box_28_6, 23);
         lv_obj_set_style_bg_color(heat_box_28_6, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_6, 0, 0);
         lv_obj_set_style_radius(heat_box_28_6, 0, 0);
@@ -10413,7 +10487,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_7 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_7, "heat_box_28_7");
         lv_obj_set_width(heat_box_28_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_7, 1, 0);
+        lv_obj_set_height(heat_box_28_7, 23);
         lv_obj_set_style_bg_color(heat_box_28_7, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_7, 0, 0);
         lv_obj_set_style_radius(heat_box_28_7, 0, 0);
@@ -10422,7 +10496,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_8 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_8, "heat_box_28_8");
         lv_obj_set_width(heat_box_28_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_8, 1, 0);
+        lv_obj_set_height(heat_box_28_8, 23);
         lv_obj_set_style_bg_color(heat_box_28_8, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_8, 0, 0);
         lv_obj_set_style_radius(heat_box_28_8, 0, 0);
@@ -10431,7 +10505,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_9 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_9, "heat_box_28_9");
         lv_obj_set_width(heat_box_28_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_9, 1, 0);
+        lv_obj_set_height(heat_box_28_9, 23);
         lv_obj_set_style_bg_color(heat_box_28_9, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_9, 0, 0);
         lv_obj_set_style_radius(heat_box_28_9, 0, 0);
@@ -10440,7 +10514,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_10 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_10, "heat_box_28_10");
         lv_obj_set_width(heat_box_28_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_10, 1, 0);
+        lv_obj_set_height(heat_box_28_10, 23);
         lv_obj_set_style_bg_color(heat_box_28_10, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_10, 0, 0);
         lv_obj_set_style_radius(heat_box_28_10, 0, 0);
@@ -10449,7 +10523,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_11 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_11, "heat_box_28_11");
         lv_obj_set_width(heat_box_28_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_11, 1, 0);
+        lv_obj_set_height(heat_box_28_11, 23);
         lv_obj_set_style_bg_color(heat_box_28_11, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_11, 0, 0);
         lv_obj_set_style_radius(heat_box_28_11, 0, 0);
@@ -10458,7 +10532,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_12 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_12, "heat_box_28_12");
         lv_obj_set_width(heat_box_28_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_12, 1, 0);
+        lv_obj_set_height(heat_box_28_12, 23);
         lv_obj_set_style_bg_color(heat_box_28_12, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_12, 0, 0);
         lv_obj_set_style_radius(heat_box_28_12, 0, 0);
@@ -10467,7 +10541,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_13 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_13, "heat_box_28_13");
         lv_obj_set_width(heat_box_28_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_13, 1, 0);
+        lv_obj_set_height(heat_box_28_13, 23);
         lv_obj_set_style_bg_color(heat_box_28_13, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_13, 0, 0);
         lv_obj_set_style_radius(heat_box_28_13, 0, 0);
@@ -10476,7 +10550,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_14 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_14, "heat_box_28_14");
         lv_obj_set_width(heat_box_28_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_14, 1, 0);
+        lv_obj_set_height(heat_box_28_14, 23);
         lv_obj_set_style_bg_color(heat_box_28_14, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_14, 0, 0);
         lv_obj_set_style_radius(heat_box_28_14, 0, 0);
@@ -10485,7 +10559,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_15 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_15, "heat_box_28_15");
         lv_obj_set_width(heat_box_28_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_15, 1, 0);
+        lv_obj_set_height(heat_box_28_15, 23);
         lv_obj_set_style_bg_color(heat_box_28_15, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_15, 0, 0);
         lv_obj_set_style_radius(heat_box_28_15, 0, 0);
@@ -10494,7 +10568,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_16 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_16, "heat_box_28_16");
         lv_obj_set_width(heat_box_28_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_16, 1, 0);
+        lv_obj_set_height(heat_box_28_16, 23);
         lv_obj_set_style_bg_color(heat_box_28_16, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_16, 0, 0);
         lv_obj_set_style_radius(heat_box_28_16, 0, 0);
@@ -10503,7 +10577,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_17 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_17, "heat_box_28_17");
         lv_obj_set_width(heat_box_28_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_17, 1, 0);
+        lv_obj_set_height(heat_box_28_17, 23);
         lv_obj_set_style_bg_color(heat_box_28_17, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_17, 0, 0);
         lv_obj_set_style_radius(heat_box_28_17, 0, 0);
@@ -10512,7 +10586,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_18 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_18, "heat_box_28_18");
         lv_obj_set_width(heat_box_28_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_18, 1, 0);
+        lv_obj_set_height(heat_box_28_18, 23);
         lv_obj_set_style_bg_color(heat_box_28_18, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_18, 0, 0);
         lv_obj_set_style_radius(heat_box_28_18, 0, 0);
@@ -10521,7 +10595,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_28_19 = lv_obj_create(heat_col_28);
         lv_obj_set_name(heat_box_28_19, "heat_box_28_19");
         lv_obj_set_width(heat_box_28_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_28_19, 1, 0);
+        lv_obj_set_height(heat_box_28_19, 23);
         lv_obj_set_style_bg_color(heat_box_28_19, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_28_19, 0, 0);
         lv_obj_set_style_radius(heat_box_28_19, 0, 0);
@@ -10543,7 +10617,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_0 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_0, "heat_box_29_0");
         lv_obj_set_width(heat_box_29_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_0, 1, 0);
+        lv_obj_set_height(heat_box_29_0, 23);
         lv_obj_set_style_bg_color(heat_box_29_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_0, 0, 0);
         lv_obj_set_style_radius(heat_box_29_0, 0, 0);
@@ -10552,7 +10626,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_1 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_1, "heat_box_29_1");
         lv_obj_set_width(heat_box_29_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_1, 1, 0);
+        lv_obj_set_height(heat_box_29_1, 23);
         lv_obj_set_style_bg_color(heat_box_29_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_1, 0, 0);
         lv_obj_set_style_radius(heat_box_29_1, 0, 0);
@@ -10561,7 +10635,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_2 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_2, "heat_box_29_2");
         lv_obj_set_width(heat_box_29_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_2, 1, 0);
+        lv_obj_set_height(heat_box_29_2, 23);
         lv_obj_set_style_bg_color(heat_box_29_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_2, 0, 0);
         lv_obj_set_style_radius(heat_box_29_2, 0, 0);
@@ -10570,7 +10644,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_3 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_3, "heat_box_29_3");
         lv_obj_set_width(heat_box_29_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_3, 1, 0);
+        lv_obj_set_height(heat_box_29_3, 23);
         lv_obj_set_style_bg_color(heat_box_29_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_3, 0, 0);
         lv_obj_set_style_radius(heat_box_29_3, 0, 0);
@@ -10579,7 +10653,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_4 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_4, "heat_box_29_4");
         lv_obj_set_width(heat_box_29_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_4, 1, 0);
+        lv_obj_set_height(heat_box_29_4, 23);
         lv_obj_set_style_bg_color(heat_box_29_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_4, 0, 0);
         lv_obj_set_style_radius(heat_box_29_4, 0, 0);
@@ -10588,7 +10662,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_5 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_5, "heat_box_29_5");
         lv_obj_set_width(heat_box_29_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_5, 1, 0);
+        lv_obj_set_height(heat_box_29_5, 23);
         lv_obj_set_style_bg_color(heat_box_29_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_5, 0, 0);
         lv_obj_set_style_radius(heat_box_29_5, 0, 0);
@@ -10597,7 +10671,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_6 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_6, "heat_box_29_6");
         lv_obj_set_width(heat_box_29_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_6, 1, 0);
+        lv_obj_set_height(heat_box_29_6, 23);
         lv_obj_set_style_bg_color(heat_box_29_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_6, 0, 0);
         lv_obj_set_style_radius(heat_box_29_6, 0, 0);
@@ -10606,7 +10680,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_7 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_7, "heat_box_29_7");
         lv_obj_set_width(heat_box_29_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_7, 1, 0);
+        lv_obj_set_height(heat_box_29_7, 23);
         lv_obj_set_style_bg_color(heat_box_29_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_7, 0, 0);
         lv_obj_set_style_radius(heat_box_29_7, 0, 0);
@@ -10615,7 +10689,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_8 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_8, "heat_box_29_8");
         lv_obj_set_width(heat_box_29_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_8, 1, 0);
+        lv_obj_set_height(heat_box_29_8, 23);
         lv_obj_set_style_bg_color(heat_box_29_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_8, 0, 0);
         lv_obj_set_style_radius(heat_box_29_8, 0, 0);
@@ -10624,7 +10698,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_9 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_9, "heat_box_29_9");
         lv_obj_set_width(heat_box_29_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_9, 1, 0);
+        lv_obj_set_height(heat_box_29_9, 23);
         lv_obj_set_style_bg_color(heat_box_29_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_9, 0, 0);
         lv_obj_set_style_radius(heat_box_29_9, 0, 0);
@@ -10633,7 +10707,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_10 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_10, "heat_box_29_10");
         lv_obj_set_width(heat_box_29_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_10, 1, 0);
+        lv_obj_set_height(heat_box_29_10, 23);
         lv_obj_set_style_bg_color(heat_box_29_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_10, 0, 0);
         lv_obj_set_style_radius(heat_box_29_10, 0, 0);
@@ -10642,7 +10716,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_11 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_11, "heat_box_29_11");
         lv_obj_set_width(heat_box_29_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_11, 1, 0);
+        lv_obj_set_height(heat_box_29_11, 23);
         lv_obj_set_style_bg_color(heat_box_29_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_11, 0, 0);
         lv_obj_set_style_radius(heat_box_29_11, 0, 0);
@@ -10651,7 +10725,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_12 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_12, "heat_box_29_12");
         lv_obj_set_width(heat_box_29_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_12, 1, 0);
+        lv_obj_set_height(heat_box_29_12, 23);
         lv_obj_set_style_bg_color(heat_box_29_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_12, 0, 0);
         lv_obj_set_style_radius(heat_box_29_12, 0, 0);
@@ -10660,7 +10734,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_13 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_13, "heat_box_29_13");
         lv_obj_set_width(heat_box_29_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_13, 1, 0);
+        lv_obj_set_height(heat_box_29_13, 23);
         lv_obj_set_style_bg_color(heat_box_29_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_13, 0, 0);
         lv_obj_set_style_radius(heat_box_29_13, 0, 0);
@@ -10669,7 +10743,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_14 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_14, "heat_box_29_14");
         lv_obj_set_width(heat_box_29_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_14, 1, 0);
+        lv_obj_set_height(heat_box_29_14, 23);
         lv_obj_set_style_bg_color(heat_box_29_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_14, 0, 0);
         lv_obj_set_style_radius(heat_box_29_14, 0, 0);
@@ -10678,7 +10752,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_15 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_15, "heat_box_29_15");
         lv_obj_set_width(heat_box_29_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_15, 1, 0);
+        lv_obj_set_height(heat_box_29_15, 23);
         lv_obj_set_style_bg_color(heat_box_29_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_15, 0, 0);
         lv_obj_set_style_radius(heat_box_29_15, 0, 0);
@@ -10687,7 +10761,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_16 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_16, "heat_box_29_16");
         lv_obj_set_width(heat_box_29_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_16, 1, 0);
+        lv_obj_set_height(heat_box_29_16, 23);
         lv_obj_set_style_bg_color(heat_box_29_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_16, 0, 0);
         lv_obj_set_style_radius(heat_box_29_16, 0, 0);
@@ -10696,7 +10770,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_17 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_17, "heat_box_29_17");
         lv_obj_set_width(heat_box_29_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_17, 1, 0);
+        lv_obj_set_height(heat_box_29_17, 23);
         lv_obj_set_style_bg_color(heat_box_29_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_17, 0, 0);
         lv_obj_set_style_radius(heat_box_29_17, 0, 0);
@@ -10705,7 +10779,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_18 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_18, "heat_box_29_18");
         lv_obj_set_width(heat_box_29_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_18, 1, 0);
+        lv_obj_set_height(heat_box_29_18, 23);
         lv_obj_set_style_bg_color(heat_box_29_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_18, 0, 0);
         lv_obj_set_style_radius(heat_box_29_18, 0, 0);
@@ -10714,7 +10788,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_29_19 = lv_obj_create(heat_col_29);
         lv_obj_set_name(heat_box_29_19, "heat_box_29_19");
         lv_obj_set_width(heat_box_29_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_29_19, 1, 0);
+        lv_obj_set_height(heat_box_29_19, 23);
         lv_obj_set_style_bg_color(heat_box_29_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_29_19, 0, 0);
         lv_obj_set_style_radius(heat_box_29_19, 0, 0);
@@ -10736,7 +10810,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_0 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_0, "heat_box_30_0");
         lv_obj_set_width(heat_box_30_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_0, 1, 0);
+        lv_obj_set_height(heat_box_30_0, 23);
         lv_obj_set_style_bg_color(heat_box_30_0, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_0, 0, 0);
         lv_obj_set_style_radius(heat_box_30_0, 0, 0);
@@ -10745,7 +10819,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_1 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_1, "heat_box_30_1");
         lv_obj_set_width(heat_box_30_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_1, 1, 0);
+        lv_obj_set_height(heat_box_30_1, 23);
         lv_obj_set_style_bg_color(heat_box_30_1, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_1, 0, 0);
         lv_obj_set_style_radius(heat_box_30_1, 0, 0);
@@ -10754,7 +10828,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_2 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_2, "heat_box_30_2");
         lv_obj_set_width(heat_box_30_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_2, 1, 0);
+        lv_obj_set_height(heat_box_30_2, 23);
         lv_obj_set_style_bg_color(heat_box_30_2, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_2, 0, 0);
         lv_obj_set_style_radius(heat_box_30_2, 0, 0);
@@ -10763,7 +10837,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_3 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_3, "heat_box_30_3");
         lv_obj_set_width(heat_box_30_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_3, 1, 0);
+        lv_obj_set_height(heat_box_30_3, 23);
         lv_obj_set_style_bg_color(heat_box_30_3, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_3, 0, 0);
         lv_obj_set_style_radius(heat_box_30_3, 0, 0);
@@ -10772,7 +10846,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_4 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_4, "heat_box_30_4");
         lv_obj_set_width(heat_box_30_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_4, 1, 0);
+        lv_obj_set_height(heat_box_30_4, 23);
         lv_obj_set_style_bg_color(heat_box_30_4, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_4, 0, 0);
         lv_obj_set_style_radius(heat_box_30_4, 0, 0);
@@ -10781,7 +10855,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_5 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_5, "heat_box_30_5");
         lv_obj_set_width(heat_box_30_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_5, 1, 0);
+        lv_obj_set_height(heat_box_30_5, 23);
         lv_obj_set_style_bg_color(heat_box_30_5, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_5, 0, 0);
         lv_obj_set_style_radius(heat_box_30_5, 0, 0);
@@ -10790,7 +10864,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_6 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_6, "heat_box_30_6");
         lv_obj_set_width(heat_box_30_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_6, 1, 0);
+        lv_obj_set_height(heat_box_30_6, 23);
         lv_obj_set_style_bg_color(heat_box_30_6, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_6, 0, 0);
         lv_obj_set_style_radius(heat_box_30_6, 0, 0);
@@ -10799,7 +10873,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_7 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_7, "heat_box_30_7");
         lv_obj_set_width(heat_box_30_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_7, 1, 0);
+        lv_obj_set_height(heat_box_30_7, 23);
         lv_obj_set_style_bg_color(heat_box_30_7, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_7, 0, 0);
         lv_obj_set_style_radius(heat_box_30_7, 0, 0);
@@ -10808,7 +10882,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_8 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_8, "heat_box_30_8");
         lv_obj_set_width(heat_box_30_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_8, 1, 0);
+        lv_obj_set_height(heat_box_30_8, 23);
         lv_obj_set_style_bg_color(heat_box_30_8, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_8, 0, 0);
         lv_obj_set_style_radius(heat_box_30_8, 0, 0);
@@ -10817,7 +10891,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_9 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_9, "heat_box_30_9");
         lv_obj_set_width(heat_box_30_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_9, 1, 0);
+        lv_obj_set_height(heat_box_30_9, 23);
         lv_obj_set_style_bg_color(heat_box_30_9, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_9, 0, 0);
         lv_obj_set_style_radius(heat_box_30_9, 0, 0);
@@ -10826,7 +10900,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_10 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_10, "heat_box_30_10");
         lv_obj_set_width(heat_box_30_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_10, 1, 0);
+        lv_obj_set_height(heat_box_30_10, 23);
         lv_obj_set_style_bg_color(heat_box_30_10, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_10, 0, 0);
         lv_obj_set_style_radius(heat_box_30_10, 0, 0);
@@ -10835,7 +10909,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_11 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_11, "heat_box_30_11");
         lv_obj_set_width(heat_box_30_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_11, 1, 0);
+        lv_obj_set_height(heat_box_30_11, 23);
         lv_obj_set_style_bg_color(heat_box_30_11, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_11, 0, 0);
         lv_obj_set_style_radius(heat_box_30_11, 0, 0);
@@ -10844,7 +10918,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_12 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_12, "heat_box_30_12");
         lv_obj_set_width(heat_box_30_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_12, 1, 0);
+        lv_obj_set_height(heat_box_30_12, 23);
         lv_obj_set_style_bg_color(heat_box_30_12, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_12, 0, 0);
         lv_obj_set_style_radius(heat_box_30_12, 0, 0);
@@ -10853,7 +10927,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_13 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_13, "heat_box_30_13");
         lv_obj_set_width(heat_box_30_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_13, 1, 0);
+        lv_obj_set_height(heat_box_30_13, 23);
         lv_obj_set_style_bg_color(heat_box_30_13, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_13, 0, 0);
         lv_obj_set_style_radius(heat_box_30_13, 0, 0);
@@ -10862,7 +10936,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_14 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_14, "heat_box_30_14");
         lv_obj_set_width(heat_box_30_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_14, 1, 0);
+        lv_obj_set_height(heat_box_30_14, 23);
         lv_obj_set_style_bg_color(heat_box_30_14, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_14, 0, 0);
         lv_obj_set_style_radius(heat_box_30_14, 0, 0);
@@ -10871,7 +10945,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_15 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_15, "heat_box_30_15");
         lv_obj_set_width(heat_box_30_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_15, 1, 0);
+        lv_obj_set_height(heat_box_30_15, 23);
         lv_obj_set_style_bg_color(heat_box_30_15, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_15, 0, 0);
         lv_obj_set_style_radius(heat_box_30_15, 0, 0);
@@ -10880,7 +10954,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_16 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_16, "heat_box_30_16");
         lv_obj_set_width(heat_box_30_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_16, 1, 0);
+        lv_obj_set_height(heat_box_30_16, 23);
         lv_obj_set_style_bg_color(heat_box_30_16, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_16, 0, 0);
         lv_obj_set_style_radius(heat_box_30_16, 0, 0);
@@ -10889,7 +10963,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_17 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_17, "heat_box_30_17");
         lv_obj_set_width(heat_box_30_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_17, 1, 0);
+        lv_obj_set_height(heat_box_30_17, 23);
         lv_obj_set_style_bg_color(heat_box_30_17, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_17, 0, 0);
         lv_obj_set_style_radius(heat_box_30_17, 0, 0);
@@ -10898,7 +10972,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_18 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_18, "heat_box_30_18");
         lv_obj_set_width(heat_box_30_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_18, 1, 0);
+        lv_obj_set_height(heat_box_30_18, 23);
         lv_obj_set_style_bg_color(heat_box_30_18, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_18, 0, 0);
         lv_obj_set_style_radius(heat_box_30_18, 0, 0);
@@ -10907,7 +10981,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_30_19 = lv_obj_create(heat_col_30);
         lv_obj_set_name(heat_box_30_19, "heat_box_30_19");
         lv_obj_set_width(heat_box_30_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_30_19, 1, 0);
+        lv_obj_set_height(heat_box_30_19, 23);
         lv_obj_set_style_bg_color(heat_box_30_19, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_30_19, 0, 0);
         lv_obj_set_style_radius(heat_box_30_19, 0, 0);
@@ -10929,7 +11003,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_0 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_0, "heat_box_31_0");
         lv_obj_set_width(heat_box_31_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_0, 1, 0);
+        lv_obj_set_height(heat_box_31_0, 23);
         lv_obj_set_style_bg_color(heat_box_31_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_0, 0, 0);
         lv_obj_set_style_radius(heat_box_31_0, 0, 0);
@@ -10938,7 +11012,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_1 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_1, "heat_box_31_1");
         lv_obj_set_width(heat_box_31_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_1, 1, 0);
+        lv_obj_set_height(heat_box_31_1, 23);
         lv_obj_set_style_bg_color(heat_box_31_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_1, 0, 0);
         lv_obj_set_style_radius(heat_box_31_1, 0, 0);
@@ -10947,7 +11021,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_2 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_2, "heat_box_31_2");
         lv_obj_set_width(heat_box_31_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_2, 1, 0);
+        lv_obj_set_height(heat_box_31_2, 23);
         lv_obj_set_style_bg_color(heat_box_31_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_2, 0, 0);
         lv_obj_set_style_radius(heat_box_31_2, 0, 0);
@@ -10956,7 +11030,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_3 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_3, "heat_box_31_3");
         lv_obj_set_width(heat_box_31_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_3, 1, 0);
+        lv_obj_set_height(heat_box_31_3, 23);
         lv_obj_set_style_bg_color(heat_box_31_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_3, 0, 0);
         lv_obj_set_style_radius(heat_box_31_3, 0, 0);
@@ -10965,7 +11039,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_4 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_4, "heat_box_31_4");
         lv_obj_set_width(heat_box_31_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_4, 1, 0);
+        lv_obj_set_height(heat_box_31_4, 23);
         lv_obj_set_style_bg_color(heat_box_31_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_4, 0, 0);
         lv_obj_set_style_radius(heat_box_31_4, 0, 0);
@@ -10974,7 +11048,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_5 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_5, "heat_box_31_5");
         lv_obj_set_width(heat_box_31_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_5, 1, 0);
+        lv_obj_set_height(heat_box_31_5, 23);
         lv_obj_set_style_bg_color(heat_box_31_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_5, 0, 0);
         lv_obj_set_style_radius(heat_box_31_5, 0, 0);
@@ -10983,7 +11057,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_6 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_6, "heat_box_31_6");
         lv_obj_set_width(heat_box_31_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_6, 1, 0);
+        lv_obj_set_height(heat_box_31_6, 23);
         lv_obj_set_style_bg_color(heat_box_31_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_6, 0, 0);
         lv_obj_set_style_radius(heat_box_31_6, 0, 0);
@@ -10992,7 +11066,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_7 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_7, "heat_box_31_7");
         lv_obj_set_width(heat_box_31_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_7, 1, 0);
+        lv_obj_set_height(heat_box_31_7, 23);
         lv_obj_set_style_bg_color(heat_box_31_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_7, 0, 0);
         lv_obj_set_style_radius(heat_box_31_7, 0, 0);
@@ -11001,7 +11075,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_8 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_8, "heat_box_31_8");
         lv_obj_set_width(heat_box_31_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_8, 1, 0);
+        lv_obj_set_height(heat_box_31_8, 23);
         lv_obj_set_style_bg_color(heat_box_31_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_8, 0, 0);
         lv_obj_set_style_radius(heat_box_31_8, 0, 0);
@@ -11010,7 +11084,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_9 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_9, "heat_box_31_9");
         lv_obj_set_width(heat_box_31_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_9, 1, 0);
+        lv_obj_set_height(heat_box_31_9, 23);
         lv_obj_set_style_bg_color(heat_box_31_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_9, 0, 0);
         lv_obj_set_style_radius(heat_box_31_9, 0, 0);
@@ -11019,7 +11093,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_10 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_10, "heat_box_31_10");
         lv_obj_set_width(heat_box_31_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_10, 1, 0);
+        lv_obj_set_height(heat_box_31_10, 23);
         lv_obj_set_style_bg_color(heat_box_31_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_10, 0, 0);
         lv_obj_set_style_radius(heat_box_31_10, 0, 0);
@@ -11028,7 +11102,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_11 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_11, "heat_box_31_11");
         lv_obj_set_width(heat_box_31_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_11, 1, 0);
+        lv_obj_set_height(heat_box_31_11, 23);
         lv_obj_set_style_bg_color(heat_box_31_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_11, 0, 0);
         lv_obj_set_style_radius(heat_box_31_11, 0, 0);
@@ -11037,7 +11111,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_12 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_12, "heat_box_31_12");
         lv_obj_set_width(heat_box_31_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_12, 1, 0);
+        lv_obj_set_height(heat_box_31_12, 23);
         lv_obj_set_style_bg_color(heat_box_31_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_12, 0, 0);
         lv_obj_set_style_radius(heat_box_31_12, 0, 0);
@@ -11046,7 +11120,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_13 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_13, "heat_box_31_13");
         lv_obj_set_width(heat_box_31_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_13, 1, 0);
+        lv_obj_set_height(heat_box_31_13, 23);
         lv_obj_set_style_bg_color(heat_box_31_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_13, 0, 0);
         lv_obj_set_style_radius(heat_box_31_13, 0, 0);
@@ -11055,7 +11129,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_14 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_14, "heat_box_31_14");
         lv_obj_set_width(heat_box_31_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_14, 1, 0);
+        lv_obj_set_height(heat_box_31_14, 23);
         lv_obj_set_style_bg_color(heat_box_31_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_14, 0, 0);
         lv_obj_set_style_radius(heat_box_31_14, 0, 0);
@@ -11064,7 +11138,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_15 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_15, "heat_box_31_15");
         lv_obj_set_width(heat_box_31_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_15, 1, 0);
+        lv_obj_set_height(heat_box_31_15, 23);
         lv_obj_set_style_bg_color(heat_box_31_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_15, 0, 0);
         lv_obj_set_style_radius(heat_box_31_15, 0, 0);
@@ -11073,7 +11147,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_16 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_16, "heat_box_31_16");
         lv_obj_set_width(heat_box_31_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_16, 1, 0);
+        lv_obj_set_height(heat_box_31_16, 23);
         lv_obj_set_style_bg_color(heat_box_31_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_16, 0, 0);
         lv_obj_set_style_radius(heat_box_31_16, 0, 0);
@@ -11082,7 +11156,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_17 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_17, "heat_box_31_17");
         lv_obj_set_width(heat_box_31_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_17, 1, 0);
+        lv_obj_set_height(heat_box_31_17, 23);
         lv_obj_set_style_bg_color(heat_box_31_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_17, 0, 0);
         lv_obj_set_style_radius(heat_box_31_17, 0, 0);
@@ -11091,7 +11165,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_18 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_18, "heat_box_31_18");
         lv_obj_set_width(heat_box_31_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_18, 1, 0);
+        lv_obj_set_height(heat_box_31_18, 23);
         lv_obj_set_style_bg_color(heat_box_31_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_18, 0, 0);
         lv_obj_set_style_radius(heat_box_31_18, 0, 0);
@@ -11100,7 +11174,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_31_19 = lv_obj_create(heat_col_31);
         lv_obj_set_name(heat_box_31_19, "heat_box_31_19");
         lv_obj_set_width(heat_box_31_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_31_19, 1, 0);
+        lv_obj_set_height(heat_box_31_19, 23);
         lv_obj_set_style_bg_color(heat_box_31_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_31_19, 0, 0);
         lv_obj_set_style_radius(heat_box_31_19, 0, 0);
@@ -11122,7 +11196,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_0 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_0, "heat_box_32_0");
         lv_obj_set_width(heat_box_32_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_0, 1, 0);
+        lv_obj_set_height(heat_box_32_0, 23);
         lv_obj_set_style_bg_color(heat_box_32_0, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_0, 0, 0);
         lv_obj_set_style_radius(heat_box_32_0, 0, 0);
@@ -11131,7 +11205,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_1 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_1, "heat_box_32_1");
         lv_obj_set_width(heat_box_32_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_1, 1, 0);
+        lv_obj_set_height(heat_box_32_1, 23);
         lv_obj_set_style_bg_color(heat_box_32_1, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_1, 0, 0);
         lv_obj_set_style_radius(heat_box_32_1, 0, 0);
@@ -11140,7 +11214,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_2 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_2, "heat_box_32_2");
         lv_obj_set_width(heat_box_32_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_2, 1, 0);
+        lv_obj_set_height(heat_box_32_2, 23);
         lv_obj_set_style_bg_color(heat_box_32_2, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_2, 0, 0);
         lv_obj_set_style_radius(heat_box_32_2, 0, 0);
@@ -11149,7 +11223,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_3 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_3, "heat_box_32_3");
         lv_obj_set_width(heat_box_32_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_3, 1, 0);
+        lv_obj_set_height(heat_box_32_3, 23);
         lv_obj_set_style_bg_color(heat_box_32_3, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_3, 0, 0);
         lv_obj_set_style_radius(heat_box_32_3, 0, 0);
@@ -11158,7 +11232,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_4 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_4, "heat_box_32_4");
         lv_obj_set_width(heat_box_32_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_4, 1, 0);
+        lv_obj_set_height(heat_box_32_4, 23);
         lv_obj_set_style_bg_color(heat_box_32_4, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_4, 0, 0);
         lv_obj_set_style_radius(heat_box_32_4, 0, 0);
@@ -11167,7 +11241,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_5 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_5, "heat_box_32_5");
         lv_obj_set_width(heat_box_32_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_5, 1, 0);
+        lv_obj_set_height(heat_box_32_5, 23);
         lv_obj_set_style_bg_color(heat_box_32_5, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_5, 0, 0);
         lv_obj_set_style_radius(heat_box_32_5, 0, 0);
@@ -11176,7 +11250,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_6 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_6, "heat_box_32_6");
         lv_obj_set_width(heat_box_32_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_6, 1, 0);
+        lv_obj_set_height(heat_box_32_6, 23);
         lv_obj_set_style_bg_color(heat_box_32_6, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_6, 0, 0);
         lv_obj_set_style_radius(heat_box_32_6, 0, 0);
@@ -11185,7 +11259,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_7 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_7, "heat_box_32_7");
         lv_obj_set_width(heat_box_32_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_7, 1, 0);
+        lv_obj_set_height(heat_box_32_7, 23);
         lv_obj_set_style_bg_color(heat_box_32_7, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_7, 0, 0);
         lv_obj_set_style_radius(heat_box_32_7, 0, 0);
@@ -11194,7 +11268,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_8 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_8, "heat_box_32_8");
         lv_obj_set_width(heat_box_32_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_8, 1, 0);
+        lv_obj_set_height(heat_box_32_8, 23);
         lv_obj_set_style_bg_color(heat_box_32_8, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_8, 0, 0);
         lv_obj_set_style_radius(heat_box_32_8, 0, 0);
@@ -11203,7 +11277,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_9 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_9, "heat_box_32_9");
         lv_obj_set_width(heat_box_32_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_9, 1, 0);
+        lv_obj_set_height(heat_box_32_9, 23);
         lv_obj_set_style_bg_color(heat_box_32_9, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_9, 0, 0);
         lv_obj_set_style_radius(heat_box_32_9, 0, 0);
@@ -11212,7 +11286,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_10 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_10, "heat_box_32_10");
         lv_obj_set_width(heat_box_32_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_10, 1, 0);
+        lv_obj_set_height(heat_box_32_10, 23);
         lv_obj_set_style_bg_color(heat_box_32_10, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_10, 0, 0);
         lv_obj_set_style_radius(heat_box_32_10, 0, 0);
@@ -11221,7 +11295,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_11 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_11, "heat_box_32_11");
         lv_obj_set_width(heat_box_32_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_11, 1, 0);
+        lv_obj_set_height(heat_box_32_11, 23);
         lv_obj_set_style_bg_color(heat_box_32_11, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_11, 0, 0);
         lv_obj_set_style_radius(heat_box_32_11, 0, 0);
@@ -11230,7 +11304,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_12 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_12, "heat_box_32_12");
         lv_obj_set_width(heat_box_32_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_12, 1, 0);
+        lv_obj_set_height(heat_box_32_12, 23);
         lv_obj_set_style_bg_color(heat_box_32_12, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_12, 0, 0);
         lv_obj_set_style_radius(heat_box_32_12, 0, 0);
@@ -11239,7 +11313,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_13 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_13, "heat_box_32_13");
         lv_obj_set_width(heat_box_32_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_13, 1, 0);
+        lv_obj_set_height(heat_box_32_13, 23);
         lv_obj_set_style_bg_color(heat_box_32_13, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_13, 0, 0);
         lv_obj_set_style_radius(heat_box_32_13, 0, 0);
@@ -11248,7 +11322,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_14 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_14, "heat_box_32_14");
         lv_obj_set_width(heat_box_32_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_14, 1, 0);
+        lv_obj_set_height(heat_box_32_14, 23);
         lv_obj_set_style_bg_color(heat_box_32_14, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_14, 0, 0);
         lv_obj_set_style_radius(heat_box_32_14, 0, 0);
@@ -11257,7 +11331,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_15 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_15, "heat_box_32_15");
         lv_obj_set_width(heat_box_32_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_15, 1, 0);
+        lv_obj_set_height(heat_box_32_15, 23);
         lv_obj_set_style_bg_color(heat_box_32_15, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_15, 0, 0);
         lv_obj_set_style_radius(heat_box_32_15, 0, 0);
@@ -11266,7 +11340,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_16 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_16, "heat_box_32_16");
         lv_obj_set_width(heat_box_32_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_16, 1, 0);
+        lv_obj_set_height(heat_box_32_16, 23);
         lv_obj_set_style_bg_color(heat_box_32_16, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_16, 0, 0);
         lv_obj_set_style_radius(heat_box_32_16, 0, 0);
@@ -11275,7 +11349,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_17 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_17, "heat_box_32_17");
         lv_obj_set_width(heat_box_32_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_17, 1, 0);
+        lv_obj_set_height(heat_box_32_17, 23);
         lv_obj_set_style_bg_color(heat_box_32_17, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_17, 0, 0);
         lv_obj_set_style_radius(heat_box_32_17, 0, 0);
@@ -11284,7 +11358,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_18 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_18, "heat_box_32_18");
         lv_obj_set_width(heat_box_32_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_18, 1, 0);
+        lv_obj_set_height(heat_box_32_18, 23);
         lv_obj_set_style_bg_color(heat_box_32_18, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_18, 0, 0);
         lv_obj_set_style_radius(heat_box_32_18, 0, 0);
@@ -11293,7 +11367,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_32_19 = lv_obj_create(heat_col_32);
         lv_obj_set_name(heat_box_32_19, "heat_box_32_19");
         lv_obj_set_width(heat_box_32_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_32_19, 1, 0);
+        lv_obj_set_height(heat_box_32_19, 23);
         lv_obj_set_style_bg_color(heat_box_32_19, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_32_19, 0, 0);
         lv_obj_set_style_radius(heat_box_32_19, 0, 0);
@@ -11315,7 +11389,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_0 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_0, "heat_box_33_0");
         lv_obj_set_width(heat_box_33_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_0, 1, 0);
+        lv_obj_set_height(heat_box_33_0, 23);
         lv_obj_set_style_bg_color(heat_box_33_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_0, 0, 0);
         lv_obj_set_style_radius(heat_box_33_0, 0, 0);
@@ -11324,7 +11398,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_1 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_1, "heat_box_33_1");
         lv_obj_set_width(heat_box_33_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_1, 1, 0);
+        lv_obj_set_height(heat_box_33_1, 23);
         lv_obj_set_style_bg_color(heat_box_33_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_1, 0, 0);
         lv_obj_set_style_radius(heat_box_33_1, 0, 0);
@@ -11333,7 +11407,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_2 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_2, "heat_box_33_2");
         lv_obj_set_width(heat_box_33_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_2, 1, 0);
+        lv_obj_set_height(heat_box_33_2, 23);
         lv_obj_set_style_bg_color(heat_box_33_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_2, 0, 0);
         lv_obj_set_style_radius(heat_box_33_2, 0, 0);
@@ -11342,7 +11416,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_3 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_3, "heat_box_33_3");
         lv_obj_set_width(heat_box_33_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_3, 1, 0);
+        lv_obj_set_height(heat_box_33_3, 23);
         lv_obj_set_style_bg_color(heat_box_33_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_3, 0, 0);
         lv_obj_set_style_radius(heat_box_33_3, 0, 0);
@@ -11351,7 +11425,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_4 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_4, "heat_box_33_4");
         lv_obj_set_width(heat_box_33_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_4, 1, 0);
+        lv_obj_set_height(heat_box_33_4, 23);
         lv_obj_set_style_bg_color(heat_box_33_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_4, 0, 0);
         lv_obj_set_style_radius(heat_box_33_4, 0, 0);
@@ -11360,7 +11434,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_5 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_5, "heat_box_33_5");
         lv_obj_set_width(heat_box_33_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_5, 1, 0);
+        lv_obj_set_height(heat_box_33_5, 23);
         lv_obj_set_style_bg_color(heat_box_33_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_5, 0, 0);
         lv_obj_set_style_radius(heat_box_33_5, 0, 0);
@@ -11369,7 +11443,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_6 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_6, "heat_box_33_6");
         lv_obj_set_width(heat_box_33_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_6, 1, 0);
+        lv_obj_set_height(heat_box_33_6, 23);
         lv_obj_set_style_bg_color(heat_box_33_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_6, 0, 0);
         lv_obj_set_style_radius(heat_box_33_6, 0, 0);
@@ -11378,7 +11452,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_7 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_7, "heat_box_33_7");
         lv_obj_set_width(heat_box_33_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_7, 1, 0);
+        lv_obj_set_height(heat_box_33_7, 23);
         lv_obj_set_style_bg_color(heat_box_33_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_7, 0, 0);
         lv_obj_set_style_radius(heat_box_33_7, 0, 0);
@@ -11387,7 +11461,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_8 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_8, "heat_box_33_8");
         lv_obj_set_width(heat_box_33_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_8, 1, 0);
+        lv_obj_set_height(heat_box_33_8, 23);
         lv_obj_set_style_bg_color(heat_box_33_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_8, 0, 0);
         lv_obj_set_style_radius(heat_box_33_8, 0, 0);
@@ -11396,7 +11470,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_9 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_9, "heat_box_33_9");
         lv_obj_set_width(heat_box_33_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_9, 1, 0);
+        lv_obj_set_height(heat_box_33_9, 23);
         lv_obj_set_style_bg_color(heat_box_33_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_9, 0, 0);
         lv_obj_set_style_radius(heat_box_33_9, 0, 0);
@@ -11405,7 +11479,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_10 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_10, "heat_box_33_10");
         lv_obj_set_width(heat_box_33_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_10, 1, 0);
+        lv_obj_set_height(heat_box_33_10, 23);
         lv_obj_set_style_bg_color(heat_box_33_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_10, 0, 0);
         lv_obj_set_style_radius(heat_box_33_10, 0, 0);
@@ -11414,7 +11488,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_11 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_11, "heat_box_33_11");
         lv_obj_set_width(heat_box_33_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_11, 1, 0);
+        lv_obj_set_height(heat_box_33_11, 23);
         lv_obj_set_style_bg_color(heat_box_33_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_11, 0, 0);
         lv_obj_set_style_radius(heat_box_33_11, 0, 0);
@@ -11423,7 +11497,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_12 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_12, "heat_box_33_12");
         lv_obj_set_width(heat_box_33_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_12, 1, 0);
+        lv_obj_set_height(heat_box_33_12, 23);
         lv_obj_set_style_bg_color(heat_box_33_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_12, 0, 0);
         lv_obj_set_style_radius(heat_box_33_12, 0, 0);
@@ -11432,7 +11506,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_13 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_13, "heat_box_33_13");
         lv_obj_set_width(heat_box_33_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_13, 1, 0);
+        lv_obj_set_height(heat_box_33_13, 23);
         lv_obj_set_style_bg_color(heat_box_33_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_13, 0, 0);
         lv_obj_set_style_radius(heat_box_33_13, 0, 0);
@@ -11441,7 +11515,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_14 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_14, "heat_box_33_14");
         lv_obj_set_width(heat_box_33_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_14, 1, 0);
+        lv_obj_set_height(heat_box_33_14, 23);
         lv_obj_set_style_bg_color(heat_box_33_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_14, 0, 0);
         lv_obj_set_style_radius(heat_box_33_14, 0, 0);
@@ -11450,7 +11524,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_15 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_15, "heat_box_33_15");
         lv_obj_set_width(heat_box_33_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_15, 1, 0);
+        lv_obj_set_height(heat_box_33_15, 23);
         lv_obj_set_style_bg_color(heat_box_33_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_15, 0, 0);
         lv_obj_set_style_radius(heat_box_33_15, 0, 0);
@@ -11459,7 +11533,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_16 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_16, "heat_box_33_16");
         lv_obj_set_width(heat_box_33_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_16, 1, 0);
+        lv_obj_set_height(heat_box_33_16, 23);
         lv_obj_set_style_bg_color(heat_box_33_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_16, 0, 0);
         lv_obj_set_style_radius(heat_box_33_16, 0, 0);
@@ -11468,7 +11542,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_17 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_17, "heat_box_33_17");
         lv_obj_set_width(heat_box_33_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_17, 1, 0);
+        lv_obj_set_height(heat_box_33_17, 23);
         lv_obj_set_style_bg_color(heat_box_33_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_17, 0, 0);
         lv_obj_set_style_radius(heat_box_33_17, 0, 0);
@@ -11477,7 +11551,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_18 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_18, "heat_box_33_18");
         lv_obj_set_width(heat_box_33_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_18, 1, 0);
+        lv_obj_set_height(heat_box_33_18, 23);
         lv_obj_set_style_bg_color(heat_box_33_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_18, 0, 0);
         lv_obj_set_style_radius(heat_box_33_18, 0, 0);
@@ -11486,7 +11560,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_33_19 = lv_obj_create(heat_col_33);
         lv_obj_set_name(heat_box_33_19, "heat_box_33_19");
         lv_obj_set_width(heat_box_33_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_33_19, 1, 0);
+        lv_obj_set_height(heat_box_33_19, 23);
         lv_obj_set_style_bg_color(heat_box_33_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_33_19, 0, 0);
         lv_obj_set_style_radius(heat_box_33_19, 0, 0);
@@ -11508,7 +11582,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_0 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_0, "heat_box_34_0");
         lv_obj_set_width(heat_box_34_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_0, 1, 0);
+        lv_obj_set_height(heat_box_34_0, 23);
         lv_obj_set_style_bg_color(heat_box_34_0, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_0, 0, 0);
         lv_obj_set_style_radius(heat_box_34_0, 0, 0);
@@ -11517,7 +11591,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_1 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_1, "heat_box_34_1");
         lv_obj_set_width(heat_box_34_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_1, 1, 0);
+        lv_obj_set_height(heat_box_34_1, 23);
         lv_obj_set_style_bg_color(heat_box_34_1, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_1, 0, 0);
         lv_obj_set_style_radius(heat_box_34_1, 0, 0);
@@ -11526,7 +11600,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_2 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_2, "heat_box_34_2");
         lv_obj_set_width(heat_box_34_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_2, 1, 0);
+        lv_obj_set_height(heat_box_34_2, 23);
         lv_obj_set_style_bg_color(heat_box_34_2, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_2, 0, 0);
         lv_obj_set_style_radius(heat_box_34_2, 0, 0);
@@ -11535,7 +11609,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_3 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_3, "heat_box_34_3");
         lv_obj_set_width(heat_box_34_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_3, 1, 0);
+        lv_obj_set_height(heat_box_34_3, 23);
         lv_obj_set_style_bg_color(heat_box_34_3, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_3, 0, 0);
         lv_obj_set_style_radius(heat_box_34_3, 0, 0);
@@ -11544,7 +11618,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_4 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_4, "heat_box_34_4");
         lv_obj_set_width(heat_box_34_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_4, 1, 0);
+        lv_obj_set_height(heat_box_34_4, 23);
         lv_obj_set_style_bg_color(heat_box_34_4, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_4, 0, 0);
         lv_obj_set_style_radius(heat_box_34_4, 0, 0);
@@ -11553,7 +11627,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_5 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_5, "heat_box_34_5");
         lv_obj_set_width(heat_box_34_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_5, 1, 0);
+        lv_obj_set_height(heat_box_34_5, 23);
         lv_obj_set_style_bg_color(heat_box_34_5, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_5, 0, 0);
         lv_obj_set_style_radius(heat_box_34_5, 0, 0);
@@ -11562,7 +11636,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_6 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_6, "heat_box_34_6");
         lv_obj_set_width(heat_box_34_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_6, 1, 0);
+        lv_obj_set_height(heat_box_34_6, 23);
         lv_obj_set_style_bg_color(heat_box_34_6, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_6, 0, 0);
         lv_obj_set_style_radius(heat_box_34_6, 0, 0);
@@ -11571,7 +11645,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_7 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_7, "heat_box_34_7");
         lv_obj_set_width(heat_box_34_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_7, 1, 0);
+        lv_obj_set_height(heat_box_34_7, 23);
         lv_obj_set_style_bg_color(heat_box_34_7, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_7, 0, 0);
         lv_obj_set_style_radius(heat_box_34_7, 0, 0);
@@ -11580,7 +11654,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_8 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_8, "heat_box_34_8");
         lv_obj_set_width(heat_box_34_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_8, 1, 0);
+        lv_obj_set_height(heat_box_34_8, 23);
         lv_obj_set_style_bg_color(heat_box_34_8, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_8, 0, 0);
         lv_obj_set_style_radius(heat_box_34_8, 0, 0);
@@ -11589,7 +11663,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_9 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_9, "heat_box_34_9");
         lv_obj_set_width(heat_box_34_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_9, 1, 0);
+        lv_obj_set_height(heat_box_34_9, 23);
         lv_obj_set_style_bg_color(heat_box_34_9, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_9, 0, 0);
         lv_obj_set_style_radius(heat_box_34_9, 0, 0);
@@ -11598,7 +11672,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_10 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_10, "heat_box_34_10");
         lv_obj_set_width(heat_box_34_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_10, 1, 0);
+        lv_obj_set_height(heat_box_34_10, 23);
         lv_obj_set_style_bg_color(heat_box_34_10, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_10, 0, 0);
         lv_obj_set_style_radius(heat_box_34_10, 0, 0);
@@ -11607,7 +11681,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_11 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_11, "heat_box_34_11");
         lv_obj_set_width(heat_box_34_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_11, 1, 0);
+        lv_obj_set_height(heat_box_34_11, 23);
         lv_obj_set_style_bg_color(heat_box_34_11, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_11, 0, 0);
         lv_obj_set_style_radius(heat_box_34_11, 0, 0);
@@ -11616,7 +11690,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_12 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_12, "heat_box_34_12");
         lv_obj_set_width(heat_box_34_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_12, 1, 0);
+        lv_obj_set_height(heat_box_34_12, 23);
         lv_obj_set_style_bg_color(heat_box_34_12, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_12, 0, 0);
         lv_obj_set_style_radius(heat_box_34_12, 0, 0);
@@ -11625,7 +11699,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_13 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_13, "heat_box_34_13");
         lv_obj_set_width(heat_box_34_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_13, 1, 0);
+        lv_obj_set_height(heat_box_34_13, 23);
         lv_obj_set_style_bg_color(heat_box_34_13, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_13, 0, 0);
         lv_obj_set_style_radius(heat_box_34_13, 0, 0);
@@ -11634,7 +11708,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_14 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_14, "heat_box_34_14");
         lv_obj_set_width(heat_box_34_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_14, 1, 0);
+        lv_obj_set_height(heat_box_34_14, 23);
         lv_obj_set_style_bg_color(heat_box_34_14, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_14, 0, 0);
         lv_obj_set_style_radius(heat_box_34_14, 0, 0);
@@ -11643,7 +11717,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_15 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_15, "heat_box_34_15");
         lv_obj_set_width(heat_box_34_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_15, 1, 0);
+        lv_obj_set_height(heat_box_34_15, 23);
         lv_obj_set_style_bg_color(heat_box_34_15, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_15, 0, 0);
         lv_obj_set_style_radius(heat_box_34_15, 0, 0);
@@ -11652,7 +11726,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_16 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_16, "heat_box_34_16");
         lv_obj_set_width(heat_box_34_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_16, 1, 0);
+        lv_obj_set_height(heat_box_34_16, 23);
         lv_obj_set_style_bg_color(heat_box_34_16, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_16, 0, 0);
         lv_obj_set_style_radius(heat_box_34_16, 0, 0);
@@ -11661,7 +11735,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_17 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_17, "heat_box_34_17");
         lv_obj_set_width(heat_box_34_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_17, 1, 0);
+        lv_obj_set_height(heat_box_34_17, 23);
         lv_obj_set_style_bg_color(heat_box_34_17, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_17, 0, 0);
         lv_obj_set_style_radius(heat_box_34_17, 0, 0);
@@ -11670,7 +11744,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_18 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_18, "heat_box_34_18");
         lv_obj_set_width(heat_box_34_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_18, 1, 0);
+        lv_obj_set_height(heat_box_34_18, 23);
         lv_obj_set_style_bg_color(heat_box_34_18, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_18, 0, 0);
         lv_obj_set_style_radius(heat_box_34_18, 0, 0);
@@ -11679,7 +11753,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_34_19 = lv_obj_create(heat_col_34);
         lv_obj_set_name(heat_box_34_19, "heat_box_34_19");
         lv_obj_set_width(heat_box_34_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_34_19, 1, 0);
+        lv_obj_set_height(heat_box_34_19, 23);
         lv_obj_set_style_bg_color(heat_box_34_19, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_34_19, 0, 0);
         lv_obj_set_style_radius(heat_box_34_19, 0, 0);
@@ -11701,7 +11775,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_0 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_0, "heat_box_35_0");
         lv_obj_set_width(heat_box_35_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_0, 1, 0);
+        lv_obj_set_height(heat_box_35_0, 23);
         lv_obj_set_style_bg_color(heat_box_35_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_0, 0, 0);
         lv_obj_set_style_radius(heat_box_35_0, 0, 0);
@@ -11710,7 +11784,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_1 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_1, "heat_box_35_1");
         lv_obj_set_width(heat_box_35_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_1, 1, 0);
+        lv_obj_set_height(heat_box_35_1, 23);
         lv_obj_set_style_bg_color(heat_box_35_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_1, 0, 0);
         lv_obj_set_style_radius(heat_box_35_1, 0, 0);
@@ -11719,7 +11793,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_2 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_2, "heat_box_35_2");
         lv_obj_set_width(heat_box_35_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_2, 1, 0);
+        lv_obj_set_height(heat_box_35_2, 23);
         lv_obj_set_style_bg_color(heat_box_35_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_2, 0, 0);
         lv_obj_set_style_radius(heat_box_35_2, 0, 0);
@@ -11728,7 +11802,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_3 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_3, "heat_box_35_3");
         lv_obj_set_width(heat_box_35_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_3, 1, 0);
+        lv_obj_set_height(heat_box_35_3, 23);
         lv_obj_set_style_bg_color(heat_box_35_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_3, 0, 0);
         lv_obj_set_style_radius(heat_box_35_3, 0, 0);
@@ -11737,7 +11811,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_4 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_4, "heat_box_35_4");
         lv_obj_set_width(heat_box_35_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_4, 1, 0);
+        lv_obj_set_height(heat_box_35_4, 23);
         lv_obj_set_style_bg_color(heat_box_35_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_4, 0, 0);
         lv_obj_set_style_radius(heat_box_35_4, 0, 0);
@@ -11746,7 +11820,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_5 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_5, "heat_box_35_5");
         lv_obj_set_width(heat_box_35_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_5, 1, 0);
+        lv_obj_set_height(heat_box_35_5, 23);
         lv_obj_set_style_bg_color(heat_box_35_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_5, 0, 0);
         lv_obj_set_style_radius(heat_box_35_5, 0, 0);
@@ -11755,7 +11829,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_6 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_6, "heat_box_35_6");
         lv_obj_set_width(heat_box_35_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_6, 1, 0);
+        lv_obj_set_height(heat_box_35_6, 23);
         lv_obj_set_style_bg_color(heat_box_35_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_6, 0, 0);
         lv_obj_set_style_radius(heat_box_35_6, 0, 0);
@@ -11764,7 +11838,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_7 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_7, "heat_box_35_7");
         lv_obj_set_width(heat_box_35_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_7, 1, 0);
+        lv_obj_set_height(heat_box_35_7, 23);
         lv_obj_set_style_bg_color(heat_box_35_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_7, 0, 0);
         lv_obj_set_style_radius(heat_box_35_7, 0, 0);
@@ -11773,7 +11847,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_8 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_8, "heat_box_35_8");
         lv_obj_set_width(heat_box_35_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_8, 1, 0);
+        lv_obj_set_height(heat_box_35_8, 23);
         lv_obj_set_style_bg_color(heat_box_35_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_8, 0, 0);
         lv_obj_set_style_radius(heat_box_35_8, 0, 0);
@@ -11782,7 +11856,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_9 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_9, "heat_box_35_9");
         lv_obj_set_width(heat_box_35_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_9, 1, 0);
+        lv_obj_set_height(heat_box_35_9, 23);
         lv_obj_set_style_bg_color(heat_box_35_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_9, 0, 0);
         lv_obj_set_style_radius(heat_box_35_9, 0, 0);
@@ -11791,7 +11865,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_10 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_10, "heat_box_35_10");
         lv_obj_set_width(heat_box_35_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_10, 1, 0);
+        lv_obj_set_height(heat_box_35_10, 23);
         lv_obj_set_style_bg_color(heat_box_35_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_10, 0, 0);
         lv_obj_set_style_radius(heat_box_35_10, 0, 0);
@@ -11800,7 +11874,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_11 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_11, "heat_box_35_11");
         lv_obj_set_width(heat_box_35_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_11, 1, 0);
+        lv_obj_set_height(heat_box_35_11, 23);
         lv_obj_set_style_bg_color(heat_box_35_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_11, 0, 0);
         lv_obj_set_style_radius(heat_box_35_11, 0, 0);
@@ -11809,7 +11883,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_12 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_12, "heat_box_35_12");
         lv_obj_set_width(heat_box_35_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_12, 1, 0);
+        lv_obj_set_height(heat_box_35_12, 23);
         lv_obj_set_style_bg_color(heat_box_35_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_12, 0, 0);
         lv_obj_set_style_radius(heat_box_35_12, 0, 0);
@@ -11818,7 +11892,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_13 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_13, "heat_box_35_13");
         lv_obj_set_width(heat_box_35_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_13, 1, 0);
+        lv_obj_set_height(heat_box_35_13, 23);
         lv_obj_set_style_bg_color(heat_box_35_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_13, 0, 0);
         lv_obj_set_style_radius(heat_box_35_13, 0, 0);
@@ -11827,7 +11901,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_14 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_14, "heat_box_35_14");
         lv_obj_set_width(heat_box_35_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_14, 1, 0);
+        lv_obj_set_height(heat_box_35_14, 23);
         lv_obj_set_style_bg_color(heat_box_35_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_14, 0, 0);
         lv_obj_set_style_radius(heat_box_35_14, 0, 0);
@@ -11836,7 +11910,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_15 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_15, "heat_box_35_15");
         lv_obj_set_width(heat_box_35_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_15, 1, 0);
+        lv_obj_set_height(heat_box_35_15, 23);
         lv_obj_set_style_bg_color(heat_box_35_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_15, 0, 0);
         lv_obj_set_style_radius(heat_box_35_15, 0, 0);
@@ -11845,7 +11919,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_16 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_16, "heat_box_35_16");
         lv_obj_set_width(heat_box_35_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_16, 1, 0);
+        lv_obj_set_height(heat_box_35_16, 23);
         lv_obj_set_style_bg_color(heat_box_35_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_16, 0, 0);
         lv_obj_set_style_radius(heat_box_35_16, 0, 0);
@@ -11854,7 +11928,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_17 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_17, "heat_box_35_17");
         lv_obj_set_width(heat_box_35_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_17, 1, 0);
+        lv_obj_set_height(heat_box_35_17, 23);
         lv_obj_set_style_bg_color(heat_box_35_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_17, 0, 0);
         lv_obj_set_style_radius(heat_box_35_17, 0, 0);
@@ -11863,7 +11937,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_18 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_18, "heat_box_35_18");
         lv_obj_set_width(heat_box_35_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_18, 1, 0);
+        lv_obj_set_height(heat_box_35_18, 23);
         lv_obj_set_style_bg_color(heat_box_35_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_18, 0, 0);
         lv_obj_set_style_radius(heat_box_35_18, 0, 0);
@@ -11872,7 +11946,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_35_19 = lv_obj_create(heat_col_35);
         lv_obj_set_name(heat_box_35_19, "heat_box_35_19");
         lv_obj_set_width(heat_box_35_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_35_19, 1, 0);
+        lv_obj_set_height(heat_box_35_19, 23);
         lv_obj_set_style_bg_color(heat_box_35_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_35_19, 0, 0);
         lv_obj_set_style_radius(heat_box_35_19, 0, 0);
@@ -11894,7 +11968,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_0 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_0, "heat_box_36_0");
         lv_obj_set_width(heat_box_36_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_0, 1, 0);
+        lv_obj_set_height(heat_box_36_0, 23);
         lv_obj_set_style_bg_color(heat_box_36_0, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_0, 0, 0);
         lv_obj_set_style_radius(heat_box_36_0, 0, 0);
@@ -11903,7 +11977,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_1 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_1, "heat_box_36_1");
         lv_obj_set_width(heat_box_36_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_1, 1, 0);
+        lv_obj_set_height(heat_box_36_1, 23);
         lv_obj_set_style_bg_color(heat_box_36_1, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_1, 0, 0);
         lv_obj_set_style_radius(heat_box_36_1, 0, 0);
@@ -11912,7 +11986,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_2 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_2, "heat_box_36_2");
         lv_obj_set_width(heat_box_36_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_2, 1, 0);
+        lv_obj_set_height(heat_box_36_2, 23);
         lv_obj_set_style_bg_color(heat_box_36_2, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_2, 0, 0);
         lv_obj_set_style_radius(heat_box_36_2, 0, 0);
@@ -11921,7 +11995,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_3 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_3, "heat_box_36_3");
         lv_obj_set_width(heat_box_36_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_3, 1, 0);
+        lv_obj_set_height(heat_box_36_3, 23);
         lv_obj_set_style_bg_color(heat_box_36_3, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_3, 0, 0);
         lv_obj_set_style_radius(heat_box_36_3, 0, 0);
@@ -11930,7 +12004,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_4 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_4, "heat_box_36_4");
         lv_obj_set_width(heat_box_36_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_4, 1, 0);
+        lv_obj_set_height(heat_box_36_4, 23);
         lv_obj_set_style_bg_color(heat_box_36_4, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_4, 0, 0);
         lv_obj_set_style_radius(heat_box_36_4, 0, 0);
@@ -11939,7 +12013,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_5 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_5, "heat_box_36_5");
         lv_obj_set_width(heat_box_36_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_5, 1, 0);
+        lv_obj_set_height(heat_box_36_5, 23);
         lv_obj_set_style_bg_color(heat_box_36_5, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_5, 0, 0);
         lv_obj_set_style_radius(heat_box_36_5, 0, 0);
@@ -11948,7 +12022,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_6 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_6, "heat_box_36_6");
         lv_obj_set_width(heat_box_36_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_6, 1, 0);
+        lv_obj_set_height(heat_box_36_6, 23);
         lv_obj_set_style_bg_color(heat_box_36_6, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_6, 0, 0);
         lv_obj_set_style_radius(heat_box_36_6, 0, 0);
@@ -11957,7 +12031,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_7 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_7, "heat_box_36_7");
         lv_obj_set_width(heat_box_36_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_7, 1, 0);
+        lv_obj_set_height(heat_box_36_7, 23);
         lv_obj_set_style_bg_color(heat_box_36_7, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_7, 0, 0);
         lv_obj_set_style_radius(heat_box_36_7, 0, 0);
@@ -11966,7 +12040,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_8 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_8, "heat_box_36_8");
         lv_obj_set_width(heat_box_36_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_8, 1, 0);
+        lv_obj_set_height(heat_box_36_8, 23);
         lv_obj_set_style_bg_color(heat_box_36_8, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_8, 0, 0);
         lv_obj_set_style_radius(heat_box_36_8, 0, 0);
@@ -11975,7 +12049,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_9 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_9, "heat_box_36_9");
         lv_obj_set_width(heat_box_36_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_9, 1, 0);
+        lv_obj_set_height(heat_box_36_9, 23);
         lv_obj_set_style_bg_color(heat_box_36_9, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_9, 0, 0);
         lv_obj_set_style_radius(heat_box_36_9, 0, 0);
@@ -11984,7 +12058,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_10 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_10, "heat_box_36_10");
         lv_obj_set_width(heat_box_36_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_10, 1, 0);
+        lv_obj_set_height(heat_box_36_10, 23);
         lv_obj_set_style_bg_color(heat_box_36_10, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_10, 0, 0);
         lv_obj_set_style_radius(heat_box_36_10, 0, 0);
@@ -11993,7 +12067,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_11 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_11, "heat_box_36_11");
         lv_obj_set_width(heat_box_36_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_11, 1, 0);
+        lv_obj_set_height(heat_box_36_11, 23);
         lv_obj_set_style_bg_color(heat_box_36_11, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_11, 0, 0);
         lv_obj_set_style_radius(heat_box_36_11, 0, 0);
@@ -12002,7 +12076,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_12 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_12, "heat_box_36_12");
         lv_obj_set_width(heat_box_36_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_12, 1, 0);
+        lv_obj_set_height(heat_box_36_12, 23);
         lv_obj_set_style_bg_color(heat_box_36_12, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_12, 0, 0);
         lv_obj_set_style_radius(heat_box_36_12, 0, 0);
@@ -12011,7 +12085,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_13 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_13, "heat_box_36_13");
         lv_obj_set_width(heat_box_36_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_13, 1, 0);
+        lv_obj_set_height(heat_box_36_13, 23);
         lv_obj_set_style_bg_color(heat_box_36_13, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_13, 0, 0);
         lv_obj_set_style_radius(heat_box_36_13, 0, 0);
@@ -12020,7 +12094,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_14 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_14, "heat_box_36_14");
         lv_obj_set_width(heat_box_36_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_14, 1, 0);
+        lv_obj_set_height(heat_box_36_14, 23);
         lv_obj_set_style_bg_color(heat_box_36_14, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_14, 0, 0);
         lv_obj_set_style_radius(heat_box_36_14, 0, 0);
@@ -12029,7 +12103,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_15 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_15, "heat_box_36_15");
         lv_obj_set_width(heat_box_36_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_15, 1, 0);
+        lv_obj_set_height(heat_box_36_15, 23);
         lv_obj_set_style_bg_color(heat_box_36_15, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_15, 0, 0);
         lv_obj_set_style_radius(heat_box_36_15, 0, 0);
@@ -12038,7 +12112,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_16 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_16, "heat_box_36_16");
         lv_obj_set_width(heat_box_36_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_16, 1, 0);
+        lv_obj_set_height(heat_box_36_16, 23);
         lv_obj_set_style_bg_color(heat_box_36_16, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_16, 0, 0);
         lv_obj_set_style_radius(heat_box_36_16, 0, 0);
@@ -12047,7 +12121,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_17 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_17, "heat_box_36_17");
         lv_obj_set_width(heat_box_36_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_17, 1, 0);
+        lv_obj_set_height(heat_box_36_17, 23);
         lv_obj_set_style_bg_color(heat_box_36_17, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_17, 0, 0);
         lv_obj_set_style_radius(heat_box_36_17, 0, 0);
@@ -12056,7 +12130,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_18 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_18, "heat_box_36_18");
         lv_obj_set_width(heat_box_36_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_18, 1, 0);
+        lv_obj_set_height(heat_box_36_18, 23);
         lv_obj_set_style_bg_color(heat_box_36_18, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_18, 0, 0);
         lv_obj_set_style_radius(heat_box_36_18, 0, 0);
@@ -12065,7 +12139,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_36_19 = lv_obj_create(heat_col_36);
         lv_obj_set_name(heat_box_36_19, "heat_box_36_19");
         lv_obj_set_width(heat_box_36_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_36_19, 1, 0);
+        lv_obj_set_height(heat_box_36_19, 23);
         lv_obj_set_style_bg_color(heat_box_36_19, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_36_19, 0, 0);
         lv_obj_set_style_radius(heat_box_36_19, 0, 0);
@@ -12087,7 +12161,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_0 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_0, "heat_box_37_0");
         lv_obj_set_width(heat_box_37_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_0, 1, 0);
+        lv_obj_set_height(heat_box_37_0, 23);
         lv_obj_set_style_bg_color(heat_box_37_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_0, 0, 0);
         lv_obj_set_style_radius(heat_box_37_0, 0, 0);
@@ -12096,7 +12170,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_1 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_1, "heat_box_37_1");
         lv_obj_set_width(heat_box_37_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_1, 1, 0);
+        lv_obj_set_height(heat_box_37_1, 23);
         lv_obj_set_style_bg_color(heat_box_37_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_1, 0, 0);
         lv_obj_set_style_radius(heat_box_37_1, 0, 0);
@@ -12105,7 +12179,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_2 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_2, "heat_box_37_2");
         lv_obj_set_width(heat_box_37_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_2, 1, 0);
+        lv_obj_set_height(heat_box_37_2, 23);
         lv_obj_set_style_bg_color(heat_box_37_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_2, 0, 0);
         lv_obj_set_style_radius(heat_box_37_2, 0, 0);
@@ -12114,7 +12188,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_3 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_3, "heat_box_37_3");
         lv_obj_set_width(heat_box_37_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_3, 1, 0);
+        lv_obj_set_height(heat_box_37_3, 23);
         lv_obj_set_style_bg_color(heat_box_37_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_3, 0, 0);
         lv_obj_set_style_radius(heat_box_37_3, 0, 0);
@@ -12123,7 +12197,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_4 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_4, "heat_box_37_4");
         lv_obj_set_width(heat_box_37_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_4, 1, 0);
+        lv_obj_set_height(heat_box_37_4, 23);
         lv_obj_set_style_bg_color(heat_box_37_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_4, 0, 0);
         lv_obj_set_style_radius(heat_box_37_4, 0, 0);
@@ -12132,7 +12206,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_5 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_5, "heat_box_37_5");
         lv_obj_set_width(heat_box_37_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_5, 1, 0);
+        lv_obj_set_height(heat_box_37_5, 23);
         lv_obj_set_style_bg_color(heat_box_37_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_5, 0, 0);
         lv_obj_set_style_radius(heat_box_37_5, 0, 0);
@@ -12141,7 +12215,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_6 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_6, "heat_box_37_6");
         lv_obj_set_width(heat_box_37_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_6, 1, 0);
+        lv_obj_set_height(heat_box_37_6, 23);
         lv_obj_set_style_bg_color(heat_box_37_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_6, 0, 0);
         lv_obj_set_style_radius(heat_box_37_6, 0, 0);
@@ -12150,7 +12224,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_7 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_7, "heat_box_37_7");
         lv_obj_set_width(heat_box_37_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_7, 1, 0);
+        lv_obj_set_height(heat_box_37_7, 23);
         lv_obj_set_style_bg_color(heat_box_37_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_7, 0, 0);
         lv_obj_set_style_radius(heat_box_37_7, 0, 0);
@@ -12159,7 +12233,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_8 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_8, "heat_box_37_8");
         lv_obj_set_width(heat_box_37_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_8, 1, 0);
+        lv_obj_set_height(heat_box_37_8, 23);
         lv_obj_set_style_bg_color(heat_box_37_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_8, 0, 0);
         lv_obj_set_style_radius(heat_box_37_8, 0, 0);
@@ -12168,7 +12242,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_9 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_9, "heat_box_37_9");
         lv_obj_set_width(heat_box_37_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_9, 1, 0);
+        lv_obj_set_height(heat_box_37_9, 23);
         lv_obj_set_style_bg_color(heat_box_37_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_9, 0, 0);
         lv_obj_set_style_radius(heat_box_37_9, 0, 0);
@@ -12177,7 +12251,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_10 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_10, "heat_box_37_10");
         lv_obj_set_width(heat_box_37_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_10, 1, 0);
+        lv_obj_set_height(heat_box_37_10, 23);
         lv_obj_set_style_bg_color(heat_box_37_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_10, 0, 0);
         lv_obj_set_style_radius(heat_box_37_10, 0, 0);
@@ -12186,7 +12260,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_11 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_11, "heat_box_37_11");
         lv_obj_set_width(heat_box_37_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_11, 1, 0);
+        lv_obj_set_height(heat_box_37_11, 23);
         lv_obj_set_style_bg_color(heat_box_37_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_11, 0, 0);
         lv_obj_set_style_radius(heat_box_37_11, 0, 0);
@@ -12195,7 +12269,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_12 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_12, "heat_box_37_12");
         lv_obj_set_width(heat_box_37_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_12, 1, 0);
+        lv_obj_set_height(heat_box_37_12, 23);
         lv_obj_set_style_bg_color(heat_box_37_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_12, 0, 0);
         lv_obj_set_style_radius(heat_box_37_12, 0, 0);
@@ -12204,7 +12278,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_13 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_13, "heat_box_37_13");
         lv_obj_set_width(heat_box_37_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_13, 1, 0);
+        lv_obj_set_height(heat_box_37_13, 23);
         lv_obj_set_style_bg_color(heat_box_37_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_13, 0, 0);
         lv_obj_set_style_radius(heat_box_37_13, 0, 0);
@@ -12213,7 +12287,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_14 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_14, "heat_box_37_14");
         lv_obj_set_width(heat_box_37_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_14, 1, 0);
+        lv_obj_set_height(heat_box_37_14, 23);
         lv_obj_set_style_bg_color(heat_box_37_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_14, 0, 0);
         lv_obj_set_style_radius(heat_box_37_14, 0, 0);
@@ -12222,7 +12296,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_15 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_15, "heat_box_37_15");
         lv_obj_set_width(heat_box_37_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_15, 1, 0);
+        lv_obj_set_height(heat_box_37_15, 23);
         lv_obj_set_style_bg_color(heat_box_37_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_15, 0, 0);
         lv_obj_set_style_radius(heat_box_37_15, 0, 0);
@@ -12231,7 +12305,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_16 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_16, "heat_box_37_16");
         lv_obj_set_width(heat_box_37_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_16, 1, 0);
+        lv_obj_set_height(heat_box_37_16, 23);
         lv_obj_set_style_bg_color(heat_box_37_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_16, 0, 0);
         lv_obj_set_style_radius(heat_box_37_16, 0, 0);
@@ -12240,7 +12314,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_17 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_17, "heat_box_37_17");
         lv_obj_set_width(heat_box_37_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_17, 1, 0);
+        lv_obj_set_height(heat_box_37_17, 23);
         lv_obj_set_style_bg_color(heat_box_37_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_17, 0, 0);
         lv_obj_set_style_radius(heat_box_37_17, 0, 0);
@@ -12249,7 +12323,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_18 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_18, "heat_box_37_18");
         lv_obj_set_width(heat_box_37_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_18, 1, 0);
+        lv_obj_set_height(heat_box_37_18, 23);
         lv_obj_set_style_bg_color(heat_box_37_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_18, 0, 0);
         lv_obj_set_style_radius(heat_box_37_18, 0, 0);
@@ -12258,7 +12332,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_37_19 = lv_obj_create(heat_col_37);
         lv_obj_set_name(heat_box_37_19, "heat_box_37_19");
         lv_obj_set_width(heat_box_37_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_37_19, 1, 0);
+        lv_obj_set_height(heat_box_37_19, 23);
         lv_obj_set_style_bg_color(heat_box_37_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_37_19, 0, 0);
         lv_obj_set_style_radius(heat_box_37_19, 0, 0);
@@ -12280,7 +12354,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_0 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_0, "heat_box_38_0");
         lv_obj_set_width(heat_box_38_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_0, 1, 0);
+        lv_obj_set_height(heat_box_38_0, 23);
         lv_obj_set_style_bg_color(heat_box_38_0, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_0, 0, 0);
         lv_obj_set_style_radius(heat_box_38_0, 0, 0);
@@ -12289,7 +12363,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_1 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_1, "heat_box_38_1");
         lv_obj_set_width(heat_box_38_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_1, 1, 0);
+        lv_obj_set_height(heat_box_38_1, 23);
         lv_obj_set_style_bg_color(heat_box_38_1, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_1, 0, 0);
         lv_obj_set_style_radius(heat_box_38_1, 0, 0);
@@ -12298,7 +12372,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_2 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_2, "heat_box_38_2");
         lv_obj_set_width(heat_box_38_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_2, 1, 0);
+        lv_obj_set_height(heat_box_38_2, 23);
         lv_obj_set_style_bg_color(heat_box_38_2, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_2, 0, 0);
         lv_obj_set_style_radius(heat_box_38_2, 0, 0);
@@ -12307,7 +12381,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_3 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_3, "heat_box_38_3");
         lv_obj_set_width(heat_box_38_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_3, 1, 0);
+        lv_obj_set_height(heat_box_38_3, 23);
         lv_obj_set_style_bg_color(heat_box_38_3, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_3, 0, 0);
         lv_obj_set_style_radius(heat_box_38_3, 0, 0);
@@ -12316,7 +12390,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_4 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_4, "heat_box_38_4");
         lv_obj_set_width(heat_box_38_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_4, 1, 0);
+        lv_obj_set_height(heat_box_38_4, 23);
         lv_obj_set_style_bg_color(heat_box_38_4, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_4, 0, 0);
         lv_obj_set_style_radius(heat_box_38_4, 0, 0);
@@ -12325,7 +12399,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_5 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_5, "heat_box_38_5");
         lv_obj_set_width(heat_box_38_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_5, 1, 0);
+        lv_obj_set_height(heat_box_38_5, 23);
         lv_obj_set_style_bg_color(heat_box_38_5, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_5, 0, 0);
         lv_obj_set_style_radius(heat_box_38_5, 0, 0);
@@ -12334,7 +12408,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_6 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_6, "heat_box_38_6");
         lv_obj_set_width(heat_box_38_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_6, 1, 0);
+        lv_obj_set_height(heat_box_38_6, 23);
         lv_obj_set_style_bg_color(heat_box_38_6, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_6, 0, 0);
         lv_obj_set_style_radius(heat_box_38_6, 0, 0);
@@ -12343,7 +12417,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_7 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_7, "heat_box_38_7");
         lv_obj_set_width(heat_box_38_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_7, 1, 0);
+        lv_obj_set_height(heat_box_38_7, 23);
         lv_obj_set_style_bg_color(heat_box_38_7, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_7, 0, 0);
         lv_obj_set_style_radius(heat_box_38_7, 0, 0);
@@ -12352,7 +12426,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_8 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_8, "heat_box_38_8");
         lv_obj_set_width(heat_box_38_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_8, 1, 0);
+        lv_obj_set_height(heat_box_38_8, 23);
         lv_obj_set_style_bg_color(heat_box_38_8, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_8, 0, 0);
         lv_obj_set_style_radius(heat_box_38_8, 0, 0);
@@ -12361,7 +12435,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_9 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_9, "heat_box_38_9");
         lv_obj_set_width(heat_box_38_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_9, 1, 0);
+        lv_obj_set_height(heat_box_38_9, 23);
         lv_obj_set_style_bg_color(heat_box_38_9, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_9, 0, 0);
         lv_obj_set_style_radius(heat_box_38_9, 0, 0);
@@ -12370,7 +12444,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_10 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_10, "heat_box_38_10");
         lv_obj_set_width(heat_box_38_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_10, 1, 0);
+        lv_obj_set_height(heat_box_38_10, 23);
         lv_obj_set_style_bg_color(heat_box_38_10, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_10, 0, 0);
         lv_obj_set_style_radius(heat_box_38_10, 0, 0);
@@ -12379,7 +12453,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_11 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_11, "heat_box_38_11");
         lv_obj_set_width(heat_box_38_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_11, 1, 0);
+        lv_obj_set_height(heat_box_38_11, 23);
         lv_obj_set_style_bg_color(heat_box_38_11, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_11, 0, 0);
         lv_obj_set_style_radius(heat_box_38_11, 0, 0);
@@ -12388,7 +12462,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_12 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_12, "heat_box_38_12");
         lv_obj_set_width(heat_box_38_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_12, 1, 0);
+        lv_obj_set_height(heat_box_38_12, 23);
         lv_obj_set_style_bg_color(heat_box_38_12, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_12, 0, 0);
         lv_obj_set_style_radius(heat_box_38_12, 0, 0);
@@ -12397,7 +12471,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_13 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_13, "heat_box_38_13");
         lv_obj_set_width(heat_box_38_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_13, 1, 0);
+        lv_obj_set_height(heat_box_38_13, 23);
         lv_obj_set_style_bg_color(heat_box_38_13, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_13, 0, 0);
         lv_obj_set_style_radius(heat_box_38_13, 0, 0);
@@ -12406,7 +12480,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_14 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_14, "heat_box_38_14");
         lv_obj_set_width(heat_box_38_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_14, 1, 0);
+        lv_obj_set_height(heat_box_38_14, 23);
         lv_obj_set_style_bg_color(heat_box_38_14, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_14, 0, 0);
         lv_obj_set_style_radius(heat_box_38_14, 0, 0);
@@ -12415,7 +12489,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_15 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_15, "heat_box_38_15");
         lv_obj_set_width(heat_box_38_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_15, 1, 0);
+        lv_obj_set_height(heat_box_38_15, 23);
         lv_obj_set_style_bg_color(heat_box_38_15, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_15, 0, 0);
         lv_obj_set_style_radius(heat_box_38_15, 0, 0);
@@ -12424,7 +12498,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_16 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_16, "heat_box_38_16");
         lv_obj_set_width(heat_box_38_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_16, 1, 0);
+        lv_obj_set_height(heat_box_38_16, 23);
         lv_obj_set_style_bg_color(heat_box_38_16, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_16, 0, 0);
         lv_obj_set_style_radius(heat_box_38_16, 0, 0);
@@ -12433,7 +12507,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_17 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_17, "heat_box_38_17");
         lv_obj_set_width(heat_box_38_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_17, 1, 0);
+        lv_obj_set_height(heat_box_38_17, 23);
         lv_obj_set_style_bg_color(heat_box_38_17, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_17, 0, 0);
         lv_obj_set_style_radius(heat_box_38_17, 0, 0);
@@ -12442,7 +12516,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_18 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_18, "heat_box_38_18");
         lv_obj_set_width(heat_box_38_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_18, 1, 0);
+        lv_obj_set_height(heat_box_38_18, 23);
         lv_obj_set_style_bg_color(heat_box_38_18, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_18, 0, 0);
         lv_obj_set_style_radius(heat_box_38_18, 0, 0);
@@ -12451,7 +12525,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_38_19 = lv_obj_create(heat_col_38);
         lv_obj_set_name(heat_box_38_19, "heat_box_38_19");
         lv_obj_set_width(heat_box_38_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_38_19, 1, 0);
+        lv_obj_set_height(heat_box_38_19, 23);
         lv_obj_set_style_bg_color(heat_box_38_19, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_38_19, 0, 0);
         lv_obj_set_style_radius(heat_box_38_19, 0, 0);
@@ -12473,7 +12547,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_0 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_0, "heat_box_39_0");
         lv_obj_set_width(heat_box_39_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_0, 1, 0);
+        lv_obj_set_height(heat_box_39_0, 23);
         lv_obj_set_style_bg_color(heat_box_39_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_0, 0, 0);
         lv_obj_set_style_radius(heat_box_39_0, 0, 0);
@@ -12482,7 +12556,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_1 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_1, "heat_box_39_1");
         lv_obj_set_width(heat_box_39_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_1, 1, 0);
+        lv_obj_set_height(heat_box_39_1, 23);
         lv_obj_set_style_bg_color(heat_box_39_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_1, 0, 0);
         lv_obj_set_style_radius(heat_box_39_1, 0, 0);
@@ -12491,7 +12565,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_2 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_2, "heat_box_39_2");
         lv_obj_set_width(heat_box_39_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_2, 1, 0);
+        lv_obj_set_height(heat_box_39_2, 23);
         lv_obj_set_style_bg_color(heat_box_39_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_2, 0, 0);
         lv_obj_set_style_radius(heat_box_39_2, 0, 0);
@@ -12500,7 +12574,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_3 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_3, "heat_box_39_3");
         lv_obj_set_width(heat_box_39_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_3, 1, 0);
+        lv_obj_set_height(heat_box_39_3, 23);
         lv_obj_set_style_bg_color(heat_box_39_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_3, 0, 0);
         lv_obj_set_style_radius(heat_box_39_3, 0, 0);
@@ -12509,7 +12583,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_4 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_4, "heat_box_39_4");
         lv_obj_set_width(heat_box_39_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_4, 1, 0);
+        lv_obj_set_height(heat_box_39_4, 23);
         lv_obj_set_style_bg_color(heat_box_39_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_4, 0, 0);
         lv_obj_set_style_radius(heat_box_39_4, 0, 0);
@@ -12518,7 +12592,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_5 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_5, "heat_box_39_5");
         lv_obj_set_width(heat_box_39_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_5, 1, 0);
+        lv_obj_set_height(heat_box_39_5, 23);
         lv_obj_set_style_bg_color(heat_box_39_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_5, 0, 0);
         lv_obj_set_style_radius(heat_box_39_5, 0, 0);
@@ -12527,7 +12601,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_6 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_6, "heat_box_39_6");
         lv_obj_set_width(heat_box_39_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_6, 1, 0);
+        lv_obj_set_height(heat_box_39_6, 23);
         lv_obj_set_style_bg_color(heat_box_39_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_6, 0, 0);
         lv_obj_set_style_radius(heat_box_39_6, 0, 0);
@@ -12536,7 +12610,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_7 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_7, "heat_box_39_7");
         lv_obj_set_width(heat_box_39_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_7, 1, 0);
+        lv_obj_set_height(heat_box_39_7, 23);
         lv_obj_set_style_bg_color(heat_box_39_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_7, 0, 0);
         lv_obj_set_style_radius(heat_box_39_7, 0, 0);
@@ -12545,7 +12619,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_8 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_8, "heat_box_39_8");
         lv_obj_set_width(heat_box_39_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_8, 1, 0);
+        lv_obj_set_height(heat_box_39_8, 23);
         lv_obj_set_style_bg_color(heat_box_39_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_8, 0, 0);
         lv_obj_set_style_radius(heat_box_39_8, 0, 0);
@@ -12554,7 +12628,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_9 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_9, "heat_box_39_9");
         lv_obj_set_width(heat_box_39_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_9, 1, 0);
+        lv_obj_set_height(heat_box_39_9, 23);
         lv_obj_set_style_bg_color(heat_box_39_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_9, 0, 0);
         lv_obj_set_style_radius(heat_box_39_9, 0, 0);
@@ -12563,7 +12637,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_10 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_10, "heat_box_39_10");
         lv_obj_set_width(heat_box_39_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_10, 1, 0);
+        lv_obj_set_height(heat_box_39_10, 23);
         lv_obj_set_style_bg_color(heat_box_39_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_10, 0, 0);
         lv_obj_set_style_radius(heat_box_39_10, 0, 0);
@@ -12572,7 +12646,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_11 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_11, "heat_box_39_11");
         lv_obj_set_width(heat_box_39_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_11, 1, 0);
+        lv_obj_set_height(heat_box_39_11, 23);
         lv_obj_set_style_bg_color(heat_box_39_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_11, 0, 0);
         lv_obj_set_style_radius(heat_box_39_11, 0, 0);
@@ -12581,7 +12655,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_12 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_12, "heat_box_39_12");
         lv_obj_set_width(heat_box_39_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_12, 1, 0);
+        lv_obj_set_height(heat_box_39_12, 23);
         lv_obj_set_style_bg_color(heat_box_39_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_12, 0, 0);
         lv_obj_set_style_radius(heat_box_39_12, 0, 0);
@@ -12590,7 +12664,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_13 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_13, "heat_box_39_13");
         lv_obj_set_width(heat_box_39_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_13, 1, 0);
+        lv_obj_set_height(heat_box_39_13, 23);
         lv_obj_set_style_bg_color(heat_box_39_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_13, 0, 0);
         lv_obj_set_style_radius(heat_box_39_13, 0, 0);
@@ -12599,7 +12673,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_14 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_14, "heat_box_39_14");
         lv_obj_set_width(heat_box_39_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_14, 1, 0);
+        lv_obj_set_height(heat_box_39_14, 23);
         lv_obj_set_style_bg_color(heat_box_39_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_14, 0, 0);
         lv_obj_set_style_radius(heat_box_39_14, 0, 0);
@@ -12608,7 +12682,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_15 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_15, "heat_box_39_15");
         lv_obj_set_width(heat_box_39_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_15, 1, 0);
+        lv_obj_set_height(heat_box_39_15, 23);
         lv_obj_set_style_bg_color(heat_box_39_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_15, 0, 0);
         lv_obj_set_style_radius(heat_box_39_15, 0, 0);
@@ -12617,7 +12691,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_16 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_16, "heat_box_39_16");
         lv_obj_set_width(heat_box_39_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_16, 1, 0);
+        lv_obj_set_height(heat_box_39_16, 23);
         lv_obj_set_style_bg_color(heat_box_39_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_16, 0, 0);
         lv_obj_set_style_radius(heat_box_39_16, 0, 0);
@@ -12626,7 +12700,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_17 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_17, "heat_box_39_17");
         lv_obj_set_width(heat_box_39_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_17, 1, 0);
+        lv_obj_set_height(heat_box_39_17, 23);
         lv_obj_set_style_bg_color(heat_box_39_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_17, 0, 0);
         lv_obj_set_style_radius(heat_box_39_17, 0, 0);
@@ -12635,7 +12709,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_18 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_18, "heat_box_39_18");
         lv_obj_set_width(heat_box_39_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_18, 1, 0);
+        lv_obj_set_height(heat_box_39_18, 23);
         lv_obj_set_style_bg_color(heat_box_39_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_18, 0, 0);
         lv_obj_set_style_radius(heat_box_39_18, 0, 0);
@@ -12644,7 +12718,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_39_19 = lv_obj_create(heat_col_39);
         lv_obj_set_name(heat_box_39_19, "heat_box_39_19");
         lv_obj_set_width(heat_box_39_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_39_19, 1, 0);
+        lv_obj_set_height(heat_box_39_19, 23);
         lv_obj_set_style_bg_color(heat_box_39_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_39_19, 0, 0);
         lv_obj_set_style_radius(heat_box_39_19, 0, 0);
@@ -12666,7 +12740,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_0 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_0, "heat_box_40_0");
         lv_obj_set_width(heat_box_40_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_0, 1, 0);
+        lv_obj_set_height(heat_box_40_0, 23);
         lv_obj_set_style_bg_color(heat_box_40_0, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_0, 0, 0);
         lv_obj_set_style_radius(heat_box_40_0, 0, 0);
@@ -12675,7 +12749,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_1 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_1, "heat_box_40_1");
         lv_obj_set_width(heat_box_40_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_1, 1, 0);
+        lv_obj_set_height(heat_box_40_1, 23);
         lv_obj_set_style_bg_color(heat_box_40_1, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_1, 0, 0);
         lv_obj_set_style_radius(heat_box_40_1, 0, 0);
@@ -12684,7 +12758,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_2 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_2, "heat_box_40_2");
         lv_obj_set_width(heat_box_40_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_2, 1, 0);
+        lv_obj_set_height(heat_box_40_2, 23);
         lv_obj_set_style_bg_color(heat_box_40_2, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_2, 0, 0);
         lv_obj_set_style_radius(heat_box_40_2, 0, 0);
@@ -12693,7 +12767,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_3 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_3, "heat_box_40_3");
         lv_obj_set_width(heat_box_40_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_3, 1, 0);
+        lv_obj_set_height(heat_box_40_3, 23);
         lv_obj_set_style_bg_color(heat_box_40_3, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_3, 0, 0);
         lv_obj_set_style_radius(heat_box_40_3, 0, 0);
@@ -12702,7 +12776,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_4 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_4, "heat_box_40_4");
         lv_obj_set_width(heat_box_40_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_4, 1, 0);
+        lv_obj_set_height(heat_box_40_4, 23);
         lv_obj_set_style_bg_color(heat_box_40_4, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_4, 0, 0);
         lv_obj_set_style_radius(heat_box_40_4, 0, 0);
@@ -12711,7 +12785,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_5 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_5, "heat_box_40_5");
         lv_obj_set_width(heat_box_40_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_5, 1, 0);
+        lv_obj_set_height(heat_box_40_5, 23);
         lv_obj_set_style_bg_color(heat_box_40_5, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_5, 0, 0);
         lv_obj_set_style_radius(heat_box_40_5, 0, 0);
@@ -12720,7 +12794,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_6 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_6, "heat_box_40_6");
         lv_obj_set_width(heat_box_40_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_6, 1, 0);
+        lv_obj_set_height(heat_box_40_6, 23);
         lv_obj_set_style_bg_color(heat_box_40_6, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_6, 0, 0);
         lv_obj_set_style_radius(heat_box_40_6, 0, 0);
@@ -12729,7 +12803,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_7 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_7, "heat_box_40_7");
         lv_obj_set_width(heat_box_40_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_7, 1, 0);
+        lv_obj_set_height(heat_box_40_7, 23);
         lv_obj_set_style_bg_color(heat_box_40_7, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_7, 0, 0);
         lv_obj_set_style_radius(heat_box_40_7, 0, 0);
@@ -12738,7 +12812,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_8 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_8, "heat_box_40_8");
         lv_obj_set_width(heat_box_40_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_8, 1, 0);
+        lv_obj_set_height(heat_box_40_8, 23);
         lv_obj_set_style_bg_color(heat_box_40_8, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_8, 0, 0);
         lv_obj_set_style_radius(heat_box_40_8, 0, 0);
@@ -12747,7 +12821,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_9 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_9, "heat_box_40_9");
         lv_obj_set_width(heat_box_40_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_9, 1, 0);
+        lv_obj_set_height(heat_box_40_9, 23);
         lv_obj_set_style_bg_color(heat_box_40_9, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_9, 0, 0);
         lv_obj_set_style_radius(heat_box_40_9, 0, 0);
@@ -12756,7 +12830,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_10 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_10, "heat_box_40_10");
         lv_obj_set_width(heat_box_40_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_10, 1, 0);
+        lv_obj_set_height(heat_box_40_10, 23);
         lv_obj_set_style_bg_color(heat_box_40_10, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_10, 0, 0);
         lv_obj_set_style_radius(heat_box_40_10, 0, 0);
@@ -12765,7 +12839,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_11 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_11, "heat_box_40_11");
         lv_obj_set_width(heat_box_40_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_11, 1, 0);
+        lv_obj_set_height(heat_box_40_11, 23);
         lv_obj_set_style_bg_color(heat_box_40_11, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_11, 0, 0);
         lv_obj_set_style_radius(heat_box_40_11, 0, 0);
@@ -12774,7 +12848,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_12 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_12, "heat_box_40_12");
         lv_obj_set_width(heat_box_40_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_12, 1, 0);
+        lv_obj_set_height(heat_box_40_12, 23);
         lv_obj_set_style_bg_color(heat_box_40_12, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_12, 0, 0);
         lv_obj_set_style_radius(heat_box_40_12, 0, 0);
@@ -12783,7 +12857,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_13 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_13, "heat_box_40_13");
         lv_obj_set_width(heat_box_40_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_13, 1, 0);
+        lv_obj_set_height(heat_box_40_13, 23);
         lv_obj_set_style_bg_color(heat_box_40_13, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_13, 0, 0);
         lv_obj_set_style_radius(heat_box_40_13, 0, 0);
@@ -12792,7 +12866,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_14 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_14, "heat_box_40_14");
         lv_obj_set_width(heat_box_40_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_14, 1, 0);
+        lv_obj_set_height(heat_box_40_14, 23);
         lv_obj_set_style_bg_color(heat_box_40_14, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_14, 0, 0);
         lv_obj_set_style_radius(heat_box_40_14, 0, 0);
@@ -12801,7 +12875,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_15 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_15, "heat_box_40_15");
         lv_obj_set_width(heat_box_40_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_15, 1, 0);
+        lv_obj_set_height(heat_box_40_15, 23);
         lv_obj_set_style_bg_color(heat_box_40_15, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_15, 0, 0);
         lv_obj_set_style_radius(heat_box_40_15, 0, 0);
@@ -12810,7 +12884,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_16 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_16, "heat_box_40_16");
         lv_obj_set_width(heat_box_40_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_16, 1, 0);
+        lv_obj_set_height(heat_box_40_16, 23);
         lv_obj_set_style_bg_color(heat_box_40_16, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_16, 0, 0);
         lv_obj_set_style_radius(heat_box_40_16, 0, 0);
@@ -12819,7 +12893,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_17 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_17, "heat_box_40_17");
         lv_obj_set_width(heat_box_40_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_17, 1, 0);
+        lv_obj_set_height(heat_box_40_17, 23);
         lv_obj_set_style_bg_color(heat_box_40_17, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_17, 0, 0);
         lv_obj_set_style_radius(heat_box_40_17, 0, 0);
@@ -12828,7 +12902,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_18 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_18, "heat_box_40_18");
         lv_obj_set_width(heat_box_40_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_18, 1, 0);
+        lv_obj_set_height(heat_box_40_18, 23);
         lv_obj_set_style_bg_color(heat_box_40_18, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_18, 0, 0);
         lv_obj_set_style_radius(heat_box_40_18, 0, 0);
@@ -12837,7 +12911,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_40_19 = lv_obj_create(heat_col_40);
         lv_obj_set_name(heat_box_40_19, "heat_box_40_19");
         lv_obj_set_width(heat_box_40_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_40_19, 1, 0);
+        lv_obj_set_height(heat_box_40_19, 23);
         lv_obj_set_style_bg_color(heat_box_40_19, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_40_19, 0, 0);
         lv_obj_set_style_radius(heat_box_40_19, 0, 0);
@@ -12859,7 +12933,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_0 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_0, "heat_box_41_0");
         lv_obj_set_width(heat_box_41_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_0, 1, 0);
+        lv_obj_set_height(heat_box_41_0, 23);
         lv_obj_set_style_bg_color(heat_box_41_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_0, 0, 0);
         lv_obj_set_style_radius(heat_box_41_0, 0, 0);
@@ -12868,7 +12942,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_1 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_1, "heat_box_41_1");
         lv_obj_set_width(heat_box_41_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_1, 1, 0);
+        lv_obj_set_height(heat_box_41_1, 23);
         lv_obj_set_style_bg_color(heat_box_41_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_1, 0, 0);
         lv_obj_set_style_radius(heat_box_41_1, 0, 0);
@@ -12877,7 +12951,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_2 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_2, "heat_box_41_2");
         lv_obj_set_width(heat_box_41_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_2, 1, 0);
+        lv_obj_set_height(heat_box_41_2, 23);
         lv_obj_set_style_bg_color(heat_box_41_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_2, 0, 0);
         lv_obj_set_style_radius(heat_box_41_2, 0, 0);
@@ -12886,7 +12960,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_3 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_3, "heat_box_41_3");
         lv_obj_set_width(heat_box_41_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_3, 1, 0);
+        lv_obj_set_height(heat_box_41_3, 23);
         lv_obj_set_style_bg_color(heat_box_41_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_3, 0, 0);
         lv_obj_set_style_radius(heat_box_41_3, 0, 0);
@@ -12895,7 +12969,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_4 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_4, "heat_box_41_4");
         lv_obj_set_width(heat_box_41_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_4, 1, 0);
+        lv_obj_set_height(heat_box_41_4, 23);
         lv_obj_set_style_bg_color(heat_box_41_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_4, 0, 0);
         lv_obj_set_style_radius(heat_box_41_4, 0, 0);
@@ -12904,7 +12978,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_5 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_5, "heat_box_41_5");
         lv_obj_set_width(heat_box_41_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_5, 1, 0);
+        lv_obj_set_height(heat_box_41_5, 23);
         lv_obj_set_style_bg_color(heat_box_41_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_5, 0, 0);
         lv_obj_set_style_radius(heat_box_41_5, 0, 0);
@@ -12913,7 +12987,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_6 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_6, "heat_box_41_6");
         lv_obj_set_width(heat_box_41_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_6, 1, 0);
+        lv_obj_set_height(heat_box_41_6, 23);
         lv_obj_set_style_bg_color(heat_box_41_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_6, 0, 0);
         lv_obj_set_style_radius(heat_box_41_6, 0, 0);
@@ -12922,7 +12996,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_7 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_7, "heat_box_41_7");
         lv_obj_set_width(heat_box_41_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_7, 1, 0);
+        lv_obj_set_height(heat_box_41_7, 23);
         lv_obj_set_style_bg_color(heat_box_41_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_7, 0, 0);
         lv_obj_set_style_radius(heat_box_41_7, 0, 0);
@@ -12931,7 +13005,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_8 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_8, "heat_box_41_8");
         lv_obj_set_width(heat_box_41_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_8, 1, 0);
+        lv_obj_set_height(heat_box_41_8, 23);
         lv_obj_set_style_bg_color(heat_box_41_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_8, 0, 0);
         lv_obj_set_style_radius(heat_box_41_8, 0, 0);
@@ -12940,7 +13014,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_9 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_9, "heat_box_41_9");
         lv_obj_set_width(heat_box_41_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_9, 1, 0);
+        lv_obj_set_height(heat_box_41_9, 23);
         lv_obj_set_style_bg_color(heat_box_41_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_9, 0, 0);
         lv_obj_set_style_radius(heat_box_41_9, 0, 0);
@@ -12949,7 +13023,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_10 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_10, "heat_box_41_10");
         lv_obj_set_width(heat_box_41_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_10, 1, 0);
+        lv_obj_set_height(heat_box_41_10, 23);
         lv_obj_set_style_bg_color(heat_box_41_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_10, 0, 0);
         lv_obj_set_style_radius(heat_box_41_10, 0, 0);
@@ -12958,7 +13032,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_11 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_11, "heat_box_41_11");
         lv_obj_set_width(heat_box_41_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_11, 1, 0);
+        lv_obj_set_height(heat_box_41_11, 23);
         lv_obj_set_style_bg_color(heat_box_41_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_11, 0, 0);
         lv_obj_set_style_radius(heat_box_41_11, 0, 0);
@@ -12967,7 +13041,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_12 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_12, "heat_box_41_12");
         lv_obj_set_width(heat_box_41_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_12, 1, 0);
+        lv_obj_set_height(heat_box_41_12, 23);
         lv_obj_set_style_bg_color(heat_box_41_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_12, 0, 0);
         lv_obj_set_style_radius(heat_box_41_12, 0, 0);
@@ -12976,7 +13050,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_13 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_13, "heat_box_41_13");
         lv_obj_set_width(heat_box_41_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_13, 1, 0);
+        lv_obj_set_height(heat_box_41_13, 23);
         lv_obj_set_style_bg_color(heat_box_41_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_13, 0, 0);
         lv_obj_set_style_radius(heat_box_41_13, 0, 0);
@@ -12985,7 +13059,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_14 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_14, "heat_box_41_14");
         lv_obj_set_width(heat_box_41_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_14, 1, 0);
+        lv_obj_set_height(heat_box_41_14, 23);
         lv_obj_set_style_bg_color(heat_box_41_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_14, 0, 0);
         lv_obj_set_style_radius(heat_box_41_14, 0, 0);
@@ -12994,7 +13068,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_15 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_15, "heat_box_41_15");
         lv_obj_set_width(heat_box_41_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_15, 1, 0);
+        lv_obj_set_height(heat_box_41_15, 23);
         lv_obj_set_style_bg_color(heat_box_41_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_15, 0, 0);
         lv_obj_set_style_radius(heat_box_41_15, 0, 0);
@@ -13003,7 +13077,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_16 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_16, "heat_box_41_16");
         lv_obj_set_width(heat_box_41_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_16, 1, 0);
+        lv_obj_set_height(heat_box_41_16, 23);
         lv_obj_set_style_bg_color(heat_box_41_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_16, 0, 0);
         lv_obj_set_style_radius(heat_box_41_16, 0, 0);
@@ -13012,7 +13086,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_17 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_17, "heat_box_41_17");
         lv_obj_set_width(heat_box_41_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_17, 1, 0);
+        lv_obj_set_height(heat_box_41_17, 23);
         lv_obj_set_style_bg_color(heat_box_41_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_17, 0, 0);
         lv_obj_set_style_radius(heat_box_41_17, 0, 0);
@@ -13021,7 +13095,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_18 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_18, "heat_box_41_18");
         lv_obj_set_width(heat_box_41_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_18, 1, 0);
+        lv_obj_set_height(heat_box_41_18, 23);
         lv_obj_set_style_bg_color(heat_box_41_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_18, 0, 0);
         lv_obj_set_style_radius(heat_box_41_18, 0, 0);
@@ -13030,7 +13104,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_41_19 = lv_obj_create(heat_col_41);
         lv_obj_set_name(heat_box_41_19, "heat_box_41_19");
         lv_obj_set_width(heat_box_41_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_41_19, 1, 0);
+        lv_obj_set_height(heat_box_41_19, 23);
         lv_obj_set_style_bg_color(heat_box_41_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_41_19, 0, 0);
         lv_obj_set_style_radius(heat_box_41_19, 0, 0);
@@ -13052,7 +13126,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_0 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_0, "heat_box_42_0");
         lv_obj_set_width(heat_box_42_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_0, 1, 0);
+        lv_obj_set_height(heat_box_42_0, 23);
         lv_obj_set_style_bg_color(heat_box_42_0, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_0, 0, 0);
         lv_obj_set_style_radius(heat_box_42_0, 0, 0);
@@ -13061,7 +13135,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_1 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_1, "heat_box_42_1");
         lv_obj_set_width(heat_box_42_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_1, 1, 0);
+        lv_obj_set_height(heat_box_42_1, 23);
         lv_obj_set_style_bg_color(heat_box_42_1, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_1, 0, 0);
         lv_obj_set_style_radius(heat_box_42_1, 0, 0);
@@ -13070,7 +13144,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_2 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_2, "heat_box_42_2");
         lv_obj_set_width(heat_box_42_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_2, 1, 0);
+        lv_obj_set_height(heat_box_42_2, 23);
         lv_obj_set_style_bg_color(heat_box_42_2, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_2, 0, 0);
         lv_obj_set_style_radius(heat_box_42_2, 0, 0);
@@ -13079,7 +13153,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_3 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_3, "heat_box_42_3");
         lv_obj_set_width(heat_box_42_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_3, 1, 0);
+        lv_obj_set_height(heat_box_42_3, 23);
         lv_obj_set_style_bg_color(heat_box_42_3, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_3, 0, 0);
         lv_obj_set_style_radius(heat_box_42_3, 0, 0);
@@ -13088,7 +13162,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_4 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_4, "heat_box_42_4");
         lv_obj_set_width(heat_box_42_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_4, 1, 0);
+        lv_obj_set_height(heat_box_42_4, 23);
         lv_obj_set_style_bg_color(heat_box_42_4, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_4, 0, 0);
         lv_obj_set_style_radius(heat_box_42_4, 0, 0);
@@ -13097,7 +13171,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_5 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_5, "heat_box_42_5");
         lv_obj_set_width(heat_box_42_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_5, 1, 0);
+        lv_obj_set_height(heat_box_42_5, 23);
         lv_obj_set_style_bg_color(heat_box_42_5, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_5, 0, 0);
         lv_obj_set_style_radius(heat_box_42_5, 0, 0);
@@ -13106,7 +13180,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_6 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_6, "heat_box_42_6");
         lv_obj_set_width(heat_box_42_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_6, 1, 0);
+        lv_obj_set_height(heat_box_42_6, 23);
         lv_obj_set_style_bg_color(heat_box_42_6, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_6, 0, 0);
         lv_obj_set_style_radius(heat_box_42_6, 0, 0);
@@ -13115,7 +13189,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_7 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_7, "heat_box_42_7");
         lv_obj_set_width(heat_box_42_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_7, 1, 0);
+        lv_obj_set_height(heat_box_42_7, 23);
         lv_obj_set_style_bg_color(heat_box_42_7, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_7, 0, 0);
         lv_obj_set_style_radius(heat_box_42_7, 0, 0);
@@ -13124,7 +13198,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_8 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_8, "heat_box_42_8");
         lv_obj_set_width(heat_box_42_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_8, 1, 0);
+        lv_obj_set_height(heat_box_42_8, 23);
         lv_obj_set_style_bg_color(heat_box_42_8, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_8, 0, 0);
         lv_obj_set_style_radius(heat_box_42_8, 0, 0);
@@ -13133,7 +13207,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_9 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_9, "heat_box_42_9");
         lv_obj_set_width(heat_box_42_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_9, 1, 0);
+        lv_obj_set_height(heat_box_42_9, 23);
         lv_obj_set_style_bg_color(heat_box_42_9, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_9, 0, 0);
         lv_obj_set_style_radius(heat_box_42_9, 0, 0);
@@ -13142,7 +13216,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_10 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_10, "heat_box_42_10");
         lv_obj_set_width(heat_box_42_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_10, 1, 0);
+        lv_obj_set_height(heat_box_42_10, 23);
         lv_obj_set_style_bg_color(heat_box_42_10, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_10, 0, 0);
         lv_obj_set_style_radius(heat_box_42_10, 0, 0);
@@ -13151,7 +13225,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_11 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_11, "heat_box_42_11");
         lv_obj_set_width(heat_box_42_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_11, 1, 0);
+        lv_obj_set_height(heat_box_42_11, 23);
         lv_obj_set_style_bg_color(heat_box_42_11, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_11, 0, 0);
         lv_obj_set_style_radius(heat_box_42_11, 0, 0);
@@ -13160,7 +13234,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_12 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_12, "heat_box_42_12");
         lv_obj_set_width(heat_box_42_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_12, 1, 0);
+        lv_obj_set_height(heat_box_42_12, 23);
         lv_obj_set_style_bg_color(heat_box_42_12, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_12, 0, 0);
         lv_obj_set_style_radius(heat_box_42_12, 0, 0);
@@ -13169,7 +13243,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_13 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_13, "heat_box_42_13");
         lv_obj_set_width(heat_box_42_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_13, 1, 0);
+        lv_obj_set_height(heat_box_42_13, 23);
         lv_obj_set_style_bg_color(heat_box_42_13, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_13, 0, 0);
         lv_obj_set_style_radius(heat_box_42_13, 0, 0);
@@ -13178,7 +13252,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_14 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_14, "heat_box_42_14");
         lv_obj_set_width(heat_box_42_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_14, 1, 0);
+        lv_obj_set_height(heat_box_42_14, 23);
         lv_obj_set_style_bg_color(heat_box_42_14, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_14, 0, 0);
         lv_obj_set_style_radius(heat_box_42_14, 0, 0);
@@ -13187,7 +13261,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_15 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_15, "heat_box_42_15");
         lv_obj_set_width(heat_box_42_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_15, 1, 0);
+        lv_obj_set_height(heat_box_42_15, 23);
         lv_obj_set_style_bg_color(heat_box_42_15, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_15, 0, 0);
         lv_obj_set_style_radius(heat_box_42_15, 0, 0);
@@ -13196,7 +13270,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_16 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_16, "heat_box_42_16");
         lv_obj_set_width(heat_box_42_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_16, 1, 0);
+        lv_obj_set_height(heat_box_42_16, 23);
         lv_obj_set_style_bg_color(heat_box_42_16, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_16, 0, 0);
         lv_obj_set_style_radius(heat_box_42_16, 0, 0);
@@ -13205,7 +13279,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_17 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_17, "heat_box_42_17");
         lv_obj_set_width(heat_box_42_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_17, 1, 0);
+        lv_obj_set_height(heat_box_42_17, 23);
         lv_obj_set_style_bg_color(heat_box_42_17, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_17, 0, 0);
         lv_obj_set_style_radius(heat_box_42_17, 0, 0);
@@ -13214,7 +13288,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_18 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_18, "heat_box_42_18");
         lv_obj_set_width(heat_box_42_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_18, 1, 0);
+        lv_obj_set_height(heat_box_42_18, 23);
         lv_obj_set_style_bg_color(heat_box_42_18, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_18, 0, 0);
         lv_obj_set_style_radius(heat_box_42_18, 0, 0);
@@ -13223,7 +13297,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_42_19 = lv_obj_create(heat_col_42);
         lv_obj_set_name(heat_box_42_19, "heat_box_42_19");
         lv_obj_set_width(heat_box_42_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_42_19, 1, 0);
+        lv_obj_set_height(heat_box_42_19, 23);
         lv_obj_set_style_bg_color(heat_box_42_19, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_42_19, 0, 0);
         lv_obj_set_style_radius(heat_box_42_19, 0, 0);
@@ -13245,7 +13319,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_0 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_0, "heat_box_43_0");
         lv_obj_set_width(heat_box_43_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_0, 1, 0);
+        lv_obj_set_height(heat_box_43_0, 23);
         lv_obj_set_style_bg_color(heat_box_43_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_0, 0, 0);
         lv_obj_set_style_radius(heat_box_43_0, 0, 0);
@@ -13254,7 +13328,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_1 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_1, "heat_box_43_1");
         lv_obj_set_width(heat_box_43_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_1, 1, 0);
+        lv_obj_set_height(heat_box_43_1, 23);
         lv_obj_set_style_bg_color(heat_box_43_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_1, 0, 0);
         lv_obj_set_style_radius(heat_box_43_1, 0, 0);
@@ -13263,7 +13337,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_2 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_2, "heat_box_43_2");
         lv_obj_set_width(heat_box_43_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_2, 1, 0);
+        lv_obj_set_height(heat_box_43_2, 23);
         lv_obj_set_style_bg_color(heat_box_43_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_2, 0, 0);
         lv_obj_set_style_radius(heat_box_43_2, 0, 0);
@@ -13272,7 +13346,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_3 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_3, "heat_box_43_3");
         lv_obj_set_width(heat_box_43_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_3, 1, 0);
+        lv_obj_set_height(heat_box_43_3, 23);
         lv_obj_set_style_bg_color(heat_box_43_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_3, 0, 0);
         lv_obj_set_style_radius(heat_box_43_3, 0, 0);
@@ -13281,7 +13355,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_4 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_4, "heat_box_43_4");
         lv_obj_set_width(heat_box_43_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_4, 1, 0);
+        lv_obj_set_height(heat_box_43_4, 23);
         lv_obj_set_style_bg_color(heat_box_43_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_4, 0, 0);
         lv_obj_set_style_radius(heat_box_43_4, 0, 0);
@@ -13290,7 +13364,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_5 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_5, "heat_box_43_5");
         lv_obj_set_width(heat_box_43_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_5, 1, 0);
+        lv_obj_set_height(heat_box_43_5, 23);
         lv_obj_set_style_bg_color(heat_box_43_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_5, 0, 0);
         lv_obj_set_style_radius(heat_box_43_5, 0, 0);
@@ -13299,7 +13373,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_6 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_6, "heat_box_43_6");
         lv_obj_set_width(heat_box_43_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_6, 1, 0);
+        lv_obj_set_height(heat_box_43_6, 23);
         lv_obj_set_style_bg_color(heat_box_43_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_6, 0, 0);
         lv_obj_set_style_radius(heat_box_43_6, 0, 0);
@@ -13308,7 +13382,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_7 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_7, "heat_box_43_7");
         lv_obj_set_width(heat_box_43_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_7, 1, 0);
+        lv_obj_set_height(heat_box_43_7, 23);
         lv_obj_set_style_bg_color(heat_box_43_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_7, 0, 0);
         lv_obj_set_style_radius(heat_box_43_7, 0, 0);
@@ -13317,7 +13391,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_8 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_8, "heat_box_43_8");
         lv_obj_set_width(heat_box_43_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_8, 1, 0);
+        lv_obj_set_height(heat_box_43_8, 23);
         lv_obj_set_style_bg_color(heat_box_43_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_8, 0, 0);
         lv_obj_set_style_radius(heat_box_43_8, 0, 0);
@@ -13326,7 +13400,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_9 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_9, "heat_box_43_9");
         lv_obj_set_width(heat_box_43_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_9, 1, 0);
+        lv_obj_set_height(heat_box_43_9, 23);
         lv_obj_set_style_bg_color(heat_box_43_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_9, 0, 0);
         lv_obj_set_style_radius(heat_box_43_9, 0, 0);
@@ -13335,7 +13409,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_10 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_10, "heat_box_43_10");
         lv_obj_set_width(heat_box_43_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_10, 1, 0);
+        lv_obj_set_height(heat_box_43_10, 23);
         lv_obj_set_style_bg_color(heat_box_43_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_10, 0, 0);
         lv_obj_set_style_radius(heat_box_43_10, 0, 0);
@@ -13344,7 +13418,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_11 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_11, "heat_box_43_11");
         lv_obj_set_width(heat_box_43_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_11, 1, 0);
+        lv_obj_set_height(heat_box_43_11, 23);
         lv_obj_set_style_bg_color(heat_box_43_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_11, 0, 0);
         lv_obj_set_style_radius(heat_box_43_11, 0, 0);
@@ -13353,7 +13427,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_12 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_12, "heat_box_43_12");
         lv_obj_set_width(heat_box_43_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_12, 1, 0);
+        lv_obj_set_height(heat_box_43_12, 23);
         lv_obj_set_style_bg_color(heat_box_43_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_12, 0, 0);
         lv_obj_set_style_radius(heat_box_43_12, 0, 0);
@@ -13362,7 +13436,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_13 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_13, "heat_box_43_13");
         lv_obj_set_width(heat_box_43_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_13, 1, 0);
+        lv_obj_set_height(heat_box_43_13, 23);
         lv_obj_set_style_bg_color(heat_box_43_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_13, 0, 0);
         lv_obj_set_style_radius(heat_box_43_13, 0, 0);
@@ -13371,7 +13445,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_14 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_14, "heat_box_43_14");
         lv_obj_set_width(heat_box_43_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_14, 1, 0);
+        lv_obj_set_height(heat_box_43_14, 23);
         lv_obj_set_style_bg_color(heat_box_43_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_14, 0, 0);
         lv_obj_set_style_radius(heat_box_43_14, 0, 0);
@@ -13380,7 +13454,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_15 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_15, "heat_box_43_15");
         lv_obj_set_width(heat_box_43_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_15, 1, 0);
+        lv_obj_set_height(heat_box_43_15, 23);
         lv_obj_set_style_bg_color(heat_box_43_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_15, 0, 0);
         lv_obj_set_style_radius(heat_box_43_15, 0, 0);
@@ -13389,7 +13463,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_16 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_16, "heat_box_43_16");
         lv_obj_set_width(heat_box_43_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_16, 1, 0);
+        lv_obj_set_height(heat_box_43_16, 23);
         lv_obj_set_style_bg_color(heat_box_43_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_16, 0, 0);
         lv_obj_set_style_radius(heat_box_43_16, 0, 0);
@@ -13398,7 +13472,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_17 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_17, "heat_box_43_17");
         lv_obj_set_width(heat_box_43_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_17, 1, 0);
+        lv_obj_set_height(heat_box_43_17, 23);
         lv_obj_set_style_bg_color(heat_box_43_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_17, 0, 0);
         lv_obj_set_style_radius(heat_box_43_17, 0, 0);
@@ -13407,7 +13481,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_18 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_18, "heat_box_43_18");
         lv_obj_set_width(heat_box_43_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_18, 1, 0);
+        lv_obj_set_height(heat_box_43_18, 23);
         lv_obj_set_style_bg_color(heat_box_43_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_18, 0, 0);
         lv_obj_set_style_radius(heat_box_43_18, 0, 0);
@@ -13416,7 +13490,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_43_19 = lv_obj_create(heat_col_43);
         lv_obj_set_name(heat_box_43_19, "heat_box_43_19");
         lv_obj_set_width(heat_box_43_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_43_19, 1, 0);
+        lv_obj_set_height(heat_box_43_19, 23);
         lv_obj_set_style_bg_color(heat_box_43_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_43_19, 0, 0);
         lv_obj_set_style_radius(heat_box_43_19, 0, 0);
@@ -13438,7 +13512,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_0 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_0, "heat_box_44_0");
         lv_obj_set_width(heat_box_44_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_0, 1, 0);
+        lv_obj_set_height(heat_box_44_0, 23);
         lv_obj_set_style_bg_color(heat_box_44_0, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_0, 0, 0);
         lv_obj_set_style_radius(heat_box_44_0, 0, 0);
@@ -13447,7 +13521,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_1 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_1, "heat_box_44_1");
         lv_obj_set_width(heat_box_44_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_1, 1, 0);
+        lv_obj_set_height(heat_box_44_1, 23);
         lv_obj_set_style_bg_color(heat_box_44_1, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_1, 0, 0);
         lv_obj_set_style_radius(heat_box_44_1, 0, 0);
@@ -13456,7 +13530,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_2 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_2, "heat_box_44_2");
         lv_obj_set_width(heat_box_44_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_2, 1, 0);
+        lv_obj_set_height(heat_box_44_2, 23);
         lv_obj_set_style_bg_color(heat_box_44_2, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_2, 0, 0);
         lv_obj_set_style_radius(heat_box_44_2, 0, 0);
@@ -13465,7 +13539,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_3 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_3, "heat_box_44_3");
         lv_obj_set_width(heat_box_44_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_3, 1, 0);
+        lv_obj_set_height(heat_box_44_3, 23);
         lv_obj_set_style_bg_color(heat_box_44_3, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_3, 0, 0);
         lv_obj_set_style_radius(heat_box_44_3, 0, 0);
@@ -13474,7 +13548,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_4 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_4, "heat_box_44_4");
         lv_obj_set_width(heat_box_44_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_4, 1, 0);
+        lv_obj_set_height(heat_box_44_4, 23);
         lv_obj_set_style_bg_color(heat_box_44_4, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_4, 0, 0);
         lv_obj_set_style_radius(heat_box_44_4, 0, 0);
@@ -13483,7 +13557,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_5 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_5, "heat_box_44_5");
         lv_obj_set_width(heat_box_44_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_5, 1, 0);
+        lv_obj_set_height(heat_box_44_5, 23);
         lv_obj_set_style_bg_color(heat_box_44_5, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_5, 0, 0);
         lv_obj_set_style_radius(heat_box_44_5, 0, 0);
@@ -13492,7 +13566,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_6 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_6, "heat_box_44_6");
         lv_obj_set_width(heat_box_44_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_6, 1, 0);
+        lv_obj_set_height(heat_box_44_6, 23);
         lv_obj_set_style_bg_color(heat_box_44_6, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_6, 0, 0);
         lv_obj_set_style_radius(heat_box_44_6, 0, 0);
@@ -13501,7 +13575,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_7 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_7, "heat_box_44_7");
         lv_obj_set_width(heat_box_44_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_7, 1, 0);
+        lv_obj_set_height(heat_box_44_7, 23);
         lv_obj_set_style_bg_color(heat_box_44_7, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_7, 0, 0);
         lv_obj_set_style_radius(heat_box_44_7, 0, 0);
@@ -13510,7 +13584,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_8 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_8, "heat_box_44_8");
         lv_obj_set_width(heat_box_44_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_8, 1, 0);
+        lv_obj_set_height(heat_box_44_8, 23);
         lv_obj_set_style_bg_color(heat_box_44_8, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_8, 0, 0);
         lv_obj_set_style_radius(heat_box_44_8, 0, 0);
@@ -13519,7 +13593,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_9 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_9, "heat_box_44_9");
         lv_obj_set_width(heat_box_44_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_9, 1, 0);
+        lv_obj_set_height(heat_box_44_9, 23);
         lv_obj_set_style_bg_color(heat_box_44_9, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_9, 0, 0);
         lv_obj_set_style_radius(heat_box_44_9, 0, 0);
@@ -13528,7 +13602,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_10 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_10, "heat_box_44_10");
         lv_obj_set_width(heat_box_44_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_10, 1, 0);
+        lv_obj_set_height(heat_box_44_10, 23);
         lv_obj_set_style_bg_color(heat_box_44_10, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_10, 0, 0);
         lv_obj_set_style_radius(heat_box_44_10, 0, 0);
@@ -13537,7 +13611,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_11 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_11, "heat_box_44_11");
         lv_obj_set_width(heat_box_44_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_11, 1, 0);
+        lv_obj_set_height(heat_box_44_11, 23);
         lv_obj_set_style_bg_color(heat_box_44_11, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_11, 0, 0);
         lv_obj_set_style_radius(heat_box_44_11, 0, 0);
@@ -13546,7 +13620,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_12 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_12, "heat_box_44_12");
         lv_obj_set_width(heat_box_44_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_12, 1, 0);
+        lv_obj_set_height(heat_box_44_12, 23);
         lv_obj_set_style_bg_color(heat_box_44_12, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_12, 0, 0);
         lv_obj_set_style_radius(heat_box_44_12, 0, 0);
@@ -13555,7 +13629,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_13 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_13, "heat_box_44_13");
         lv_obj_set_width(heat_box_44_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_13, 1, 0);
+        lv_obj_set_height(heat_box_44_13, 23);
         lv_obj_set_style_bg_color(heat_box_44_13, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_13, 0, 0);
         lv_obj_set_style_radius(heat_box_44_13, 0, 0);
@@ -13564,7 +13638,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_14 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_14, "heat_box_44_14");
         lv_obj_set_width(heat_box_44_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_14, 1, 0);
+        lv_obj_set_height(heat_box_44_14, 23);
         lv_obj_set_style_bg_color(heat_box_44_14, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_14, 0, 0);
         lv_obj_set_style_radius(heat_box_44_14, 0, 0);
@@ -13573,7 +13647,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_15 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_15, "heat_box_44_15");
         lv_obj_set_width(heat_box_44_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_15, 1, 0);
+        lv_obj_set_height(heat_box_44_15, 23);
         lv_obj_set_style_bg_color(heat_box_44_15, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_15, 0, 0);
         lv_obj_set_style_radius(heat_box_44_15, 0, 0);
@@ -13582,7 +13656,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_16 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_16, "heat_box_44_16");
         lv_obj_set_width(heat_box_44_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_16, 1, 0);
+        lv_obj_set_height(heat_box_44_16, 23);
         lv_obj_set_style_bg_color(heat_box_44_16, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_16, 0, 0);
         lv_obj_set_style_radius(heat_box_44_16, 0, 0);
@@ -13591,7 +13665,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_17 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_17, "heat_box_44_17");
         lv_obj_set_width(heat_box_44_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_17, 1, 0);
+        lv_obj_set_height(heat_box_44_17, 23);
         lv_obj_set_style_bg_color(heat_box_44_17, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_17, 0, 0);
         lv_obj_set_style_radius(heat_box_44_17, 0, 0);
@@ -13600,7 +13674,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_18 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_18, "heat_box_44_18");
         lv_obj_set_width(heat_box_44_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_18, 1, 0);
+        lv_obj_set_height(heat_box_44_18, 23);
         lv_obj_set_style_bg_color(heat_box_44_18, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_18, 0, 0);
         lv_obj_set_style_radius(heat_box_44_18, 0, 0);
@@ -13609,7 +13683,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_44_19 = lv_obj_create(heat_col_44);
         lv_obj_set_name(heat_box_44_19, "heat_box_44_19");
         lv_obj_set_width(heat_box_44_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_44_19, 1, 0);
+        lv_obj_set_height(heat_box_44_19, 23);
         lv_obj_set_style_bg_color(heat_box_44_19, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_44_19, 0, 0);
         lv_obj_set_style_radius(heat_box_44_19, 0, 0);
@@ -13631,7 +13705,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_0 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_0, "heat_box_45_0");
         lv_obj_set_width(heat_box_45_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_0, 1, 0);
+        lv_obj_set_height(heat_box_45_0, 23);
         lv_obj_set_style_bg_color(heat_box_45_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_0, 0, 0);
         lv_obj_set_style_radius(heat_box_45_0, 0, 0);
@@ -13640,7 +13714,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_1 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_1, "heat_box_45_1");
         lv_obj_set_width(heat_box_45_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_1, 1, 0);
+        lv_obj_set_height(heat_box_45_1, 23);
         lv_obj_set_style_bg_color(heat_box_45_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_1, 0, 0);
         lv_obj_set_style_radius(heat_box_45_1, 0, 0);
@@ -13649,7 +13723,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_2 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_2, "heat_box_45_2");
         lv_obj_set_width(heat_box_45_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_2, 1, 0);
+        lv_obj_set_height(heat_box_45_2, 23);
         lv_obj_set_style_bg_color(heat_box_45_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_2, 0, 0);
         lv_obj_set_style_radius(heat_box_45_2, 0, 0);
@@ -13658,7 +13732,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_3 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_3, "heat_box_45_3");
         lv_obj_set_width(heat_box_45_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_3, 1, 0);
+        lv_obj_set_height(heat_box_45_3, 23);
         lv_obj_set_style_bg_color(heat_box_45_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_3, 0, 0);
         lv_obj_set_style_radius(heat_box_45_3, 0, 0);
@@ -13667,7 +13741,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_4 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_4, "heat_box_45_4");
         lv_obj_set_width(heat_box_45_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_4, 1, 0);
+        lv_obj_set_height(heat_box_45_4, 23);
         lv_obj_set_style_bg_color(heat_box_45_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_4, 0, 0);
         lv_obj_set_style_radius(heat_box_45_4, 0, 0);
@@ -13676,7 +13750,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_5 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_5, "heat_box_45_5");
         lv_obj_set_width(heat_box_45_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_5, 1, 0);
+        lv_obj_set_height(heat_box_45_5, 23);
         lv_obj_set_style_bg_color(heat_box_45_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_5, 0, 0);
         lv_obj_set_style_radius(heat_box_45_5, 0, 0);
@@ -13685,7 +13759,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_6 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_6, "heat_box_45_6");
         lv_obj_set_width(heat_box_45_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_6, 1, 0);
+        lv_obj_set_height(heat_box_45_6, 23);
         lv_obj_set_style_bg_color(heat_box_45_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_6, 0, 0);
         lv_obj_set_style_radius(heat_box_45_6, 0, 0);
@@ -13694,7 +13768,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_7 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_7, "heat_box_45_7");
         lv_obj_set_width(heat_box_45_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_7, 1, 0);
+        lv_obj_set_height(heat_box_45_7, 23);
         lv_obj_set_style_bg_color(heat_box_45_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_7, 0, 0);
         lv_obj_set_style_radius(heat_box_45_7, 0, 0);
@@ -13703,7 +13777,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_8 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_8, "heat_box_45_8");
         lv_obj_set_width(heat_box_45_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_8, 1, 0);
+        lv_obj_set_height(heat_box_45_8, 23);
         lv_obj_set_style_bg_color(heat_box_45_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_8, 0, 0);
         lv_obj_set_style_radius(heat_box_45_8, 0, 0);
@@ -13712,7 +13786,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_9 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_9, "heat_box_45_9");
         lv_obj_set_width(heat_box_45_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_9, 1, 0);
+        lv_obj_set_height(heat_box_45_9, 23);
         lv_obj_set_style_bg_color(heat_box_45_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_9, 0, 0);
         lv_obj_set_style_radius(heat_box_45_9, 0, 0);
@@ -13721,7 +13795,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_10 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_10, "heat_box_45_10");
         lv_obj_set_width(heat_box_45_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_10, 1, 0);
+        lv_obj_set_height(heat_box_45_10, 23);
         lv_obj_set_style_bg_color(heat_box_45_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_10, 0, 0);
         lv_obj_set_style_radius(heat_box_45_10, 0, 0);
@@ -13730,7 +13804,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_11 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_11, "heat_box_45_11");
         lv_obj_set_width(heat_box_45_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_11, 1, 0);
+        lv_obj_set_height(heat_box_45_11, 23);
         lv_obj_set_style_bg_color(heat_box_45_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_11, 0, 0);
         lv_obj_set_style_radius(heat_box_45_11, 0, 0);
@@ -13739,7 +13813,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_12 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_12, "heat_box_45_12");
         lv_obj_set_width(heat_box_45_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_12, 1, 0);
+        lv_obj_set_height(heat_box_45_12, 23);
         lv_obj_set_style_bg_color(heat_box_45_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_12, 0, 0);
         lv_obj_set_style_radius(heat_box_45_12, 0, 0);
@@ -13748,7 +13822,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_13 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_13, "heat_box_45_13");
         lv_obj_set_width(heat_box_45_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_13, 1, 0);
+        lv_obj_set_height(heat_box_45_13, 23);
         lv_obj_set_style_bg_color(heat_box_45_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_13, 0, 0);
         lv_obj_set_style_radius(heat_box_45_13, 0, 0);
@@ -13757,7 +13831,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_14 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_14, "heat_box_45_14");
         lv_obj_set_width(heat_box_45_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_14, 1, 0);
+        lv_obj_set_height(heat_box_45_14, 23);
         lv_obj_set_style_bg_color(heat_box_45_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_14, 0, 0);
         lv_obj_set_style_radius(heat_box_45_14, 0, 0);
@@ -13766,7 +13840,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_15 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_15, "heat_box_45_15");
         lv_obj_set_width(heat_box_45_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_15, 1, 0);
+        lv_obj_set_height(heat_box_45_15, 23);
         lv_obj_set_style_bg_color(heat_box_45_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_15, 0, 0);
         lv_obj_set_style_radius(heat_box_45_15, 0, 0);
@@ -13775,7 +13849,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_16 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_16, "heat_box_45_16");
         lv_obj_set_width(heat_box_45_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_16, 1, 0);
+        lv_obj_set_height(heat_box_45_16, 23);
         lv_obj_set_style_bg_color(heat_box_45_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_16, 0, 0);
         lv_obj_set_style_radius(heat_box_45_16, 0, 0);
@@ -13784,7 +13858,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_17 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_17, "heat_box_45_17");
         lv_obj_set_width(heat_box_45_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_17, 1, 0);
+        lv_obj_set_height(heat_box_45_17, 23);
         lv_obj_set_style_bg_color(heat_box_45_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_17, 0, 0);
         lv_obj_set_style_radius(heat_box_45_17, 0, 0);
@@ -13793,7 +13867,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_18 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_18, "heat_box_45_18");
         lv_obj_set_width(heat_box_45_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_18, 1, 0);
+        lv_obj_set_height(heat_box_45_18, 23);
         lv_obj_set_style_bg_color(heat_box_45_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_18, 0, 0);
         lv_obj_set_style_radius(heat_box_45_18, 0, 0);
@@ -13802,7 +13876,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_45_19 = lv_obj_create(heat_col_45);
         lv_obj_set_name(heat_box_45_19, "heat_box_45_19");
         lv_obj_set_width(heat_box_45_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_45_19, 1, 0);
+        lv_obj_set_height(heat_box_45_19, 23);
         lv_obj_set_style_bg_color(heat_box_45_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_45_19, 0, 0);
         lv_obj_set_style_radius(heat_box_45_19, 0, 0);
@@ -13824,7 +13898,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_0 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_0, "heat_box_46_0");
         lv_obj_set_width(heat_box_46_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_0, 1, 0);
+        lv_obj_set_height(heat_box_46_0, 23);
         lv_obj_set_style_bg_color(heat_box_46_0, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_0, 0, 0);
         lv_obj_set_style_radius(heat_box_46_0, 0, 0);
@@ -13833,7 +13907,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_1 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_1, "heat_box_46_1");
         lv_obj_set_width(heat_box_46_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_1, 1, 0);
+        lv_obj_set_height(heat_box_46_1, 23);
         lv_obj_set_style_bg_color(heat_box_46_1, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_1, 0, 0);
         lv_obj_set_style_radius(heat_box_46_1, 0, 0);
@@ -13842,7 +13916,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_2 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_2, "heat_box_46_2");
         lv_obj_set_width(heat_box_46_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_2, 1, 0);
+        lv_obj_set_height(heat_box_46_2, 23);
         lv_obj_set_style_bg_color(heat_box_46_2, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_2, 0, 0);
         lv_obj_set_style_radius(heat_box_46_2, 0, 0);
@@ -13851,7 +13925,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_3 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_3, "heat_box_46_3");
         lv_obj_set_width(heat_box_46_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_3, 1, 0);
+        lv_obj_set_height(heat_box_46_3, 23);
         lv_obj_set_style_bg_color(heat_box_46_3, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_3, 0, 0);
         lv_obj_set_style_radius(heat_box_46_3, 0, 0);
@@ -13860,7 +13934,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_4 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_4, "heat_box_46_4");
         lv_obj_set_width(heat_box_46_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_4, 1, 0);
+        lv_obj_set_height(heat_box_46_4, 23);
         lv_obj_set_style_bg_color(heat_box_46_4, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_4, 0, 0);
         lv_obj_set_style_radius(heat_box_46_4, 0, 0);
@@ -13869,7 +13943,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_5 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_5, "heat_box_46_5");
         lv_obj_set_width(heat_box_46_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_5, 1, 0);
+        lv_obj_set_height(heat_box_46_5, 23);
         lv_obj_set_style_bg_color(heat_box_46_5, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_5, 0, 0);
         lv_obj_set_style_radius(heat_box_46_5, 0, 0);
@@ -13878,7 +13952,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_6 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_6, "heat_box_46_6");
         lv_obj_set_width(heat_box_46_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_6, 1, 0);
+        lv_obj_set_height(heat_box_46_6, 23);
         lv_obj_set_style_bg_color(heat_box_46_6, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_6, 0, 0);
         lv_obj_set_style_radius(heat_box_46_6, 0, 0);
@@ -13887,7 +13961,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_7 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_7, "heat_box_46_7");
         lv_obj_set_width(heat_box_46_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_7, 1, 0);
+        lv_obj_set_height(heat_box_46_7, 23);
         lv_obj_set_style_bg_color(heat_box_46_7, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_7, 0, 0);
         lv_obj_set_style_radius(heat_box_46_7, 0, 0);
@@ -13896,7 +13970,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_8 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_8, "heat_box_46_8");
         lv_obj_set_width(heat_box_46_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_8, 1, 0);
+        lv_obj_set_height(heat_box_46_8, 23);
         lv_obj_set_style_bg_color(heat_box_46_8, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_8, 0, 0);
         lv_obj_set_style_radius(heat_box_46_8, 0, 0);
@@ -13905,7 +13979,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_9 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_9, "heat_box_46_9");
         lv_obj_set_width(heat_box_46_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_9, 1, 0);
+        lv_obj_set_height(heat_box_46_9, 23);
         lv_obj_set_style_bg_color(heat_box_46_9, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_9, 0, 0);
         lv_obj_set_style_radius(heat_box_46_9, 0, 0);
@@ -13914,7 +13988,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_10 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_10, "heat_box_46_10");
         lv_obj_set_width(heat_box_46_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_10, 1, 0);
+        lv_obj_set_height(heat_box_46_10, 23);
         lv_obj_set_style_bg_color(heat_box_46_10, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_10, 0, 0);
         lv_obj_set_style_radius(heat_box_46_10, 0, 0);
@@ -13923,7 +13997,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_11 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_11, "heat_box_46_11");
         lv_obj_set_width(heat_box_46_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_11, 1, 0);
+        lv_obj_set_height(heat_box_46_11, 23);
         lv_obj_set_style_bg_color(heat_box_46_11, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_11, 0, 0);
         lv_obj_set_style_radius(heat_box_46_11, 0, 0);
@@ -13932,7 +14006,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_12 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_12, "heat_box_46_12");
         lv_obj_set_width(heat_box_46_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_12, 1, 0);
+        lv_obj_set_height(heat_box_46_12, 23);
         lv_obj_set_style_bg_color(heat_box_46_12, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_12, 0, 0);
         lv_obj_set_style_radius(heat_box_46_12, 0, 0);
@@ -13941,7 +14015,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_13 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_13, "heat_box_46_13");
         lv_obj_set_width(heat_box_46_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_13, 1, 0);
+        lv_obj_set_height(heat_box_46_13, 23);
         lv_obj_set_style_bg_color(heat_box_46_13, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_13, 0, 0);
         lv_obj_set_style_radius(heat_box_46_13, 0, 0);
@@ -13950,7 +14024,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_14 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_14, "heat_box_46_14");
         lv_obj_set_width(heat_box_46_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_14, 1, 0);
+        lv_obj_set_height(heat_box_46_14, 23);
         lv_obj_set_style_bg_color(heat_box_46_14, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_14, 0, 0);
         lv_obj_set_style_radius(heat_box_46_14, 0, 0);
@@ -13959,7 +14033,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_15 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_15, "heat_box_46_15");
         lv_obj_set_width(heat_box_46_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_15, 1, 0);
+        lv_obj_set_height(heat_box_46_15, 23);
         lv_obj_set_style_bg_color(heat_box_46_15, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_15, 0, 0);
         lv_obj_set_style_radius(heat_box_46_15, 0, 0);
@@ -13968,7 +14042,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_16 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_16, "heat_box_46_16");
         lv_obj_set_width(heat_box_46_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_16, 1, 0);
+        lv_obj_set_height(heat_box_46_16, 23);
         lv_obj_set_style_bg_color(heat_box_46_16, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_16, 0, 0);
         lv_obj_set_style_radius(heat_box_46_16, 0, 0);
@@ -13977,7 +14051,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_17 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_17, "heat_box_46_17");
         lv_obj_set_width(heat_box_46_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_17, 1, 0);
+        lv_obj_set_height(heat_box_46_17, 23);
         lv_obj_set_style_bg_color(heat_box_46_17, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_17, 0, 0);
         lv_obj_set_style_radius(heat_box_46_17, 0, 0);
@@ -13986,7 +14060,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_18 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_18, "heat_box_46_18");
         lv_obj_set_width(heat_box_46_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_18, 1, 0);
+        lv_obj_set_height(heat_box_46_18, 23);
         lv_obj_set_style_bg_color(heat_box_46_18, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_18, 0, 0);
         lv_obj_set_style_radius(heat_box_46_18, 0, 0);
@@ -13995,7 +14069,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_46_19 = lv_obj_create(heat_col_46);
         lv_obj_set_name(heat_box_46_19, "heat_box_46_19");
         lv_obj_set_width(heat_box_46_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_46_19, 1, 0);
+        lv_obj_set_height(heat_box_46_19, 23);
         lv_obj_set_style_bg_color(heat_box_46_19, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_46_19, 0, 0);
         lv_obj_set_style_radius(heat_box_46_19, 0, 0);
@@ -14017,7 +14091,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_0 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_0, "heat_box_47_0");
         lv_obj_set_width(heat_box_47_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_0, 1, 0);
+        lv_obj_set_height(heat_box_47_0, 23);
         lv_obj_set_style_bg_color(heat_box_47_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_0, 0, 0);
         lv_obj_set_style_radius(heat_box_47_0, 0, 0);
@@ -14026,7 +14100,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_1 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_1, "heat_box_47_1");
         lv_obj_set_width(heat_box_47_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_1, 1, 0);
+        lv_obj_set_height(heat_box_47_1, 23);
         lv_obj_set_style_bg_color(heat_box_47_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_1, 0, 0);
         lv_obj_set_style_radius(heat_box_47_1, 0, 0);
@@ -14035,7 +14109,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_2 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_2, "heat_box_47_2");
         lv_obj_set_width(heat_box_47_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_2, 1, 0);
+        lv_obj_set_height(heat_box_47_2, 23);
         lv_obj_set_style_bg_color(heat_box_47_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_2, 0, 0);
         lv_obj_set_style_radius(heat_box_47_2, 0, 0);
@@ -14044,7 +14118,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_3 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_3, "heat_box_47_3");
         lv_obj_set_width(heat_box_47_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_3, 1, 0);
+        lv_obj_set_height(heat_box_47_3, 23);
         lv_obj_set_style_bg_color(heat_box_47_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_3, 0, 0);
         lv_obj_set_style_radius(heat_box_47_3, 0, 0);
@@ -14053,7 +14127,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_4 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_4, "heat_box_47_4");
         lv_obj_set_width(heat_box_47_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_4, 1, 0);
+        lv_obj_set_height(heat_box_47_4, 23);
         lv_obj_set_style_bg_color(heat_box_47_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_4, 0, 0);
         lv_obj_set_style_radius(heat_box_47_4, 0, 0);
@@ -14062,7 +14136,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_5 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_5, "heat_box_47_5");
         lv_obj_set_width(heat_box_47_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_5, 1, 0);
+        lv_obj_set_height(heat_box_47_5, 23);
         lv_obj_set_style_bg_color(heat_box_47_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_5, 0, 0);
         lv_obj_set_style_radius(heat_box_47_5, 0, 0);
@@ -14071,7 +14145,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_6 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_6, "heat_box_47_6");
         lv_obj_set_width(heat_box_47_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_6, 1, 0);
+        lv_obj_set_height(heat_box_47_6, 23);
         lv_obj_set_style_bg_color(heat_box_47_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_6, 0, 0);
         lv_obj_set_style_radius(heat_box_47_6, 0, 0);
@@ -14080,7 +14154,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_7 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_7, "heat_box_47_7");
         lv_obj_set_width(heat_box_47_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_7, 1, 0);
+        lv_obj_set_height(heat_box_47_7, 23);
         lv_obj_set_style_bg_color(heat_box_47_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_7, 0, 0);
         lv_obj_set_style_radius(heat_box_47_7, 0, 0);
@@ -14089,7 +14163,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_8 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_8, "heat_box_47_8");
         lv_obj_set_width(heat_box_47_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_8, 1, 0);
+        lv_obj_set_height(heat_box_47_8, 23);
         lv_obj_set_style_bg_color(heat_box_47_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_8, 0, 0);
         lv_obj_set_style_radius(heat_box_47_8, 0, 0);
@@ -14098,7 +14172,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_9 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_9, "heat_box_47_9");
         lv_obj_set_width(heat_box_47_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_9, 1, 0);
+        lv_obj_set_height(heat_box_47_9, 23);
         lv_obj_set_style_bg_color(heat_box_47_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_9, 0, 0);
         lv_obj_set_style_radius(heat_box_47_9, 0, 0);
@@ -14107,7 +14181,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_10 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_10, "heat_box_47_10");
         lv_obj_set_width(heat_box_47_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_10, 1, 0);
+        lv_obj_set_height(heat_box_47_10, 23);
         lv_obj_set_style_bg_color(heat_box_47_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_10, 0, 0);
         lv_obj_set_style_radius(heat_box_47_10, 0, 0);
@@ -14116,7 +14190,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_11 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_11, "heat_box_47_11");
         lv_obj_set_width(heat_box_47_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_11, 1, 0);
+        lv_obj_set_height(heat_box_47_11, 23);
         lv_obj_set_style_bg_color(heat_box_47_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_11, 0, 0);
         lv_obj_set_style_radius(heat_box_47_11, 0, 0);
@@ -14125,7 +14199,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_12 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_12, "heat_box_47_12");
         lv_obj_set_width(heat_box_47_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_12, 1, 0);
+        lv_obj_set_height(heat_box_47_12, 23);
         lv_obj_set_style_bg_color(heat_box_47_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_12, 0, 0);
         lv_obj_set_style_radius(heat_box_47_12, 0, 0);
@@ -14134,7 +14208,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_13 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_13, "heat_box_47_13");
         lv_obj_set_width(heat_box_47_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_13, 1, 0);
+        lv_obj_set_height(heat_box_47_13, 23);
         lv_obj_set_style_bg_color(heat_box_47_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_13, 0, 0);
         lv_obj_set_style_radius(heat_box_47_13, 0, 0);
@@ -14143,7 +14217,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_14 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_14, "heat_box_47_14");
         lv_obj_set_width(heat_box_47_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_14, 1, 0);
+        lv_obj_set_height(heat_box_47_14, 23);
         lv_obj_set_style_bg_color(heat_box_47_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_14, 0, 0);
         lv_obj_set_style_radius(heat_box_47_14, 0, 0);
@@ -14152,7 +14226,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_15 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_15, "heat_box_47_15");
         lv_obj_set_width(heat_box_47_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_15, 1, 0);
+        lv_obj_set_height(heat_box_47_15, 23);
         lv_obj_set_style_bg_color(heat_box_47_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_15, 0, 0);
         lv_obj_set_style_radius(heat_box_47_15, 0, 0);
@@ -14161,7 +14235,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_16 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_16, "heat_box_47_16");
         lv_obj_set_width(heat_box_47_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_16, 1, 0);
+        lv_obj_set_height(heat_box_47_16, 23);
         lv_obj_set_style_bg_color(heat_box_47_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_16, 0, 0);
         lv_obj_set_style_radius(heat_box_47_16, 0, 0);
@@ -14170,7 +14244,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_17 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_17, "heat_box_47_17");
         lv_obj_set_width(heat_box_47_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_17, 1, 0);
+        lv_obj_set_height(heat_box_47_17, 23);
         lv_obj_set_style_bg_color(heat_box_47_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_17, 0, 0);
         lv_obj_set_style_radius(heat_box_47_17, 0, 0);
@@ -14179,7 +14253,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_18 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_18, "heat_box_47_18");
         lv_obj_set_width(heat_box_47_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_18, 1, 0);
+        lv_obj_set_height(heat_box_47_18, 23);
         lv_obj_set_style_bg_color(heat_box_47_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_18, 0, 0);
         lv_obj_set_style_radius(heat_box_47_18, 0, 0);
@@ -14188,7 +14262,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_47_19 = lv_obj_create(heat_col_47);
         lv_obj_set_name(heat_box_47_19, "heat_box_47_19");
         lv_obj_set_width(heat_box_47_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_47_19, 1, 0);
+        lv_obj_set_height(heat_box_47_19, 23);
         lv_obj_set_style_bg_color(heat_box_47_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_47_19, 0, 0);
         lv_obj_set_style_radius(heat_box_47_19, 0, 0);
@@ -14210,7 +14284,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_0 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_0, "heat_box_48_0");
         lv_obj_set_width(heat_box_48_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_0, 1, 0);
+        lv_obj_set_height(heat_box_48_0, 23);
         lv_obj_set_style_bg_color(heat_box_48_0, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_0, 0, 0);
         lv_obj_set_style_radius(heat_box_48_0, 0, 0);
@@ -14219,7 +14293,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_1 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_1, "heat_box_48_1");
         lv_obj_set_width(heat_box_48_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_1, 1, 0);
+        lv_obj_set_height(heat_box_48_1, 23);
         lv_obj_set_style_bg_color(heat_box_48_1, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_1, 0, 0);
         lv_obj_set_style_radius(heat_box_48_1, 0, 0);
@@ -14228,7 +14302,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_2 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_2, "heat_box_48_2");
         lv_obj_set_width(heat_box_48_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_2, 1, 0);
+        lv_obj_set_height(heat_box_48_2, 23);
         lv_obj_set_style_bg_color(heat_box_48_2, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_2, 0, 0);
         lv_obj_set_style_radius(heat_box_48_2, 0, 0);
@@ -14237,7 +14311,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_3 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_3, "heat_box_48_3");
         lv_obj_set_width(heat_box_48_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_3, 1, 0);
+        lv_obj_set_height(heat_box_48_3, 23);
         lv_obj_set_style_bg_color(heat_box_48_3, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_3, 0, 0);
         lv_obj_set_style_radius(heat_box_48_3, 0, 0);
@@ -14246,7 +14320,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_4 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_4, "heat_box_48_4");
         lv_obj_set_width(heat_box_48_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_4, 1, 0);
+        lv_obj_set_height(heat_box_48_4, 23);
         lv_obj_set_style_bg_color(heat_box_48_4, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_4, 0, 0);
         lv_obj_set_style_radius(heat_box_48_4, 0, 0);
@@ -14255,7 +14329,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_5 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_5, "heat_box_48_5");
         lv_obj_set_width(heat_box_48_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_5, 1, 0);
+        lv_obj_set_height(heat_box_48_5, 23);
         lv_obj_set_style_bg_color(heat_box_48_5, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_5, 0, 0);
         lv_obj_set_style_radius(heat_box_48_5, 0, 0);
@@ -14264,7 +14338,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_6 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_6, "heat_box_48_6");
         lv_obj_set_width(heat_box_48_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_6, 1, 0);
+        lv_obj_set_height(heat_box_48_6, 23);
         lv_obj_set_style_bg_color(heat_box_48_6, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_6, 0, 0);
         lv_obj_set_style_radius(heat_box_48_6, 0, 0);
@@ -14273,7 +14347,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_7 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_7, "heat_box_48_7");
         lv_obj_set_width(heat_box_48_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_7, 1, 0);
+        lv_obj_set_height(heat_box_48_7, 23);
         lv_obj_set_style_bg_color(heat_box_48_7, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_7, 0, 0);
         lv_obj_set_style_radius(heat_box_48_7, 0, 0);
@@ -14282,7 +14356,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_8 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_8, "heat_box_48_8");
         lv_obj_set_width(heat_box_48_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_8, 1, 0);
+        lv_obj_set_height(heat_box_48_8, 23);
         lv_obj_set_style_bg_color(heat_box_48_8, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_8, 0, 0);
         lv_obj_set_style_radius(heat_box_48_8, 0, 0);
@@ -14291,7 +14365,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_9 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_9, "heat_box_48_9");
         lv_obj_set_width(heat_box_48_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_9, 1, 0);
+        lv_obj_set_height(heat_box_48_9, 23);
         lv_obj_set_style_bg_color(heat_box_48_9, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_9, 0, 0);
         lv_obj_set_style_radius(heat_box_48_9, 0, 0);
@@ -14300,7 +14374,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_10 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_10, "heat_box_48_10");
         lv_obj_set_width(heat_box_48_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_10, 1, 0);
+        lv_obj_set_height(heat_box_48_10, 23);
         lv_obj_set_style_bg_color(heat_box_48_10, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_10, 0, 0);
         lv_obj_set_style_radius(heat_box_48_10, 0, 0);
@@ -14309,7 +14383,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_11 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_11, "heat_box_48_11");
         lv_obj_set_width(heat_box_48_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_11, 1, 0);
+        lv_obj_set_height(heat_box_48_11, 23);
         lv_obj_set_style_bg_color(heat_box_48_11, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_11, 0, 0);
         lv_obj_set_style_radius(heat_box_48_11, 0, 0);
@@ -14318,7 +14392,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_12 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_12, "heat_box_48_12");
         lv_obj_set_width(heat_box_48_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_12, 1, 0);
+        lv_obj_set_height(heat_box_48_12, 23);
         lv_obj_set_style_bg_color(heat_box_48_12, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_12, 0, 0);
         lv_obj_set_style_radius(heat_box_48_12, 0, 0);
@@ -14327,7 +14401,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_13 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_13, "heat_box_48_13");
         lv_obj_set_width(heat_box_48_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_13, 1, 0);
+        lv_obj_set_height(heat_box_48_13, 23);
         lv_obj_set_style_bg_color(heat_box_48_13, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_13, 0, 0);
         lv_obj_set_style_radius(heat_box_48_13, 0, 0);
@@ -14336,7 +14410,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_14 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_14, "heat_box_48_14");
         lv_obj_set_width(heat_box_48_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_14, 1, 0);
+        lv_obj_set_height(heat_box_48_14, 23);
         lv_obj_set_style_bg_color(heat_box_48_14, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_14, 0, 0);
         lv_obj_set_style_radius(heat_box_48_14, 0, 0);
@@ -14345,7 +14419,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_15 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_15, "heat_box_48_15");
         lv_obj_set_width(heat_box_48_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_15, 1, 0);
+        lv_obj_set_height(heat_box_48_15, 23);
         lv_obj_set_style_bg_color(heat_box_48_15, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_15, 0, 0);
         lv_obj_set_style_radius(heat_box_48_15, 0, 0);
@@ -14354,7 +14428,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_16 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_16, "heat_box_48_16");
         lv_obj_set_width(heat_box_48_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_16, 1, 0);
+        lv_obj_set_height(heat_box_48_16, 23);
         lv_obj_set_style_bg_color(heat_box_48_16, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_16, 0, 0);
         lv_obj_set_style_radius(heat_box_48_16, 0, 0);
@@ -14363,7 +14437,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_17 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_17, "heat_box_48_17");
         lv_obj_set_width(heat_box_48_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_17, 1, 0);
+        lv_obj_set_height(heat_box_48_17, 23);
         lv_obj_set_style_bg_color(heat_box_48_17, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_17, 0, 0);
         lv_obj_set_style_radius(heat_box_48_17, 0, 0);
@@ -14372,7 +14446,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_18 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_18, "heat_box_48_18");
         lv_obj_set_width(heat_box_48_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_18, 1, 0);
+        lv_obj_set_height(heat_box_48_18, 23);
         lv_obj_set_style_bg_color(heat_box_48_18, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_18, 0, 0);
         lv_obj_set_style_radius(heat_box_48_18, 0, 0);
@@ -14381,7 +14455,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_48_19 = lv_obj_create(heat_col_48);
         lv_obj_set_name(heat_box_48_19, "heat_box_48_19");
         lv_obj_set_width(heat_box_48_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_48_19, 1, 0);
+        lv_obj_set_height(heat_box_48_19, 23);
         lv_obj_set_style_bg_color(heat_box_48_19, lv_color_hex(0xffe600), 0);
         lv_obj_set_style_bg_opa(heat_box_48_19, 0, 0);
         lv_obj_set_style_radius(heat_box_48_19, 0, 0);
@@ -14403,7 +14477,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_0 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_0, "heat_box_49_0");
         lv_obj_set_width(heat_box_49_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_0, 1, 0);
+        lv_obj_set_height(heat_box_49_0, 23);
         lv_obj_set_style_bg_color(heat_box_49_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_0, 0, 0);
         lv_obj_set_style_radius(heat_box_49_0, 0, 0);
@@ -14412,7 +14486,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_1 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_1, "heat_box_49_1");
         lv_obj_set_width(heat_box_49_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_1, 1, 0);
+        lv_obj_set_height(heat_box_49_1, 23);
         lv_obj_set_style_bg_color(heat_box_49_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_1, 0, 0);
         lv_obj_set_style_radius(heat_box_49_1, 0, 0);
@@ -14421,7 +14495,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_2 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_2, "heat_box_49_2");
         lv_obj_set_width(heat_box_49_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_2, 1, 0);
+        lv_obj_set_height(heat_box_49_2, 23);
         lv_obj_set_style_bg_color(heat_box_49_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_2, 0, 0);
         lv_obj_set_style_radius(heat_box_49_2, 0, 0);
@@ -14430,7 +14504,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_3 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_3, "heat_box_49_3");
         lv_obj_set_width(heat_box_49_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_3, 1, 0);
+        lv_obj_set_height(heat_box_49_3, 23);
         lv_obj_set_style_bg_color(heat_box_49_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_3, 0, 0);
         lv_obj_set_style_radius(heat_box_49_3, 0, 0);
@@ -14439,7 +14513,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_4 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_4, "heat_box_49_4");
         lv_obj_set_width(heat_box_49_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_4, 1, 0);
+        lv_obj_set_height(heat_box_49_4, 23);
         lv_obj_set_style_bg_color(heat_box_49_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_4, 0, 0);
         lv_obj_set_style_radius(heat_box_49_4, 0, 0);
@@ -14448,7 +14522,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_5 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_5, "heat_box_49_5");
         lv_obj_set_width(heat_box_49_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_5, 1, 0);
+        lv_obj_set_height(heat_box_49_5, 23);
         lv_obj_set_style_bg_color(heat_box_49_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_5, 0, 0);
         lv_obj_set_style_radius(heat_box_49_5, 0, 0);
@@ -14457,7 +14531,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_6 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_6, "heat_box_49_6");
         lv_obj_set_width(heat_box_49_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_6, 1, 0);
+        lv_obj_set_height(heat_box_49_6, 23);
         lv_obj_set_style_bg_color(heat_box_49_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_6, 0, 0);
         lv_obj_set_style_radius(heat_box_49_6, 0, 0);
@@ -14466,7 +14540,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_7 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_7, "heat_box_49_7");
         lv_obj_set_width(heat_box_49_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_7, 1, 0);
+        lv_obj_set_height(heat_box_49_7, 23);
         lv_obj_set_style_bg_color(heat_box_49_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_7, 0, 0);
         lv_obj_set_style_radius(heat_box_49_7, 0, 0);
@@ -14475,7 +14549,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_8 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_8, "heat_box_49_8");
         lv_obj_set_width(heat_box_49_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_8, 1, 0);
+        lv_obj_set_height(heat_box_49_8, 23);
         lv_obj_set_style_bg_color(heat_box_49_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_8, 0, 0);
         lv_obj_set_style_radius(heat_box_49_8, 0, 0);
@@ -14484,7 +14558,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_9 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_9, "heat_box_49_9");
         lv_obj_set_width(heat_box_49_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_9, 1, 0);
+        lv_obj_set_height(heat_box_49_9, 23);
         lv_obj_set_style_bg_color(heat_box_49_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_9, 0, 0);
         lv_obj_set_style_radius(heat_box_49_9, 0, 0);
@@ -14493,7 +14567,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_10 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_10, "heat_box_49_10");
         lv_obj_set_width(heat_box_49_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_10, 1, 0);
+        lv_obj_set_height(heat_box_49_10, 23);
         lv_obj_set_style_bg_color(heat_box_49_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_10, 0, 0);
         lv_obj_set_style_radius(heat_box_49_10, 0, 0);
@@ -14502,7 +14576,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_11 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_11, "heat_box_49_11");
         lv_obj_set_width(heat_box_49_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_11, 1, 0);
+        lv_obj_set_height(heat_box_49_11, 23);
         lv_obj_set_style_bg_color(heat_box_49_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_11, 0, 0);
         lv_obj_set_style_radius(heat_box_49_11, 0, 0);
@@ -14511,7 +14585,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_12 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_12, "heat_box_49_12");
         lv_obj_set_width(heat_box_49_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_12, 1, 0);
+        lv_obj_set_height(heat_box_49_12, 23);
         lv_obj_set_style_bg_color(heat_box_49_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_12, 0, 0);
         lv_obj_set_style_radius(heat_box_49_12, 0, 0);
@@ -14520,7 +14594,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_13 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_13, "heat_box_49_13");
         lv_obj_set_width(heat_box_49_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_13, 1, 0);
+        lv_obj_set_height(heat_box_49_13, 23);
         lv_obj_set_style_bg_color(heat_box_49_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_13, 0, 0);
         lv_obj_set_style_radius(heat_box_49_13, 0, 0);
@@ -14529,7 +14603,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_14 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_14, "heat_box_49_14");
         lv_obj_set_width(heat_box_49_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_14, 1, 0);
+        lv_obj_set_height(heat_box_49_14, 23);
         lv_obj_set_style_bg_color(heat_box_49_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_14, 0, 0);
         lv_obj_set_style_radius(heat_box_49_14, 0, 0);
@@ -14538,7 +14612,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_15 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_15, "heat_box_49_15");
         lv_obj_set_width(heat_box_49_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_15, 1, 0);
+        lv_obj_set_height(heat_box_49_15, 23);
         lv_obj_set_style_bg_color(heat_box_49_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_15, 0, 0);
         lv_obj_set_style_radius(heat_box_49_15, 0, 0);
@@ -14547,7 +14621,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_16 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_16, "heat_box_49_16");
         lv_obj_set_width(heat_box_49_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_16, 1, 0);
+        lv_obj_set_height(heat_box_49_16, 23);
         lv_obj_set_style_bg_color(heat_box_49_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_16, 0, 0);
         lv_obj_set_style_radius(heat_box_49_16, 0, 0);
@@ -14556,7 +14630,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_17 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_17, "heat_box_49_17");
         lv_obj_set_width(heat_box_49_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_17, 1, 0);
+        lv_obj_set_height(heat_box_49_17, 23);
         lv_obj_set_style_bg_color(heat_box_49_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_17, 0, 0);
         lv_obj_set_style_radius(heat_box_49_17, 0, 0);
@@ -14565,7 +14639,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_18 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_18, "heat_box_49_18");
         lv_obj_set_width(heat_box_49_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_18, 1, 0);
+        lv_obj_set_height(heat_box_49_18, 23);
         lv_obj_set_style_bg_color(heat_box_49_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_18, 0, 0);
         lv_obj_set_style_radius(heat_box_49_18, 0, 0);
@@ -14574,7 +14648,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_49_19 = lv_obj_create(heat_col_49);
         lv_obj_set_name(heat_box_49_19, "heat_box_49_19");
         lv_obj_set_width(heat_box_49_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_49_19, 1, 0);
+        lv_obj_set_height(heat_box_49_19, 23);
         lv_obj_set_style_bg_color(heat_box_49_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_49_19, 0, 0);
         lv_obj_set_style_radius(heat_box_49_19, 0, 0);
@@ -14596,7 +14670,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_0 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_0, "heat_box_50_0");
         lv_obj_set_width(heat_box_50_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_0, 1, 0);
+        lv_obj_set_height(heat_box_50_0, 23);
         lv_obj_set_style_bg_color(heat_box_50_0, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_0, 0, 0);
         lv_obj_set_style_radius(heat_box_50_0, 0, 0);
@@ -14605,7 +14679,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_1 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_1, "heat_box_50_1");
         lv_obj_set_width(heat_box_50_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_1, 1, 0);
+        lv_obj_set_height(heat_box_50_1, 23);
         lv_obj_set_style_bg_color(heat_box_50_1, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_1, 0, 0);
         lv_obj_set_style_radius(heat_box_50_1, 0, 0);
@@ -14614,7 +14688,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_2 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_2, "heat_box_50_2");
         lv_obj_set_width(heat_box_50_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_2, 1, 0);
+        lv_obj_set_height(heat_box_50_2, 23);
         lv_obj_set_style_bg_color(heat_box_50_2, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_2, 0, 0);
         lv_obj_set_style_radius(heat_box_50_2, 0, 0);
@@ -14623,7 +14697,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_3 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_3, "heat_box_50_3");
         lv_obj_set_width(heat_box_50_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_3, 1, 0);
+        lv_obj_set_height(heat_box_50_3, 23);
         lv_obj_set_style_bg_color(heat_box_50_3, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_3, 0, 0);
         lv_obj_set_style_radius(heat_box_50_3, 0, 0);
@@ -14632,7 +14706,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_4 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_4, "heat_box_50_4");
         lv_obj_set_width(heat_box_50_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_4, 1, 0);
+        lv_obj_set_height(heat_box_50_4, 23);
         lv_obj_set_style_bg_color(heat_box_50_4, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_4, 0, 0);
         lv_obj_set_style_radius(heat_box_50_4, 0, 0);
@@ -14641,7 +14715,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_5 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_5, "heat_box_50_5");
         lv_obj_set_width(heat_box_50_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_5, 1, 0);
+        lv_obj_set_height(heat_box_50_5, 23);
         lv_obj_set_style_bg_color(heat_box_50_5, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_5, 0, 0);
         lv_obj_set_style_radius(heat_box_50_5, 0, 0);
@@ -14650,7 +14724,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_6 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_6, "heat_box_50_6");
         lv_obj_set_width(heat_box_50_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_6, 1, 0);
+        lv_obj_set_height(heat_box_50_6, 23);
         lv_obj_set_style_bg_color(heat_box_50_6, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_6, 0, 0);
         lv_obj_set_style_radius(heat_box_50_6, 0, 0);
@@ -14659,7 +14733,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_7 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_7, "heat_box_50_7");
         lv_obj_set_width(heat_box_50_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_7, 1, 0);
+        lv_obj_set_height(heat_box_50_7, 23);
         lv_obj_set_style_bg_color(heat_box_50_7, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_7, 0, 0);
         lv_obj_set_style_radius(heat_box_50_7, 0, 0);
@@ -14668,7 +14742,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_8 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_8, "heat_box_50_8");
         lv_obj_set_width(heat_box_50_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_8, 1, 0);
+        lv_obj_set_height(heat_box_50_8, 23);
         lv_obj_set_style_bg_color(heat_box_50_8, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_8, 0, 0);
         lv_obj_set_style_radius(heat_box_50_8, 0, 0);
@@ -14677,7 +14751,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_9 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_9, "heat_box_50_9");
         lv_obj_set_width(heat_box_50_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_9, 1, 0);
+        lv_obj_set_height(heat_box_50_9, 23);
         lv_obj_set_style_bg_color(heat_box_50_9, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_9, 0, 0);
         lv_obj_set_style_radius(heat_box_50_9, 0, 0);
@@ -14686,7 +14760,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_10 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_10, "heat_box_50_10");
         lv_obj_set_width(heat_box_50_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_10, 1, 0);
+        lv_obj_set_height(heat_box_50_10, 23);
         lv_obj_set_style_bg_color(heat_box_50_10, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_10, 0, 0);
         lv_obj_set_style_radius(heat_box_50_10, 0, 0);
@@ -14695,7 +14769,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_11 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_11, "heat_box_50_11");
         lv_obj_set_width(heat_box_50_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_11, 1, 0);
+        lv_obj_set_height(heat_box_50_11, 23);
         lv_obj_set_style_bg_color(heat_box_50_11, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_11, 0, 0);
         lv_obj_set_style_radius(heat_box_50_11, 0, 0);
@@ -14704,7 +14778,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_12 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_12, "heat_box_50_12");
         lv_obj_set_width(heat_box_50_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_12, 1, 0);
+        lv_obj_set_height(heat_box_50_12, 23);
         lv_obj_set_style_bg_color(heat_box_50_12, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_12, 0, 0);
         lv_obj_set_style_radius(heat_box_50_12, 0, 0);
@@ -14713,7 +14787,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_13 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_13, "heat_box_50_13");
         lv_obj_set_width(heat_box_50_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_13, 1, 0);
+        lv_obj_set_height(heat_box_50_13, 23);
         lv_obj_set_style_bg_color(heat_box_50_13, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_13, 0, 0);
         lv_obj_set_style_radius(heat_box_50_13, 0, 0);
@@ -14722,7 +14796,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_14 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_14, "heat_box_50_14");
         lv_obj_set_width(heat_box_50_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_14, 1, 0);
+        lv_obj_set_height(heat_box_50_14, 23);
         lv_obj_set_style_bg_color(heat_box_50_14, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_14, 0, 0);
         lv_obj_set_style_radius(heat_box_50_14, 0, 0);
@@ -14731,7 +14805,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_15 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_15, "heat_box_50_15");
         lv_obj_set_width(heat_box_50_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_15, 1, 0);
+        lv_obj_set_height(heat_box_50_15, 23);
         lv_obj_set_style_bg_color(heat_box_50_15, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_15, 0, 0);
         lv_obj_set_style_radius(heat_box_50_15, 0, 0);
@@ -14740,7 +14814,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_16 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_16, "heat_box_50_16");
         lv_obj_set_width(heat_box_50_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_16, 1, 0);
+        lv_obj_set_height(heat_box_50_16, 23);
         lv_obj_set_style_bg_color(heat_box_50_16, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_16, 0, 0);
         lv_obj_set_style_radius(heat_box_50_16, 0, 0);
@@ -14749,7 +14823,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_17 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_17, "heat_box_50_17");
         lv_obj_set_width(heat_box_50_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_17, 1, 0);
+        lv_obj_set_height(heat_box_50_17, 23);
         lv_obj_set_style_bg_color(heat_box_50_17, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_17, 0, 0);
         lv_obj_set_style_radius(heat_box_50_17, 0, 0);
@@ -14758,7 +14832,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_18 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_18, "heat_box_50_18");
         lv_obj_set_width(heat_box_50_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_18, 1, 0);
+        lv_obj_set_height(heat_box_50_18, 23);
         lv_obj_set_style_bg_color(heat_box_50_18, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_18, 0, 0);
         lv_obj_set_style_radius(heat_box_50_18, 0, 0);
@@ -14767,7 +14841,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_50_19 = lv_obj_create(heat_col_50);
         lv_obj_set_name(heat_box_50_19, "heat_box_50_19");
         lv_obj_set_width(heat_box_50_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_50_19, 1, 0);
+        lv_obj_set_height(heat_box_50_19, 23);
         lv_obj_set_style_bg_color(heat_box_50_19, lv_color_hex(0xff2800), 0);
         lv_obj_set_style_bg_opa(heat_box_50_19, 0, 0);
         lv_obj_set_style_radius(heat_box_50_19, 0, 0);
@@ -14789,7 +14863,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_0 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_0, "heat_box_51_0");
         lv_obj_set_width(heat_box_51_0, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_0, 1, 0);
+        lv_obj_set_height(heat_box_51_0, 23);
         lv_obj_set_style_bg_color(heat_box_51_0, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_0, 0, 0);
         lv_obj_set_style_radius(heat_box_51_0, 0, 0);
@@ -14798,7 +14872,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_1 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_1, "heat_box_51_1");
         lv_obj_set_width(heat_box_51_1, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_1, 1, 0);
+        lv_obj_set_height(heat_box_51_1, 23);
         lv_obj_set_style_bg_color(heat_box_51_1, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_1, 0, 0);
         lv_obj_set_style_radius(heat_box_51_1, 0, 0);
@@ -14807,7 +14881,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_2 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_2, "heat_box_51_2");
         lv_obj_set_width(heat_box_51_2, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_2, 1, 0);
+        lv_obj_set_height(heat_box_51_2, 23);
         lv_obj_set_style_bg_color(heat_box_51_2, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_2, 0, 0);
         lv_obj_set_style_radius(heat_box_51_2, 0, 0);
@@ -14816,7 +14890,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_3 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_3, "heat_box_51_3");
         lv_obj_set_width(heat_box_51_3, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_3, 1, 0);
+        lv_obj_set_height(heat_box_51_3, 23);
         lv_obj_set_style_bg_color(heat_box_51_3, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_3, 0, 0);
         lv_obj_set_style_radius(heat_box_51_3, 0, 0);
@@ -14825,7 +14899,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_4 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_4, "heat_box_51_4");
         lv_obj_set_width(heat_box_51_4, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_4, 1, 0);
+        lv_obj_set_height(heat_box_51_4, 23);
         lv_obj_set_style_bg_color(heat_box_51_4, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_4, 0, 0);
         lv_obj_set_style_radius(heat_box_51_4, 0, 0);
@@ -14834,7 +14908,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_5 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_5, "heat_box_51_5");
         lv_obj_set_width(heat_box_51_5, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_5, 1, 0);
+        lv_obj_set_height(heat_box_51_5, 23);
         lv_obj_set_style_bg_color(heat_box_51_5, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_5, 0, 0);
         lv_obj_set_style_radius(heat_box_51_5, 0, 0);
@@ -14843,7 +14917,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_6 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_6, "heat_box_51_6");
         lv_obj_set_width(heat_box_51_6, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_6, 1, 0);
+        lv_obj_set_height(heat_box_51_6, 23);
         lv_obj_set_style_bg_color(heat_box_51_6, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_6, 0, 0);
         lv_obj_set_style_radius(heat_box_51_6, 0, 0);
@@ -14852,7 +14926,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_7 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_7, "heat_box_51_7");
         lv_obj_set_width(heat_box_51_7, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_7, 1, 0);
+        lv_obj_set_height(heat_box_51_7, 23);
         lv_obj_set_style_bg_color(heat_box_51_7, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_7, 0, 0);
         lv_obj_set_style_radius(heat_box_51_7, 0, 0);
@@ -14861,7 +14935,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_8 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_8, "heat_box_51_8");
         lv_obj_set_width(heat_box_51_8, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_8, 1, 0);
+        lv_obj_set_height(heat_box_51_8, 23);
         lv_obj_set_style_bg_color(heat_box_51_8, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_8, 0, 0);
         lv_obj_set_style_radius(heat_box_51_8, 0, 0);
@@ -14870,7 +14944,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_9 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_9, "heat_box_51_9");
         lv_obj_set_width(heat_box_51_9, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_9, 1, 0);
+        lv_obj_set_height(heat_box_51_9, 23);
         lv_obj_set_style_bg_color(heat_box_51_9, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_9, 0, 0);
         lv_obj_set_style_radius(heat_box_51_9, 0, 0);
@@ -14879,7 +14953,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_10 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_10, "heat_box_51_10");
         lv_obj_set_width(heat_box_51_10, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_10, 1, 0);
+        lv_obj_set_height(heat_box_51_10, 23);
         lv_obj_set_style_bg_color(heat_box_51_10, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_10, 0, 0);
         lv_obj_set_style_radius(heat_box_51_10, 0, 0);
@@ -14888,7 +14962,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_11 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_11, "heat_box_51_11");
         lv_obj_set_width(heat_box_51_11, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_11, 1, 0);
+        lv_obj_set_height(heat_box_51_11, 23);
         lv_obj_set_style_bg_color(heat_box_51_11, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_11, 0, 0);
         lv_obj_set_style_radius(heat_box_51_11, 0, 0);
@@ -14897,7 +14971,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_12 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_12, "heat_box_51_12");
         lv_obj_set_width(heat_box_51_12, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_12, 1, 0);
+        lv_obj_set_height(heat_box_51_12, 23);
         lv_obj_set_style_bg_color(heat_box_51_12, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_12, 0, 0);
         lv_obj_set_style_radius(heat_box_51_12, 0, 0);
@@ -14906,7 +14980,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_13 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_13, "heat_box_51_13");
         lv_obj_set_width(heat_box_51_13, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_13, 1, 0);
+        lv_obj_set_height(heat_box_51_13, 23);
         lv_obj_set_style_bg_color(heat_box_51_13, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_13, 0, 0);
         lv_obj_set_style_radius(heat_box_51_13, 0, 0);
@@ -14915,7 +14989,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_14 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_14, "heat_box_51_14");
         lv_obj_set_width(heat_box_51_14, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_14, 1, 0);
+        lv_obj_set_height(heat_box_51_14, 23);
         lv_obj_set_style_bg_color(heat_box_51_14, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_14, 0, 0);
         lv_obj_set_style_radius(heat_box_51_14, 0, 0);
@@ -14924,7 +14998,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_15 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_15, "heat_box_51_15");
         lv_obj_set_width(heat_box_51_15, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_15, 1, 0);
+        lv_obj_set_height(heat_box_51_15, 23);
         lv_obj_set_style_bg_color(heat_box_51_15, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_15, 0, 0);
         lv_obj_set_style_radius(heat_box_51_15, 0, 0);
@@ -14933,7 +15007,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_16 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_16, "heat_box_51_16");
         lv_obj_set_width(heat_box_51_16, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_16, 1, 0);
+        lv_obj_set_height(heat_box_51_16, 23);
         lv_obj_set_style_bg_color(heat_box_51_16, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_16, 0, 0);
         lv_obj_set_style_radius(heat_box_51_16, 0, 0);
@@ -14942,7 +15016,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_17 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_17, "heat_box_51_17");
         lv_obj_set_width(heat_box_51_17, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_17, 1, 0);
+        lv_obj_set_height(heat_box_51_17, 23);
         lv_obj_set_style_bg_color(heat_box_51_17, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_17, 0, 0);
         lv_obj_set_style_radius(heat_box_51_17, 0, 0);
@@ -14951,7 +15025,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_18 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_18, "heat_box_51_18");
         lv_obj_set_width(heat_box_51_18, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_18, 1, 0);
+        lv_obj_set_height(heat_box_51_18, 23);
         lv_obj_set_style_bg_color(heat_box_51_18, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_18, 0, 0);
         lv_obj_set_style_radius(heat_box_51_18, 0, 0);
@@ -14960,7 +15034,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_t * heat_box_51_19 = lv_obj_create(heat_col_51);
         lv_obj_set_name(heat_box_51_19, "heat_box_51_19");
         lv_obj_set_width(heat_box_51_19, lv_pct(100));
-        lv_obj_set_style_flex_grow(heat_box_51_19, 1, 0);
+        lv_obj_set_height(heat_box_51_19, 23);
         lv_obj_set_style_bg_color(heat_box_51_19, lv_color_hex(0xff8c00), 0);
         lv_obj_set_style_bg_opa(heat_box_51_19, 0, 0);
         lv_obj_set_style_radius(heat_box_51_19, 0, 0);
@@ -18086,12 +18160,21 @@ lv_obj_t * wifi_create(void)
         lv_obj_set_height(btn_csi_calib, 34);
         lv_obj_set_style_radius(btn_csi_calib, 50, 0);
         lv_obj_set_style_bg_color(btn_csi_calib, lv_color_hex(0x54dfff), 0);
-        lv_obj_set_style_border_width(btn_csi_calib, 0, 0);
+        lv_obj_set_style_border_width(btn_csi_calib, 1, 0);
+        lv_obj_set_style_shadow_color(btn_csi_calib, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_csi_calib, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_csi_calib, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_csi_calib, 120, 0);
+        lv_obj_set_style_border_color(btn_csi_calib, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_csi_calib, 85, 0);
+        lv_obj_add_style(btn_csi_calib, &wifi_btn_press, LV_STATE_PRESSED);
         lv_obj_t * lbl_csi_calib = lv_label_create(btn_csi_calib);
         lv_obj_set_name(lbl_csi_calib, "lbl_csi_calib");
         lv_label_set_text(lbl_csi_calib, "Calibrate (15s)");
         lv_obj_set_align(lbl_csi_calib, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lbl_csi_calib, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lbl_csi_calib, false);
+        lv_obj_set_scrollable(lbl_csi_calib, false);
 
         lv_obj_t * btn_sens_minus = lv_button_create(lv_obj_173);
         lv_obj_set_name(btn_sens_minus, "btn_sens_minus");
@@ -18099,11 +18182,20 @@ lv_obj_t * wifi_create(void)
         lv_obj_set_height(btn_sens_minus, 34);
         lv_obj_set_style_radius(btn_sens_minus, 50, 0);
         lv_obj_set_style_bg_color(btn_sens_minus, lv_color_hex(0x263852), 0);
-        lv_obj_set_style_border_width(btn_sens_minus, 0, 0);
+        lv_obj_set_style_border_width(btn_sens_minus, 1, 0);
+        lv_obj_set_style_shadow_color(btn_sens_minus, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_sens_minus, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_sens_minus, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_sens_minus, 120, 0);
+        lv_obj_set_style_border_color(btn_sens_minus, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_sens_minus, 85, 0);
+        lv_obj_add_style(btn_sens_minus, &wifi_btn_press, LV_STATE_PRESSED);
         lv_obj_t * lv_label_79 = lv_label_create(btn_sens_minus);
         lv_label_set_text(lv_label_79, "-");
         lv_obj_set_align(lv_label_79, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_79, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_79, false);
+        lv_obj_set_scrollable(lv_label_79, false);
 
         lv_obj_t * lbl_csi_sens = lv_label_create(lv_obj_173);
         lv_obj_set_name(lbl_csi_sens, "lbl_csi_sens");
@@ -18116,11 +18208,20 @@ lv_obj_t * wifi_create(void)
         lv_obj_set_height(btn_sens_plus, 34);
         lv_obj_set_style_radius(btn_sens_plus, 50, 0);
         lv_obj_set_style_bg_color(btn_sens_plus, lv_color_hex(0x263852), 0);
-        lv_obj_set_style_border_width(btn_sens_plus, 0, 0);
+        lv_obj_set_style_border_width(btn_sens_plus, 1, 0);
+        lv_obj_set_style_shadow_color(btn_sens_plus, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_sens_plus, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_sens_plus, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_sens_plus, 120, 0);
+        lv_obj_set_style_border_color(btn_sens_plus, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_sens_plus, 85, 0);
+        lv_obj_add_style(btn_sens_plus, &wifi_btn_press, LV_STATE_PRESSED);
         lv_obj_t * lv_label_80 = lv_label_create(btn_sens_plus);
         lv_label_set_text(lv_label_80, "+");
         lv_obj_set_align(lv_label_80, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_80, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_80, false);
+        lv_obj_set_scrollable(lv_label_80, false);
 
         lv_obj_t * lv_tabview_tab_9 = lv_tabview_add_tab(csi_sub_tabview, "Info");
         lv_obj_set_scrollable(lv_tabview_tab_9, true);
@@ -18277,7 +18378,7 @@ lv_obj_t * wifi_create(void)
         lv_obj_set_width(btn_info_ping, lv_pct(100));
         lv_obj_set_height(btn_info_ping, LV_SIZE_CONTENT);
         lv_obj_set_style_bg_color(btn_info_ping, lv_color_hex(0x14212e), 0);
-        lv_obj_set_style_border_width(btn_info_ping, 0, 0);
+        lv_obj_set_style_border_width(btn_info_ping, 1, 0);
         lv_obj_set_style_radius(btn_info_ping, 50, 0);
         lv_obj_set_style_pad_left(btn_info_ping, 10, 0);
         lv_obj_set_style_pad_right(btn_info_ping, 10, 0);
@@ -18287,21 +18388,32 @@ lv_obj_t * wifi_create(void)
         lv_obj_set_style_flex_flow(btn_info_ping, LV_FLEX_FLOW_ROW, 0);
         lv_obj_set_style_flex_main_place(btn_info_ping, LV_FLEX_ALIGN_SPACE_BETWEEN, 0);
         lv_obj_set_style_flex_cross_place(btn_info_ping, LV_FLEX_ALIGN_CENTER, 0);
+        lv_obj_set_style_shadow_color(btn_info_ping, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_info_ping, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_info_ping, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_info_ping, 120, 0);
+        lv_obj_set_style_border_color(btn_info_ping, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_info_ping, 85, 0);
+        lv_obj_add_style(btn_info_ping, &wifi_btn_press, LV_STATE_PRESSED);
         lv_obj_t * lv_label_87 = lv_label_create(btn_info_ping);
         lv_label_set_text(lv_label_87, "Ping Interval");
         lv_obj_set_style_text_color(lv_label_87, lv_color_hex(0x8ea4b8), 0);
+        lv_obj_set_clickable(lv_label_87, false);
+        lv_obj_set_scrollable(lv_label_87, false);
 
         lv_obj_t * lbl_info_ping = lv_label_create(btn_info_ping);
         lv_obj_set_name(lbl_info_ping, "lbl_info_ping");
         lv_label_set_text(lbl_info_ping, "25 ms >");
         lv_obj_set_style_text_color(lbl_info_ping, lv_color_hex(0x54dfff), 0);
+        lv_obj_set_clickable(lbl_info_ping, false);
+        lv_obj_set_scrollable(lbl_info_ping, false);
 
         lv_obj_t * btn_info_source = lv_button_create(lv_tabview_tab_9);
         lv_obj_set_name(btn_info_source, "btn_info_source");
         lv_obj_set_width(btn_info_source, lv_pct(100));
         lv_obj_set_height(btn_info_source, LV_SIZE_CONTENT);
         lv_obj_set_style_bg_color(btn_info_source, lv_color_hex(0x14212e), 0);
-        lv_obj_set_style_border_width(btn_info_source, 0, 0);
+        lv_obj_set_style_border_width(btn_info_source, 1, 0);
         lv_obj_set_style_radius(btn_info_source, 50, 0);
         lv_obj_set_style_pad_left(btn_info_source, 10, 0);
         lv_obj_set_style_pad_right(btn_info_source, 10, 0);
@@ -18311,21 +18423,32 @@ lv_obj_t * wifi_create(void)
         lv_obj_set_style_flex_flow(btn_info_source, LV_FLEX_FLOW_ROW, 0);
         lv_obj_set_style_flex_main_place(btn_info_source, LV_FLEX_ALIGN_SPACE_BETWEEN, 0);
         lv_obj_set_style_flex_cross_place(btn_info_source, LV_FLEX_ALIGN_CENTER, 0);
+        lv_obj_set_style_shadow_color(btn_info_source, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_info_source, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_info_source, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_info_source, 120, 0);
+        lv_obj_set_style_border_color(btn_info_source, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_info_source, 85, 0);
+        lv_obj_add_style(btn_info_source, &wifi_btn_press, LV_STATE_PRESSED);
         lv_obj_t * lv_label_88 = lv_label_create(btn_info_source);
         lv_label_set_text(lv_label_88, "Source Filter");
         lv_obj_set_style_text_color(lv_label_88, lv_color_hex(0x8ea4b8), 0);
+        lv_obj_set_clickable(lv_label_88, false);
+        lv_obj_set_scrollable(lv_label_88, false);
 
         lv_obj_t * lbl_info_source = lv_label_create(btn_info_source);
         lv_obj_set_name(lbl_info_source, "lbl_info_source");
         lv_label_set_text(lbl_info_source, "Router only >");
         lv_obj_set_style_text_color(lbl_info_source, lv_color_hex(0x54dfff), 0);
+        lv_obj_set_clickable(lbl_info_source, false);
+        lv_obj_set_scrollable(lbl_info_source, false);
 
         lv_obj_t * btn_info_filter = lv_button_create(lv_tabview_tab_9);
         lv_obj_set_name(btn_info_filter, "btn_info_filter");
         lv_obj_set_width(btn_info_filter, lv_pct(100));
         lv_obj_set_height(btn_info_filter, LV_SIZE_CONTENT);
         lv_obj_set_style_bg_color(btn_info_filter, lv_color_hex(0x14212e), 0);
-        lv_obj_set_style_border_width(btn_info_filter, 0, 0);
+        lv_obj_set_style_border_width(btn_info_filter, 1, 0);
         lv_obj_set_style_radius(btn_info_filter, 50, 0);
         lv_obj_set_style_pad_left(btn_info_filter, 10, 0);
         lv_obj_set_style_pad_right(btn_info_filter, 10, 0);
@@ -18335,14 +18458,25 @@ lv_obj_t * wifi_create(void)
         lv_obj_set_style_flex_flow(btn_info_filter, LV_FLEX_FLOW_ROW, 0);
         lv_obj_set_style_flex_main_place(btn_info_filter, LV_FLEX_ALIGN_SPACE_BETWEEN, 0);
         lv_obj_set_style_flex_cross_place(btn_info_filter, LV_FLEX_ALIGN_CENTER, 0);
+        lv_obj_set_style_shadow_color(btn_info_filter, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_info_filter, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_info_filter, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_info_filter, 120, 0);
+        lv_obj_set_style_border_color(btn_info_filter, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_info_filter, 85, 0);
+        lv_obj_add_style(btn_info_filter, &wifi_btn_press, LV_STATE_PRESSED);
         lv_obj_t * lv_label_89 = lv_label_create(btn_info_filter);
         lv_label_set_text(lv_label_89, "CSI Channel Filter");
         lv_obj_set_style_text_color(lv_label_89, lv_color_hex(0x8ea4b8), 0);
+        lv_obj_set_clickable(lv_label_89, false);
+        lv_obj_set_scrollable(lv_label_89, false);
 
         lv_obj_t * lbl_info_filter = lv_label_create(btn_info_filter);
         lv_obj_set_name(lbl_info_filter, "lbl_info_filter");
         lv_label_set_text(lbl_info_filter, "Raw >");
         lv_obj_set_style_text_color(lbl_info_filter, lv_color_hex(0x54dfff), 0);
+        lv_obj_set_clickable(lbl_info_filter, false);
+        lv_obj_set_scrollable(lbl_info_filter, false);
 
         lv_obj_t * lv_obj_180 = lv_obj_create(lv_tabview_tab_4);
         lv_obj_set_width(lv_obj_180, lv_pct(100));

@@ -48,7 +48,8 @@ lv_obj_t * music_create(void)
         lv_style_init(&media_slider_ind);
         lv_style_init(&music_tab_checked);
 
-        lv_style_set_opa(&media_btn_press, 180);
+        lv_style_set_opa(&media_btn_press, 210);
+        lv_style_set_translate_y(&media_btn_press, 2);
         lv_style_set_bg_color(&media_slider_knob, lv_color_hex(0xffffff));
         lv_style_set_bg_opa(&media_slider_knob, 255);
         lv_style_set_border_color(&media_slider_knob, lv_color_hex(0x54dfff));
@@ -248,6 +249,10 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_border_color(btn_music_shuf, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(btn_music_shuf, 1, 0);
         lv_obj_set_style_radius(btn_music_shuf, 50, 0);
+        lv_obj_set_style_shadow_color(btn_music_shuf, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_music_shuf, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_music_shuf, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_music_shuf, 120, 0);
         lv_obj_remove_theme(btn_music_shuf, LV_PART_MAIN);
         lv_obj_remove_theme(btn_music_shuf, LV_STATE_PRESSED);
         lv_obj_add_style(btn_music_shuf, &media_btn_press, LV_STATE_PRESSED);
@@ -255,6 +260,8 @@ lv_obj_t * music_create(void)
         lv_label_set_text(lv_label_1, "");
         lv_obj_set_align(lv_label_1, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_1, lv_color_hex(0x8ea4b8), 0);
+        lv_obj_set_clickable(lv_label_1, false);
+        lv_obj_set_scrollable(lv_label_1, false);
 
         lv_obj_t * btn_music_prev = lv_button_create(lv_obj_8);
         lv_obj_set_name(btn_music_prev, "btn_music_prev");
@@ -265,6 +272,10 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_border_color(btn_music_prev, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(btn_music_prev, 1, 0);
         lv_obj_set_style_radius(btn_music_prev, 50, 0);
+        lv_obj_set_style_shadow_color(btn_music_prev, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_music_prev, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_music_prev, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_music_prev, 120, 0);
         lv_obj_remove_theme(btn_music_prev, LV_PART_MAIN);
         lv_obj_remove_theme(btn_music_prev, LV_STATE_PRESSED);
         lv_obj_add_style(btn_music_prev, &media_btn_press, LV_STATE_PRESSED);
@@ -272,6 +283,8 @@ lv_obj_t * music_create(void)
         lv_label_set_text(lv_label_2, "");
         lv_obj_set_align(lv_label_2, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_2, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_2, false);
+        lv_obj_set_scrollable(lv_label_2, false);
 
         lv_obj_t * btn_music_play = lv_button_create(lv_obj_8);
         lv_obj_set_name(btn_music_play, "btn_music_play");
@@ -279,8 +292,14 @@ lv_obj_t * music_create(void)
         lv_obj_set_height(btn_music_play, 64);
         lv_obj_set_style_bg_color(btn_music_play, lv_color_hex(0x54dfff), 0);
         lv_obj_set_style_bg_opa(btn_music_play, 255, 0);
-        lv_obj_set_style_border_width(btn_music_play, 0, 0);
+        lv_obj_set_style_border_width(btn_music_play, 1, 0);
         lv_obj_set_style_radius(btn_music_play, 50, 0);
+        lv_obj_set_style_shadow_color(btn_music_play, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_music_play, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_music_play, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_music_play, 120, 0);
+        lv_obj_set_style_border_color(btn_music_play, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_music_play, 85, 0);
         lv_obj_remove_theme(btn_music_play, LV_PART_MAIN);
         lv_obj_remove_theme(btn_music_play, LV_STATE_PRESSED);
         lv_obj_add_style(btn_music_play, &media_btn_press, LV_STATE_PRESSED);
@@ -289,6 +308,8 @@ lv_obj_t * music_create(void)
         lv_label_set_text(lbl_music_play_ico, "");
         lv_obj_set_align(lbl_music_play_ico, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lbl_music_play_ico, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lbl_music_play_ico, false);
+        lv_obj_set_scrollable(lbl_music_play_ico, false);
 
         lv_obj_t * btn_music_next = lv_button_create(lv_obj_8);
         lv_obj_set_name(btn_music_next, "btn_music_next");
@@ -299,6 +320,10 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_border_color(btn_music_next, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(btn_music_next, 1, 0);
         lv_obj_set_style_radius(btn_music_next, 50, 0);
+        lv_obj_set_style_shadow_color(btn_music_next, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_music_next, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_music_next, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_music_next, 120, 0);
         lv_obj_remove_theme(btn_music_next, LV_PART_MAIN);
         lv_obj_remove_theme(btn_music_next, LV_STATE_PRESSED);
         lv_obj_add_style(btn_music_next, &media_btn_press, LV_STATE_PRESSED);
@@ -306,6 +331,8 @@ lv_obj_t * music_create(void)
         lv_label_set_text(lv_label_3, "");
         lv_obj_set_align(lv_label_3, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_3, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_3, false);
+        lv_obj_set_scrollable(lv_label_3, false);
 
         lv_obj_t * btn_music_loop = lv_button_create(lv_obj_8);
         lv_obj_set_name(btn_music_loop, "btn_music_loop");
@@ -316,6 +343,10 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_border_color(btn_music_loop, lv_color_hex(0x54dfff), 0);
         lv_obj_set_style_border_width(btn_music_loop, 1, 0);
         lv_obj_set_style_radius(btn_music_loop, 50, 0);
+        lv_obj_set_style_shadow_color(btn_music_loop, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_music_loop, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_music_loop, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_music_loop, 120, 0);
         lv_obj_remove_theme(btn_music_loop, LV_PART_MAIN);
         lv_obj_remove_theme(btn_music_loop, LV_STATE_PRESSED);
         lv_obj_add_style(btn_music_loop, &media_btn_press, LV_STATE_PRESSED);
@@ -323,6 +354,8 @@ lv_obj_t * music_create(void)
         lv_label_set_text(lv_label_4, "");
         lv_obj_set_align(lv_label_4, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_4, lv_color_hex(0x54dfff), 0);
+        lv_obj_set_clickable(lv_label_4, false);
+        lv_obj_set_scrollable(lv_label_4, false);
 
         lv_obj_t * list_music_tracks = lv_obj_create(lv_tabview_tab_0);
         lv_obj_set_name(list_music_tracks, "list_music_tracks");
@@ -350,6 +383,10 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_radius(track_1, 50, 0);
         lv_obj_set_style_pad_left(track_1, 16, 0);
         lv_obj_set_style_pad_right(track_1, 16, 0);
+        lv_obj_set_style_shadow_color(track_1, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(track_1, 12, 0);
+        lv_obj_set_style_shadow_offset_y(track_1, 4, 0);
+        lv_obj_set_style_shadow_opa(track_1, 120, 0);
         lv_obj_remove_theme(track_1, LV_PART_MAIN);
         lv_obj_remove_theme(track_1, LV_STATE_PRESSED);
         lv_obj_add_style(track_1, &media_btn_press, LV_STATE_PRESSED);
@@ -357,11 +394,15 @@ lv_obj_t * music_create(void)
         lv_obj_set_align(lv_label_5, LV_ALIGN_LEFT_MID);
         lv_label_set_text(lv_label_5, "   01. Midnight Synthwave");
         lv_obj_set_style_text_color(lv_label_5, lv_color_hex(0x54dfff), 0);
+        lv_obj_set_clickable(lv_label_5, false);
+        lv_obj_set_scrollable(lv_label_5, false);
 
         lv_obj_t * lv_label_6 = lv_label_create(track_1);
         lv_obj_set_align(lv_label_6, LV_ALIGN_RIGHT_MID);
         lv_label_set_text(lv_label_6, "03:58");
         lv_obj_set_style_text_color(lv_label_6, lv_color_hex(0x54dfff), 0);
+        lv_obj_set_clickable(lv_label_6, false);
+        lv_obj_set_scrollable(lv_label_6, false);
 
         lv_obj_t * track_2 = lv_button_create(list_music_tracks);
         lv_obj_set_name(track_2, "track_2");
@@ -374,6 +415,10 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_radius(track_2, 50, 0);
         lv_obj_set_style_pad_left(track_2, 16, 0);
         lv_obj_set_style_pad_right(track_2, 16, 0);
+        lv_obj_set_style_shadow_color(track_2, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(track_2, 12, 0);
+        lv_obj_set_style_shadow_offset_y(track_2, 4, 0);
+        lv_obj_set_style_shadow_opa(track_2, 120, 0);
         lv_obj_remove_theme(track_2, LV_PART_MAIN);
         lv_obj_remove_theme(track_2, LV_STATE_PRESSED);
         lv_obj_add_style(track_2, &media_btn_press, LV_STATE_PRESSED);
@@ -381,11 +426,15 @@ lv_obj_t * music_create(void)
         lv_obj_set_align(lv_label_7, LV_ALIGN_LEFT_MID);
         lv_label_set_text(lv_label_7, "   02. Neon Horizon (Lo-Fi)");
         lv_obj_set_style_text_color(lv_label_7, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_7, false);
+        lv_obj_set_scrollable(lv_label_7, false);
 
         lv_obj_t * lv_label_8 = lv_label_create(track_2);
         lv_obj_set_align(lv_label_8, LV_ALIGN_RIGHT_MID);
         lv_label_set_text(lv_label_8, "04:15");
         lv_obj_set_style_text_color(lv_label_8, lv_color_hex(0x8ea4b8), 0);
+        lv_obj_set_clickable(lv_label_8, false);
+        lv_obj_set_scrollable(lv_label_8, false);
 
         lv_obj_t * track_3 = lv_button_create(list_music_tracks);
         lv_obj_set_name(track_3, "track_3");
@@ -398,6 +447,10 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_radius(track_3, 50, 0);
         lv_obj_set_style_pad_left(track_3, 16, 0);
         lv_obj_set_style_pad_right(track_3, 16, 0);
+        lv_obj_set_style_shadow_color(track_3, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(track_3, 12, 0);
+        lv_obj_set_style_shadow_offset_y(track_3, 4, 0);
+        lv_obj_set_style_shadow_opa(track_3, 120, 0);
         lv_obj_remove_theme(track_3, LV_PART_MAIN);
         lv_obj_remove_theme(track_3, LV_STATE_PRESSED);
         lv_obj_add_style(track_3, &media_btn_press, LV_STATE_PRESSED);
@@ -405,11 +458,15 @@ lv_obj_t * music_create(void)
         lv_obj_set_align(lv_label_9, LV_ALIGN_LEFT_MID);
         lv_label_set_text(lv_label_9, "   03. Saigon Rainy Night");
         lv_obj_set_style_text_color(lv_label_9, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_9, false);
+        lv_obj_set_scrollable(lv_label_9, false);
 
         lv_obj_t * lv_label_10 = lv_label_create(track_3);
         lv_obj_set_align(lv_label_10, LV_ALIGN_RIGHT_MID);
         lv_label_set_text(lv_label_10, "03:24");
         lv_obj_set_style_text_color(lv_label_10, lv_color_hex(0x8ea4b8), 0);
+        lv_obj_set_clickable(lv_label_10, false);
+        lv_obj_set_scrollable(lv_label_10, false);
 
         lv_obj_t * track_4 = lv_button_create(list_music_tracks);
         lv_obj_set_name(track_4, "track_4");
@@ -422,6 +479,10 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_radius(track_4, 50, 0);
         lv_obj_set_style_pad_left(track_4, 16, 0);
         lv_obj_set_style_pad_right(track_4, 16, 0);
+        lv_obj_set_style_shadow_color(track_4, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(track_4, 12, 0);
+        lv_obj_set_style_shadow_offset_y(track_4, 4, 0);
+        lv_obj_set_style_shadow_opa(track_4, 120, 0);
         lv_obj_remove_theme(track_4, LV_PART_MAIN);
         lv_obj_remove_theme(track_4, LV_STATE_PRESSED);
         lv_obj_add_style(track_4, &media_btn_press, LV_STATE_PRESSED);
@@ -429,11 +490,15 @@ lv_obj_t * music_create(void)
         lv_obj_set_align(lv_label_11, LV_ALIGN_LEFT_MID);
         lv_label_set_text(lv_label_11, "   04. Cybernetic Pulse");
         lv_obj_set_style_text_color(lv_label_11, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_11, false);
+        lv_obj_set_scrollable(lv_label_11, false);
 
         lv_obj_t * lv_label_12 = lv_label_create(track_4);
         lv_obj_set_align(lv_label_12, LV_ALIGN_RIGHT_MID);
         lv_label_set_text(lv_label_12, "05:02");
         lv_obj_set_style_text_color(lv_label_12, lv_color_hex(0x8ea4b8), 0);
+        lv_obj_set_clickable(lv_label_12, false);
+        lv_obj_set_scrollable(lv_label_12, false);
 
         lv_obj_t * lv_tabview_tab_1 = lv_tabview_add_tab(media_tabview, " Radio");
         lv_obj_set_scrollable(lv_tabview_tab_1, false);
@@ -532,12 +597,19 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_border_color(btn_radio_down, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(btn_radio_down, 1, 0);
         lv_obj_set_style_radius(btn_radio_down, 50, 0);
+        lv_obj_set_style_shadow_color(btn_radio_down, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_radio_down, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_radio_down, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_radio_down, 120, 0);
+        lv_obj_add_style(btn_radio_down, &media_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(btn_radio_down, LV_PART_MAIN);
         lv_obj_remove_theme(btn_radio_down, LV_STATE_PRESSED);
         lv_obj_t * lv_label_14 = lv_label_create(btn_radio_down);
         lv_label_set_text(lv_label_14, "  -0.1 MHz");
         lv_obj_set_align(lv_label_14, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_14, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_14, false);
+        lv_obj_set_scrollable(lv_label_14, false);
 
         lv_obj_t * btn_radio_mute = lv_button_create(lv_obj_12);
         lv_obj_set_name(btn_radio_mute, "btn_radio_mute");
@@ -545,14 +617,23 @@ lv_obj_t * music_create(void)
         lv_obj_set_height(btn_radio_mute, 44);
         lv_obj_set_style_bg_color(btn_radio_mute, lv_color_hex(0x54dfff), 0);
         lv_obj_set_style_bg_opa(btn_radio_mute, 255, 0);
-        lv_obj_set_style_border_width(btn_radio_mute, 0, 0);
+        lv_obj_set_style_border_width(btn_radio_mute, 1, 0);
         lv_obj_set_style_radius(btn_radio_mute, 50, 0);
+        lv_obj_set_style_shadow_color(btn_radio_mute, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_radio_mute, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_radio_mute, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_radio_mute, 120, 0);
+        lv_obj_set_style_border_color(btn_radio_mute, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_radio_mute, 85, 0);
+        lv_obj_add_style(btn_radio_mute, &media_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(btn_radio_mute, LV_PART_MAIN);
         lv_obj_remove_theme(btn_radio_mute, LV_STATE_PRESSED);
         lv_obj_t * lv_label_15 = lv_label_create(btn_radio_mute);
         lv_label_set_text(lv_label_15, "");
         lv_obj_set_align(lv_label_15, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_15, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_15, false);
+        lv_obj_set_scrollable(lv_label_15, false);
 
         lv_obj_t * btn_radio_up = lv_button_create(lv_obj_12);
         lv_obj_set_name(btn_radio_up, "btn_radio_up");
@@ -563,12 +644,19 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_border_color(btn_radio_up, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(btn_radio_up, 1, 0);
         lv_obj_set_style_radius(btn_radio_up, 50, 0);
+        lv_obj_set_style_shadow_color(btn_radio_up, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_radio_up, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_radio_up, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_radio_up, 120, 0);
+        lv_obj_add_style(btn_radio_up, &media_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(btn_radio_up, LV_PART_MAIN);
         lv_obj_remove_theme(btn_radio_up, LV_STATE_PRESSED);
         lv_obj_t * lv_label_16 = lv_label_create(btn_radio_up);
         lv_label_set_text(lv_label_16, "+0.1 MHz  ");
         lv_obj_set_align(lv_label_16, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_16, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_16, false);
+        lv_obj_set_scrollable(lv_label_16, false);
 
         lv_obj_t * lv_obj_13 = lv_obj_create(lv_tabview_tab_1);
         lv_obj_set_width(lv_obj_13, lv_pct(100));
@@ -603,10 +691,17 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_flex_grow(btn_fm_1, 1, 0);
         lv_obj_set_style_bg_color(btn_fm_1, lv_color_hex(0x54dfff), 0);
         lv_obj_set_style_bg_opa(btn_fm_1, 255, 0);
-        lv_obj_set_style_border_width(btn_fm_1, 0, 0);
+        lv_obj_set_style_border_width(btn_fm_1, 1, 0);
         lv_obj_set_style_radius(btn_fm_1, 32, 0);
         lv_obj_set_style_pad_top(btn_fm_1, 10, 0);
         lv_obj_set_style_pad_bottom(btn_fm_1, 10, 0);
+        lv_obj_set_style_shadow_color(btn_fm_1, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_fm_1, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_fm_1, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_fm_1, 120, 0);
+        lv_obj_set_style_border_color(btn_fm_1, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_fm_1, 85, 0);
+        lv_obj_add_style(btn_fm_1, &media_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(btn_fm_1, LV_PART_MAIN);
         lv_obj_remove_theme(btn_fm_1, LV_STATE_PRESSED);
         lv_obj_t * logo_fm_1 = lv_obj_create(btn_fm_1);
@@ -619,11 +714,14 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_bg_opa(logo_fm_1, 40, 0);
         lv_obj_set_style_border_width(logo_fm_1, 0, 0);
         lv_obj_set_style_radius(logo_fm_1, 21, 0);
+        lv_obj_set_clickable(logo_fm_1, false);
         lv_obj_remove_theme(logo_fm_1, LV_PART_MAIN);
         lv_obj_t * lv_label_18 = lv_label_create(logo_fm_1);
         lv_label_set_text(lv_label_18, "VOH");
         lv_obj_set_align(lv_label_18, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_18, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_18, false);
+        lv_obj_set_scrollable(lv_label_18, false);
 
         lv_obj_t * lv_obj_15 = lv_obj_create(btn_fm_1);
         lv_obj_set_width(lv_obj_15, lv_pct(100));
@@ -637,17 +735,22 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_layout(lv_obj_15, LV_LAYOUT_FLEX, 0);
         lv_obj_set_style_flex_flow(lv_obj_15, LV_FLEX_FLOW_COLUMN, 0);
         lv_obj_set_style_flex_cross_place(lv_obj_15, LV_FLEX_ALIGN_CENTER, 0);
+        lv_obj_set_clickable(lv_obj_15, false);
         lv_obj_t * lv_label_19 = lv_label_create(lv_obj_15);
         lv_obj_set_width(lv_label_19, lv_pct(100));
         lv_label_set_text(lv_label_19, "99.9 MHz");
         lv_obj_set_style_text_align(lv_label_19, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_19, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_19, false);
+        lv_obj_set_scrollable(lv_label_19, false);
 
         lv_obj_t * lv_label_20 = lv_label_create(lv_obj_15);
         lv_obj_set_width(lv_label_20, lv_pct(100));
         lv_label_set_text(lv_label_20, "VOH FM");
         lv_obj_set_style_text_align(lv_label_20, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_20, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_20, false);
+        lv_obj_set_scrollable(lv_label_20, false);
 
         lv_obj_t * btn_fm_2 = lv_button_create(lv_obj_14);
         lv_obj_set_name(btn_fm_2, "btn_fm_2");
@@ -660,6 +763,11 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_radius(btn_fm_2, 32, 0);
         lv_obj_set_style_pad_top(btn_fm_2, 10, 0);
         lv_obj_set_style_pad_bottom(btn_fm_2, 10, 0);
+        lv_obj_set_style_shadow_color(btn_fm_2, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_fm_2, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_fm_2, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_fm_2, 120, 0);
+        lv_obj_add_style(btn_fm_2, &media_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(btn_fm_2, LV_PART_MAIN);
         lv_obj_remove_theme(btn_fm_2, LV_STATE_PRESSED);
         lv_obj_t * logo_fm_2 = lv_obj_create(btn_fm_2);
@@ -673,11 +781,14 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_border_color(logo_fm_2, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(logo_fm_2, 1, 0);
         lv_obj_set_style_radius(logo_fm_2, 21, 0);
+        lv_obj_set_clickable(logo_fm_2, false);
         lv_obj_remove_theme(logo_fm_2, LV_PART_MAIN);
         lv_obj_t * lv_label_21 = lv_label_create(logo_fm_2);
         lv_label_set_text(lv_label_21, "VOV");
         lv_obj_set_align(lv_label_21, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_21, lv_color_hex(0x54dfff), 0);
+        lv_obj_set_clickable(lv_label_21, false);
+        lv_obj_set_scrollable(lv_label_21, false);
 
         lv_obj_t * lv_obj_16 = lv_obj_create(btn_fm_2);
         lv_obj_set_width(lv_obj_16, lv_pct(100));
@@ -691,17 +802,22 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_layout(lv_obj_16, LV_LAYOUT_FLEX, 0);
         lv_obj_set_style_flex_flow(lv_obj_16, LV_FLEX_FLOW_COLUMN, 0);
         lv_obj_set_style_flex_cross_place(lv_obj_16, LV_FLEX_ALIGN_CENTER, 0);
+        lv_obj_set_clickable(lv_obj_16, false);
         lv_obj_t * lv_label_22 = lv_label_create(lv_obj_16);
         lv_obj_set_width(lv_label_22, lv_pct(100));
         lv_label_set_text(lv_label_22, "91.0 MHz");
         lv_obj_set_style_text_align(lv_label_22, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_22, lv_color_hex(0x54dfff), 0);
+        lv_obj_set_clickable(lv_label_22, false);
+        lv_obj_set_scrollable(lv_label_22, false);
 
         lv_obj_t * lv_label_23 = lv_label_create(lv_obj_16);
         lv_obj_set_width(lv_label_23, lv_pct(100));
         lv_label_set_text(lv_label_23, "VOV Giao Thong");
         lv_obj_set_style_text_align(lv_label_23, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_23, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_23, false);
+        lv_obj_set_scrollable(lv_label_23, false);
 
         lv_obj_t * btn_fm_3 = lv_button_create(lv_obj_14);
         lv_obj_set_name(btn_fm_3, "btn_fm_3");
@@ -714,6 +830,11 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_radius(btn_fm_3, 32, 0);
         lv_obj_set_style_pad_top(btn_fm_3, 10, 0);
         lv_obj_set_style_pad_bottom(btn_fm_3, 10, 0);
+        lv_obj_set_style_shadow_color(btn_fm_3, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_fm_3, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_fm_3, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_fm_3, 120, 0);
+        lv_obj_add_style(btn_fm_3, &media_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(btn_fm_3, LV_PART_MAIN);
         lv_obj_remove_theme(btn_fm_3, LV_STATE_PRESSED);
         lv_obj_t * logo_fm_3 = lv_obj_create(btn_fm_3);
@@ -727,11 +848,14 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_border_color(logo_fm_3, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(logo_fm_3, 1, 0);
         lv_obj_set_style_radius(logo_fm_3, 21, 0);
+        lv_obj_set_clickable(logo_fm_3, false);
         lv_obj_remove_theme(logo_fm_3, LV_PART_MAIN);
         lv_obj_t * lv_label_24 = lv_label_create(logo_fm_3);
         lv_label_set_text(lv_label_24, "VOV3");
         lv_obj_set_align(lv_label_24, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_24, lv_color_hex(0x54dfff), 0);
+        lv_obj_set_clickable(lv_label_24, false);
+        lv_obj_set_scrollable(lv_label_24, false);
 
         lv_obj_t * lv_obj_17 = lv_obj_create(btn_fm_3);
         lv_obj_set_width(lv_obj_17, lv_pct(100));
@@ -745,17 +869,22 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_layout(lv_obj_17, LV_LAYOUT_FLEX, 0);
         lv_obj_set_style_flex_flow(lv_obj_17, LV_FLEX_FLOW_COLUMN, 0);
         lv_obj_set_style_flex_cross_place(lv_obj_17, LV_FLEX_ALIGN_CENTER, 0);
+        lv_obj_set_clickable(lv_obj_17, false);
         lv_obj_t * lv_label_25 = lv_label_create(lv_obj_17);
         lv_obj_set_width(lv_label_25, lv_pct(100));
         lv_label_set_text(lv_label_25, "102.7 MHz");
         lv_obj_set_style_text_align(lv_label_25, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_25, lv_color_hex(0x54dfff), 0);
+        lv_obj_set_clickable(lv_label_25, false);
+        lv_obj_set_scrollable(lv_label_25, false);
 
         lv_obj_t * lv_label_26 = lv_label_create(lv_obj_17);
         lv_obj_set_width(lv_label_26, lv_pct(100));
         lv_label_set_text(lv_label_26, "VOV3 Music");
         lv_obj_set_style_text_align(lv_label_26, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_26, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_26, false);
+        lv_obj_set_scrollable(lv_label_26, false);
 
         lv_obj_t * lv_obj_18 = lv_obj_create(lv_obj_13);
         lv_obj_set_width(lv_obj_18, lv_pct(100));
@@ -778,6 +907,11 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_radius(btn_fm_4, 32, 0);
         lv_obj_set_style_pad_top(btn_fm_4, 10, 0);
         lv_obj_set_style_pad_bottom(btn_fm_4, 10, 0);
+        lv_obj_set_style_shadow_color(btn_fm_4, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_fm_4, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_fm_4, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_fm_4, 120, 0);
+        lv_obj_add_style(btn_fm_4, &media_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(btn_fm_4, LV_PART_MAIN);
         lv_obj_remove_theme(btn_fm_4, LV_STATE_PRESSED);
         lv_obj_t * logo_fm_4 = lv_obj_create(btn_fm_4);
@@ -791,11 +925,14 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_border_color(logo_fm_4, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(logo_fm_4, 1, 0);
         lv_obj_set_style_radius(logo_fm_4, 21, 0);
+        lv_obj_set_clickable(logo_fm_4, false);
         lv_obj_remove_theme(logo_fm_4, LV_PART_MAIN);
         lv_obj_t * lv_label_27 = lv_label_create(logo_fm_4);
         lv_label_set_text(lv_label_27, "XONE");
         lv_obj_set_align(lv_label_27, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_27, lv_color_hex(0x54dfff), 0);
+        lv_obj_set_clickable(lv_label_27, false);
+        lv_obj_set_scrollable(lv_label_27, false);
 
         lv_obj_t * lv_obj_19 = lv_obj_create(btn_fm_4);
         lv_obj_set_width(lv_obj_19, lv_pct(100));
@@ -809,17 +946,22 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_layout(lv_obj_19, LV_LAYOUT_FLEX, 0);
         lv_obj_set_style_flex_flow(lv_obj_19, LV_FLEX_FLOW_COLUMN, 0);
         lv_obj_set_style_flex_cross_place(lv_obj_19, LV_FLEX_ALIGN_CENTER, 0);
+        lv_obj_set_clickable(lv_obj_19, false);
         lv_obj_t * lv_label_28 = lv_label_create(lv_obj_19);
         lv_obj_set_width(lv_label_28, lv_pct(100));
         lv_label_set_text(lv_label_28, "89.0 MHz");
         lv_obj_set_style_text_align(lv_label_28, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_28, lv_color_hex(0x54dfff), 0);
+        lv_obj_set_clickable(lv_label_28, false);
+        lv_obj_set_scrollable(lv_label_28, false);
 
         lv_obj_t * lv_label_29 = lv_label_create(lv_obj_19);
         lv_obj_set_width(lv_label_29, lv_pct(100));
         lv_label_set_text(lv_label_29, "Xone FM");
         lv_obj_set_style_text_align(lv_label_29, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_29, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_29, false);
+        lv_obj_set_scrollable(lv_label_29, false);
 
         lv_obj_t * btn_fm_5 = lv_button_create(lv_obj_18);
         lv_obj_set_name(btn_fm_5, "btn_fm_5");
@@ -832,6 +974,11 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_radius(btn_fm_5, 32, 0);
         lv_obj_set_style_pad_top(btn_fm_5, 10, 0);
         lv_obj_set_style_pad_bottom(btn_fm_5, 10, 0);
+        lv_obj_set_style_shadow_color(btn_fm_5, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_fm_5, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_fm_5, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_fm_5, 120, 0);
+        lv_obj_add_style(btn_fm_5, &media_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(btn_fm_5, LV_PART_MAIN);
         lv_obj_remove_theme(btn_fm_5, LV_STATE_PRESSED);
         lv_obj_t * logo_fm_5 = lv_obj_create(btn_fm_5);
@@ -845,11 +992,14 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_border_color(logo_fm_5, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(logo_fm_5, 1, 0);
         lv_obj_set_style_radius(logo_fm_5, 21, 0);
+        lv_obj_set_clickable(logo_fm_5, false);
         lv_obj_remove_theme(logo_fm_5, LV_PART_MAIN);
         lv_obj_t * lv_label_30 = lv_label_create(logo_fm_5);
         lv_label_set_text(lv_label_30, "");
         lv_obj_set_align(lv_label_30, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_30, lv_color_hex(0xffc16e), 0);
+        lv_obj_set_clickable(lv_label_30, false);
+        lv_obj_set_scrollable(lv_label_30, false);
 
         lv_obj_t * lv_obj_20 = lv_obj_create(btn_fm_5);
         lv_obj_set_width(lv_obj_20, lv_pct(100));
@@ -863,17 +1013,22 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_layout(lv_obj_20, LV_LAYOUT_FLEX, 0);
         lv_obj_set_style_flex_flow(lv_obj_20, LV_FLEX_FLOW_COLUMN, 0);
         lv_obj_set_style_flex_cross_place(lv_obj_20, LV_FLEX_ALIGN_CENTER, 0);
+        lv_obj_set_clickable(lv_obj_20, false);
         lv_obj_t * lv_label_31 = lv_label_create(lv_obj_20);
         lv_obj_set_width(lv_label_31, lv_pct(100));
         lv_label_set_text(lv_label_31, "WEB STREAM");
         lv_obj_set_style_text_align(lv_label_31, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_31, lv_color_hex(0xffc16e), 0);
+        lv_obj_set_clickable(lv_label_31, false);
+        lv_obj_set_scrollable(lv_label_31, false);
 
         lv_obj_t * lv_label_32 = lv_label_create(lv_obj_20);
         lv_obj_set_width(lv_label_32, lv_pct(100));
         lv_label_set_text(lv_label_32, "Lo-Fi Chill");
         lv_obj_set_style_text_align(lv_label_32, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_32, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_32, false);
+        lv_obj_set_scrollable(lv_label_32, false);
 
         lv_obj_t * btn_fm_6 = lv_button_create(lv_obj_18);
         lv_obj_set_name(btn_fm_6, "btn_fm_6");
@@ -886,6 +1041,11 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_radius(btn_fm_6, 32, 0);
         lv_obj_set_style_pad_top(btn_fm_6, 10, 0);
         lv_obj_set_style_pad_bottom(btn_fm_6, 10, 0);
+        lv_obj_set_style_shadow_color(btn_fm_6, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_fm_6, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_fm_6, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_fm_6, 120, 0);
+        lv_obj_add_style(btn_fm_6, &media_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(btn_fm_6, LV_PART_MAIN);
         lv_obj_remove_theme(btn_fm_6, LV_STATE_PRESSED);
         lv_obj_t * logo_fm_6 = lv_obj_create(btn_fm_6);
@@ -899,11 +1059,14 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_border_color(logo_fm_6, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(logo_fm_6, 1, 0);
         lv_obj_set_style_radius(logo_fm_6, 21, 0);
+        lv_obj_set_clickable(logo_fm_6, false);
         lv_obj_remove_theme(logo_fm_6, LV_PART_MAIN);
         lv_obj_t * lv_label_33 = lv_label_create(logo_fm_6);
         lv_label_set_text(lv_label_33, "BBC");
         lv_obj_set_align(lv_label_33, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_33, lv_color_hex(0xffc16e), 0);
+        lv_obj_set_clickable(lv_label_33, false);
+        lv_obj_set_scrollable(lv_label_33, false);
 
         lv_obj_t * lv_obj_21 = lv_obj_create(btn_fm_6);
         lv_obj_set_width(lv_obj_21, lv_pct(100));
@@ -917,17 +1080,22 @@ lv_obj_t * music_create(void)
         lv_obj_set_style_layout(lv_obj_21, LV_LAYOUT_FLEX, 0);
         lv_obj_set_style_flex_flow(lv_obj_21, LV_FLEX_FLOW_COLUMN, 0);
         lv_obj_set_style_flex_cross_place(lv_obj_21, LV_FLEX_ALIGN_CENTER, 0);
+        lv_obj_set_clickable(lv_obj_21, false);
         lv_obj_t * lv_label_34 = lv_label_create(lv_obj_21);
         lv_obj_set_width(lv_label_34, lv_pct(100));
         lv_label_set_text(lv_label_34, "WEB STREAM");
         lv_obj_set_style_text_align(lv_label_34, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_34, lv_color_hex(0xffc16e), 0);
+        lv_obj_set_clickable(lv_label_34, false);
+        lv_obj_set_scrollable(lv_label_34, false);
 
         lv_obj_t * lv_label_35 = lv_label_create(lv_obj_21);
         lv_obj_set_width(lv_label_35, lv_pct(100));
         lv_label_set_text(lv_label_35, "BBC World");
         lv_obj_set_style_text_align(lv_label_35, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_35, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_35, false);
+        lv_obj_set_scrollable(lv_label_35, false);
 
         lv_obj_add_event_cb(lv_obj_0, ui_theme_screen_loaded, LV_EVENT_SCREEN_LOADED, NULL);
 

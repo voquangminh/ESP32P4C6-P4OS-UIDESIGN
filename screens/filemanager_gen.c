@@ -44,7 +44,8 @@ lv_obj_t * filemanager_create(void)
         lv_style_init(&file_btn_press);
         lv_style_init(&filemanager_tab_checked);
 
-        lv_style_set_opa(&file_btn_press, 180);
+        lv_style_set_opa(&file_btn_press, 210);
+        lv_style_set_translate_y(&file_btn_press, 2);
         lv_style_set_text_color(&filemanager_tab_checked, lv_color_hex(0x54dfff));
         lv_style_set_border_color(&filemanager_tab_checked, lv_color_hex(0x54dfff));
         lv_style_set_border_width(&filemanager_tab_checked, 3);
@@ -120,6 +121,10 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_style_border_color(btn_sd_up, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(btn_sd_up, 1, 0);
         lv_obj_set_style_radius(btn_sd_up, 50, 0);
+        lv_obj_set_style_shadow_color(btn_sd_up, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_sd_up, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_sd_up, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_sd_up, 120, 0);
         lv_obj_remove_theme(btn_sd_up, LV_PART_MAIN);
         lv_obj_remove_theme(btn_sd_up, LV_STATE_PRESSED);
         lv_obj_add_style(btn_sd_up, &file_btn_press, LV_STATE_PRESSED);
@@ -127,6 +132,8 @@ lv_obj_t * filemanager_create(void)
         lv_label_set_text(lv_label_0, " Up");
         lv_obj_set_align(lv_label_0, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_0, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_0, false);
+        lv_obj_set_scrollable(lv_label_0, false);
 
         lv_obj_t * lv_obj_2 = lv_obj_create(lv_obj_1);
         lv_obj_set_height(lv_obj_2, 34);
@@ -153,8 +160,14 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_height(btn_sd_refresh, 34);
         lv_obj_set_style_bg_color(btn_sd_refresh, lv_color_hex(0x54dfff), 0);
         lv_obj_set_style_bg_opa(btn_sd_refresh, 255, 0);
-        lv_obj_set_style_border_width(btn_sd_refresh, 0, 0);
+        lv_obj_set_style_border_width(btn_sd_refresh, 1, 0);
         lv_obj_set_style_radius(btn_sd_refresh, 50, 0);
+        lv_obj_set_style_shadow_color(btn_sd_refresh, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_sd_refresh, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_sd_refresh, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_sd_refresh, 120, 0);
+        lv_obj_set_style_border_color(btn_sd_refresh, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_sd_refresh, 85, 0);
         lv_obj_remove_theme(btn_sd_refresh, LV_PART_MAIN);
         lv_obj_remove_theme(btn_sd_refresh, LV_STATE_PRESSED);
         lv_obj_add_style(btn_sd_refresh, &file_btn_press, LV_STATE_PRESSED);
@@ -162,6 +175,8 @@ lv_obj_t * filemanager_create(void)
         lv_label_set_text(lv_label_1, "");
         lv_obj_set_align(lv_label_1, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_1, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_1, false);
+        lv_obj_set_scrollable(lv_label_1, false);
 
         lv_obj_t * list_sd_files = lv_obj_create(lv_tabview_tab_0);
         lv_obj_set_name(list_sd_files, "list_sd_files");
@@ -189,6 +204,10 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_style_radius(item_dir_dcim, 50, 0);
         lv_obj_set_style_pad_left(item_dir_dcim, 12, 0);
         lv_obj_set_style_pad_right(item_dir_dcim, 14, 0);
+        lv_obj_set_style_shadow_color(item_dir_dcim, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(item_dir_dcim, 12, 0);
+        lv_obj_set_style_shadow_offset_y(item_dir_dcim, 4, 0);
+        lv_obj_set_style_shadow_opa(item_dir_dcim, 120, 0);
         lv_obj_remove_theme(item_dir_dcim, LV_PART_MAIN);
         lv_obj_remove_theme(item_dir_dcim, LV_STATE_PRESSED);
         lv_obj_add_style(item_dir_dcim, &file_btn_press, LV_STATE_PRESSED);
@@ -196,11 +215,15 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_align(lv_label_2, LV_ALIGN_LEFT_MID);
         lv_label_set_text(lv_label_2, "   DCIM");
         lv_obj_set_style_text_color(lv_label_2, lv_color_hex(0xffc16e), 0);
+        lv_obj_set_clickable(lv_label_2, false);
+        lv_obj_set_scrollable(lv_label_2, false);
 
         lv_obj_t * lv_label_3 = lv_label_create(item_dir_dcim);
         lv_obj_set_align(lv_label_3, LV_ALIGN_RIGHT_MID);
         lv_label_set_text(lv_label_3, "24 items  ");
         lv_obj_set_style_text_color(lv_label_3, lv_color_hex(0x8ea4b8), 0);
+        lv_obj_set_clickable(lv_label_3, false);
+        lv_obj_set_scrollable(lv_label_3, false);
 
         lv_obj_t * item_dir_csi = lv_button_create(list_sd_files);
         lv_obj_set_name(item_dir_csi, "item_dir_csi");
@@ -213,6 +236,10 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_style_radius(item_dir_csi, 50, 0);
         lv_obj_set_style_pad_left(item_dir_csi, 12, 0);
         lv_obj_set_style_pad_right(item_dir_csi, 14, 0);
+        lv_obj_set_style_shadow_color(item_dir_csi, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(item_dir_csi, 12, 0);
+        lv_obj_set_style_shadow_offset_y(item_dir_csi, 4, 0);
+        lv_obj_set_style_shadow_opa(item_dir_csi, 120, 0);
         lv_obj_remove_theme(item_dir_csi, LV_PART_MAIN);
         lv_obj_remove_theme(item_dir_csi, LV_STATE_PRESSED);
         lv_obj_add_style(item_dir_csi, &file_btn_press, LV_STATE_PRESSED);
@@ -220,11 +247,15 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_align(lv_label_4, LV_ALIGN_LEFT_MID);
         lv_label_set_text(lv_label_4, "   CSI_Captures");
         lv_obj_set_style_text_color(lv_label_4, lv_color_hex(0xffc16e), 0);
+        lv_obj_set_clickable(lv_label_4, false);
+        lv_obj_set_scrollable(lv_label_4, false);
 
         lv_obj_t * lv_label_5 = lv_label_create(item_dir_csi);
         lv_obj_set_align(lv_label_5, LV_ALIGN_RIGHT_MID);
         lv_label_set_text(lv_label_5, "18 items  ");
         lv_obj_set_style_text_color(lv_label_5, lv_color_hex(0x8ea4b8), 0);
+        lv_obj_set_clickable(lv_label_5, false);
+        lv_obj_set_scrollable(lv_label_5, false);
 
         lv_obj_t * item_dir_audio = lv_button_create(list_sd_files);
         lv_obj_set_name(item_dir_audio, "item_dir_audio");
@@ -237,6 +268,10 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_style_radius(item_dir_audio, 50, 0);
         lv_obj_set_style_pad_left(item_dir_audio, 12, 0);
         lv_obj_set_style_pad_right(item_dir_audio, 14, 0);
+        lv_obj_set_style_shadow_color(item_dir_audio, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(item_dir_audio, 12, 0);
+        lv_obj_set_style_shadow_offset_y(item_dir_audio, 4, 0);
+        lv_obj_set_style_shadow_opa(item_dir_audio, 120, 0);
         lv_obj_remove_theme(item_dir_audio, LV_PART_MAIN);
         lv_obj_remove_theme(item_dir_audio, LV_STATE_PRESSED);
         lv_obj_add_style(item_dir_audio, &file_btn_press, LV_STATE_PRESSED);
@@ -244,11 +279,15 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_align(lv_label_6, LV_ALIGN_LEFT_MID);
         lv_label_set_text(lv_label_6, "   Recordings");
         lv_obj_set_style_text_color(lv_label_6, lv_color_hex(0xffc16e), 0);
+        lv_obj_set_clickable(lv_label_6, false);
+        lv_obj_set_scrollable(lv_label_6, false);
 
         lv_obj_t * lv_label_7 = lv_label_create(item_dir_audio);
         lv_obj_set_align(lv_label_7, LV_ALIGN_RIGHT_MID);
         lv_label_set_text(lv_label_7, "6 items  ");
         lv_obj_set_style_text_color(lv_label_7, lv_color_hex(0x8ea4b8), 0);
+        lv_obj_set_clickable(lv_label_7, false);
+        lv_obj_set_scrollable(lv_label_7, false);
 
         lv_obj_t * item_file_img = lv_button_create(list_sd_files);
         lv_obj_set_name(item_file_img, "item_file_img");
@@ -261,6 +300,10 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_style_radius(item_file_img, 50, 0);
         lv_obj_set_style_pad_left(item_file_img, 12, 0);
         lv_obj_set_style_pad_right(item_file_img, 14, 0);
+        lv_obj_set_style_shadow_color(item_file_img, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(item_file_img, 12, 0);
+        lv_obj_set_style_shadow_offset_y(item_file_img, 4, 0);
+        lv_obj_set_style_shadow_opa(item_file_img, 120, 0);
         lv_obj_remove_theme(item_file_img, LV_PART_MAIN);
         lv_obj_remove_theme(item_file_img, LV_STATE_PRESSED);
         lv_obj_add_style(item_file_img, &file_btn_press, LV_STATE_PRESSED);
@@ -268,11 +311,15 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_align(lv_label_8, LV_ALIGN_LEFT_MID);
         lv_label_set_text(lv_label_8, "   IMG_20261212_01.jpg");
         lv_obj_set_style_text_color(lv_label_8, lv_color_hex(0x54dfff), 0);
+        lv_obj_set_clickable(lv_label_8, false);
+        lv_obj_set_scrollable(lv_label_8, false);
 
         lv_obj_t * lv_label_9 = lv_label_create(item_file_img);
         lv_obj_set_align(lv_label_9, LV_ALIGN_RIGHT_MID);
         lv_label_set_text(lv_label_9, "1.42 MB");
         lv_obj_set_style_text_color(lv_label_9, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_9, false);
+        lv_obj_set_scrollable(lv_label_9, false);
 
         lv_obj_t * item_file_wav = lv_button_create(list_sd_files);
         lv_obj_set_name(item_file_wav, "item_file_wav");
@@ -285,6 +332,10 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_style_radius(item_file_wav, 50, 0);
         lv_obj_set_style_pad_left(item_file_wav, 12, 0);
         lv_obj_set_style_pad_right(item_file_wav, 14, 0);
+        lv_obj_set_style_shadow_color(item_file_wav, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(item_file_wav, 12, 0);
+        lv_obj_set_style_shadow_offset_y(item_file_wav, 4, 0);
+        lv_obj_set_style_shadow_opa(item_file_wav, 120, 0);
         lv_obj_remove_theme(item_file_wav, LV_PART_MAIN);
         lv_obj_remove_theme(item_file_wav, LV_STATE_PRESSED);
         lv_obj_add_style(item_file_wav, &file_btn_press, LV_STATE_PRESSED);
@@ -292,11 +343,15 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_align(lv_label_10, LV_ALIGN_LEFT_MID);
         lv_label_set_text(lv_label_10, "   voice_memo_04.wav");
         lv_obj_set_style_text_color(lv_label_10, lv_color_hex(0xb49aff), 0);
+        lv_obj_set_clickable(lv_label_10, false);
+        lv_obj_set_scrollable(lv_label_10, false);
 
         lv_obj_t * lv_label_11 = lv_label_create(item_file_wav);
         lv_obj_set_align(lv_label_11, LV_ALIGN_RIGHT_MID);
         lv_label_set_text(lv_label_11, "840 KB");
         lv_obj_set_style_text_color(lv_label_11, lv_color_hex(0x8ea4b8), 0);
+        lv_obj_set_clickable(lv_label_11, false);
+        lv_obj_set_scrollable(lv_label_11, false);
 
         lv_obj_t * item_file_csv = lv_button_create(list_sd_files);
         lv_obj_set_name(item_file_csv, "item_file_csv");
@@ -309,6 +364,10 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_style_radius(item_file_csv, 50, 0);
         lv_obj_set_style_pad_left(item_file_csv, 12, 0);
         lv_obj_set_style_pad_right(item_file_csv, 14, 0);
+        lv_obj_set_style_shadow_color(item_file_csv, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(item_file_csv, 12, 0);
+        lv_obj_set_style_shadow_offset_y(item_file_csv, 4, 0);
+        lv_obj_set_style_shadow_opa(item_file_csv, 120, 0);
         lv_obj_remove_theme(item_file_csv, LV_PART_MAIN);
         lv_obj_remove_theme(item_file_csv, LV_STATE_PRESSED);
         lv_obj_add_style(item_file_csv, &file_btn_press, LV_STATE_PRESSED);
@@ -316,11 +375,15 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_align(lv_label_12, LV_ALIGN_LEFT_MID);
         lv_label_set_text(lv_label_12, "   wificsi_breath_log.csv");
         lv_obj_set_style_text_color(lv_label_12, lv_color_hex(0x75e3b0), 0);
+        lv_obj_set_clickable(lv_label_12, false);
+        lv_obj_set_scrollable(lv_label_12, false);
 
         lv_obj_t * lv_label_13 = lv_label_create(item_file_csv);
         lv_obj_set_align(lv_label_13, LV_ALIGN_RIGHT_MID);
         lv_label_set_text(lv_label_13, "312 KB");
         lv_obj_set_style_text_color(lv_label_13, lv_color_hex(0x8ea4b8), 0);
+        lv_obj_set_clickable(lv_label_13, false);
+        lv_obj_set_scrollable(lv_label_13, false);
 
         lv_obj_t * lv_obj_3 = lv_obj_create(lv_tabview_tab_0);
         lv_obj_set_width(lv_obj_3, lv_pct(100));
@@ -341,8 +404,14 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_style_flex_grow(btn_sd_new_folder, 1, 0);
         lv_obj_set_style_bg_color(btn_sd_new_folder, lv_color_hex(0x54dfff), 0);
         lv_obj_set_style_bg_opa(btn_sd_new_folder, 255, 0);
-        lv_obj_set_style_border_width(btn_sd_new_folder, 0, 0);
+        lv_obj_set_style_border_width(btn_sd_new_folder, 1, 0);
         lv_obj_set_style_radius(btn_sd_new_folder, 50, 0);
+        lv_obj_set_style_shadow_color(btn_sd_new_folder, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_sd_new_folder, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_sd_new_folder, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_sd_new_folder, 120, 0);
+        lv_obj_set_style_border_color(btn_sd_new_folder, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_sd_new_folder, 85, 0);
         lv_obj_remove_theme(btn_sd_new_folder, LV_PART_MAIN);
         lv_obj_remove_theme(btn_sd_new_folder, LV_STATE_PRESSED);
         lv_obj_add_style(btn_sd_new_folder, &file_btn_press, LV_STATE_PRESSED);
@@ -350,6 +419,8 @@ lv_obj_t * filemanager_create(void)
         lv_label_set_text(lv_label_14, " New Folder");
         lv_obj_set_align(lv_label_14, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_14, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_14, false);
+        lv_obj_set_scrollable(lv_label_14, false);
 
         lv_obj_t * btn_sd_open = lv_button_create(lv_obj_3);
         lv_obj_set_name(btn_sd_open, "btn_sd_open");
@@ -360,6 +431,10 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_style_border_color(btn_sd_open, lv_color_hex(0x54dfff), 0);
         lv_obj_set_style_border_width(btn_sd_open, 1, 0);
         lv_obj_set_style_radius(btn_sd_open, 50, 0);
+        lv_obj_set_style_shadow_color(btn_sd_open, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_sd_open, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_sd_open, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_sd_open, 120, 0);
         lv_obj_remove_theme(btn_sd_open, LV_PART_MAIN);
         lv_obj_remove_theme(btn_sd_open, LV_STATE_PRESSED);
         lv_obj_add_style(btn_sd_open, &file_btn_press, LV_STATE_PRESSED);
@@ -367,6 +442,8 @@ lv_obj_t * filemanager_create(void)
         lv_label_set_text(lv_label_15, "Open / View");
         lv_obj_set_align(lv_label_15, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_15, lv_color_hex(0x54dfff), 0);
+        lv_obj_set_clickable(lv_label_15, false);
+        lv_obj_set_scrollable(lv_label_15, false);
 
         lv_obj_t * btn_sd_delete = lv_button_create(lv_obj_3);
         lv_obj_set_name(btn_sd_delete, "btn_sd_delete");
@@ -377,6 +454,10 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_style_border_color(btn_sd_delete, lv_color_hex(0xf07178), 0);
         lv_obj_set_style_border_width(btn_sd_delete, 1, 0);
         lv_obj_set_style_radius(btn_sd_delete, 50, 0);
+        lv_obj_set_style_shadow_color(btn_sd_delete, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_sd_delete, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_sd_delete, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_sd_delete, 120, 0);
         lv_obj_remove_theme(btn_sd_delete, LV_PART_MAIN);
         lv_obj_remove_theme(btn_sd_delete, LV_STATE_PRESSED);
         lv_obj_add_style(btn_sd_delete, &file_btn_press, LV_STATE_PRESSED);
@@ -384,6 +465,8 @@ lv_obj_t * filemanager_create(void)
         lv_label_set_text(lv_label_16, "Delete");
         lv_obj_set_align(lv_label_16, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_16, lv_color_hex(0xf07178), 0);
+        lv_obj_set_clickable(lv_label_16, false);
+        lv_obj_set_scrollable(lv_label_16, false);
 
         lv_obj_t * lv_tabview_tab_1 = lv_tabview_add_tab(files_tabview, " Storage");
         lv_obj_set_scrollable(lv_tabview_tab_1, false);
@@ -577,12 +660,19 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_style_border_color(btn_sd_eject, lv_color_hex(0x54dfff), 0);
         lv_obj_set_style_border_width(btn_sd_eject, 1, 0);
         lv_obj_set_style_radius(btn_sd_eject, 50, 0);
+        lv_obj_set_style_shadow_color(btn_sd_eject, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_sd_eject, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_sd_eject, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_sd_eject, 120, 0);
+        lv_obj_add_style(btn_sd_eject, &file_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(btn_sd_eject, LV_PART_MAIN);
         lv_obj_remove_theme(btn_sd_eject, LV_STATE_PRESSED);
         lv_obj_t * lv_label_27 = lv_label_create(btn_sd_eject);
         lv_label_set_text(lv_label_27, "Safe Eject SD");
         lv_obj_set_align(lv_label_27, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_27, lv_color_hex(0x54dfff), 0);
+        lv_obj_set_clickable(lv_label_27, false);
+        lv_obj_set_scrollable(lv_label_27, false);
 
         lv_obj_t * btn_sd_format = lv_button_create(lv_obj_12);
         lv_obj_set_name(btn_sd_format, "btn_sd_format");
@@ -590,14 +680,23 @@ lv_obj_t * filemanager_create(void)
         lv_obj_set_style_flex_grow(btn_sd_format, 1, 0);
         lv_obj_set_style_bg_color(btn_sd_format, lv_color_hex(0xf07178), 0);
         lv_obj_set_style_bg_opa(btn_sd_format, 255, 0);
-        lv_obj_set_style_border_width(btn_sd_format, 0, 0);
+        lv_obj_set_style_border_width(btn_sd_format, 1, 0);
         lv_obj_set_style_radius(btn_sd_format, 50, 0);
+        lv_obj_set_style_shadow_color(btn_sd_format, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_sd_format, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_sd_format, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_sd_format, 120, 0);
+        lv_obj_set_style_border_color(btn_sd_format, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_sd_format, 85, 0);
+        lv_obj_add_style(btn_sd_format, &file_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(btn_sd_format, LV_PART_MAIN);
         lv_obj_remove_theme(btn_sd_format, LV_STATE_PRESSED);
         lv_obj_t * lv_label_28 = lv_label_create(btn_sd_format);
         lv_label_set_text(lv_label_28, "Format SD Card");
         lv_obj_set_align(lv_label_28, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_28, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_28, false);
+        lv_obj_set_scrollable(lv_label_28, false);
 
         lv_obj_add_event_cb(lv_obj_0, ui_theme_screen_loaded, LV_EVENT_SCREEN_LOADED, NULL);
 

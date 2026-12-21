@@ -110,6 +110,12 @@ static uint32_t ui_color_rgb(lv_color_t c)
 static void ui_apply_theme_rec(lv_obj_t * obj)
 {
     if (!obj || !lv_obj_is_valid(obj)) return;
+    {
+        /* Calendar keeps its deep-black backdrop in both themes and styles
+         * itself from C (see calendar_logic.c). */
+        const char * nm = lv_obj_get_name(obj);
+        if (nm && strncmp(nm, "cal_keepdark_", 13) == 0) return;
+    }
 
     if (lv_obj_get_style_bg_opa(obj, 0) > 0) {
         uint32_t cur = ui_color_rgb(lv_obj_get_style_bg_color(obj, 0));
@@ -161,6 +167,11 @@ void ui_apply_theme(lv_obj_t * root)
     ui_apply_theme_rec(root);
 }
 
+bool ui_is_light_theme(void)
+{
+    return g_is_light_theme;
+}
+
 /* Hitbox safety net: inside every lv_button (and app-tile style clickable
  * cards), strip CLICKABLE/SCROLLABLE from all non-interactive descendants so
  * taps anywhere on the card reach the parent (zero dead zones, also for
@@ -193,33 +204,6 @@ static void ui_fix_hitboxes_rec(lv_obj_t * obj, bool in_root)
     for (uint32_t i = 0; i < cnt; i++) ui_fix_hitboxes_rec(lv_obj_get_child(obj, i), child_root);
 }
 
-/* Static icon resolver: XML can't reference our MDI image assets directly
- * (src needs an image ref registered in the LVGL Pro project), so images are
- * declared src-less with name="img_<file-stem>" and resolved here at runtime. */
-extern const lv_image_dsc_t * ui_icon_lookup(const char * name);
-
-static void ui_apply_static_icons_rec(lv_obj_t * obj)
-{
-    if (!obj || !lv_obj_is_valid(obj)) return;
-    if (lv_obj_check_type(obj, &lv_image_class)) {
-        const char * nm = lv_obj_get_name(obj);
-        if (nm && strncmp(nm, "img_", 4) == 0) {
-            char file[48];
-            snprintf(file, sizeof(file), "%s.png", nm + 4);
-            const lv_image_dsc_t * dsc = ui_icon_lookup(file);
-            if (dsc) lv_image_set_src(obj, dsc);
-        }
-    }
-    uint32_t cnt = lv_obj_get_child_count(obj);
-    for (uint32_t i = 0; i < cnt; i++) ui_apply_static_icons_rec(lv_obj_get_child(obj, i));
-}
-
-void ui_apply_static_icons(lv_obj_t * root)
-{
-    if (!root || !lv_obj_is_valid(root)) return;
-    ui_apply_static_icons_rec(root);
-}
-
 void ui_fix_button_hitboxes(lv_obj_t * root)
 {
     if (!root || !lv_obj_is_valid(root)) return;
@@ -239,7 +223,6 @@ void ui_theme_screen_loaded(lv_event_t * e)
     if (!root) root = lv_screen_active();
     ui_apply_theme(root);
     ui_fix_button_hitboxes(root);
-    ui_apply_static_icons(root);
     lv_obj_t * bl = root ? lv_obj_find_by_name(root, "lbl_cc_theme") : NULL;
     if (bl) lv_label_set_text(bl, g_is_light_theme ? "Dark" : "Light");
 }

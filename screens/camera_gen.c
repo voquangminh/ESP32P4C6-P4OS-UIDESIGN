@@ -44,7 +44,8 @@ lv_obj_t * camera_create(void)
         lv_style_init(&cam_btn_press);
         lv_style_init(&camera_tab_checked);
 
-        lv_style_set_opa(&cam_btn_press, 180);
+        lv_style_set_opa(&cam_btn_press, 210);
+        lv_style_set_translate_y(&cam_btn_press, 2);
         lv_style_set_text_color(&camera_tab_checked, lv_color_hex(0x54dfff));
         lv_style_set_border_color(&camera_tab_checked, lv_color_hex(0x54dfff));
         lv_style_set_border_width(&camera_tab_checked, 3);
@@ -272,13 +273,22 @@ lv_obj_t * camera_create(void)
         lv_obj_set_height(btn_zoom_1x, 26);
         lv_obj_set_style_bg_color(btn_zoom_1x, lv_color_hex(0x54dfff), 0);
         lv_obj_set_style_bg_opa(btn_zoom_1x, 255, 0);
-        lv_obj_set_style_border_width(btn_zoom_1x, 0, 0);
+        lv_obj_set_style_border_width(btn_zoom_1x, 1, 0);
         lv_obj_set_style_radius(btn_zoom_1x, 50, 0);
+        lv_obj_set_style_shadow_color(btn_zoom_1x, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_zoom_1x, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_zoom_1x, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_zoom_1x, 120, 0);
+        lv_obj_set_style_border_color(btn_zoom_1x, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_zoom_1x, 85, 0);
+        lv_obj_add_style(btn_zoom_1x, &cam_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(btn_zoom_1x, LV_PART_MAIN);
         lv_obj_t * lv_label_0 = lv_label_create(btn_zoom_1x);
         lv_label_set_text(lv_label_0, "1.0x");
         lv_obj_set_align(lv_label_0, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_0, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_0, false);
+        lv_obj_set_scrollable(lv_label_0, false);
 
         lv_obj_t * btn_zoom_2x = lv_button_create(lv_obj_9);
         lv_obj_set_name(btn_zoom_2x, "btn_zoom_2x");
@@ -287,11 +297,14 @@ lv_obj_t * camera_create(void)
         lv_obj_set_style_bg_opa(btn_zoom_2x, 0, 0);
         lv_obj_set_style_border_width(btn_zoom_2x, 0, 0);
         lv_obj_set_style_radius(btn_zoom_2x, 50, 0);
+        lv_obj_add_style(btn_zoom_2x, &cam_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(btn_zoom_2x, LV_PART_MAIN);
         lv_obj_t * lv_label_1 = lv_label_create(btn_zoom_2x);
         lv_label_set_text(lv_label_1, "2.0x");
         lv_obj_set_align(lv_label_1, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_1, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_1, false);
+        lv_obj_set_scrollable(lv_label_1, false);
 
         lv_obj_t * lv_obj_10 = lv_obj_create(lv_tabview_tab_0);
         lv_obj_set_width(lv_obj_10, lv_pct(100));
@@ -319,6 +332,10 @@ lv_obj_t * camera_create(void)
         lv_obj_set_style_border_color(btn_cam_gallery, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(btn_cam_gallery, 1, 0);
         lv_obj_set_style_radius(btn_cam_gallery, 50, 0);
+        lv_obj_set_style_shadow_color(btn_cam_gallery, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_cam_gallery, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_cam_gallery, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_cam_gallery, 120, 0);
         lv_obj_remove_theme(btn_cam_gallery, LV_PART_MAIN);
         lv_obj_remove_theme(btn_cam_gallery, LV_STATE_PRESSED);
         lv_obj_add_style(btn_cam_gallery, &cam_btn_press, LV_STATE_PRESSED);
@@ -326,6 +343,8 @@ lv_obj_t * camera_create(void)
         lv_label_set_text(lv_label_2, " Gallery");
         lv_obj_set_align(lv_label_2, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_2, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_2, false);
+        lv_obj_set_scrollable(lv_label_2, false);
 
         lv_obj_t * btn_cam_shutter = lv_button_create(lv_obj_10);
         lv_obj_set_name(btn_cam_shutter, "btn_cam_shutter");
@@ -336,6 +355,10 @@ lv_obj_t * camera_create(void)
         lv_obj_set_style_border_color(btn_cam_shutter, lv_color_hex(0xffffff), 0);
         lv_obj_set_style_border_width(btn_cam_shutter, 3, 0);
         lv_obj_set_style_radius(btn_cam_shutter, 50, 0);
+        lv_obj_set_style_shadow_color(btn_cam_shutter, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_cam_shutter, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_cam_shutter, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_cam_shutter, 120, 0);
         lv_obj_remove_theme(btn_cam_shutter, LV_PART_MAIN);
         lv_obj_remove_theme(btn_cam_shutter, LV_STATE_PRESSED);
         lv_obj_add_style(btn_cam_shutter, &cam_btn_press, LV_STATE_PRESSED);
@@ -343,6 +366,8 @@ lv_obj_t * camera_create(void)
         lv_label_set_text(lv_label_3, "");
         lv_obj_set_align(lv_label_3, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_3, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_3, false);
+        lv_obj_set_scrollable(lv_label_3, false);
 
         lv_obj_t * btn_cam_mode = lv_button_create(lv_obj_10);
         lv_obj_set_name(btn_cam_mode, "btn_cam_mode");
@@ -353,6 +378,10 @@ lv_obj_t * camera_create(void)
         lv_obj_set_style_border_color(btn_cam_mode, lv_color_hex(0x54dfff), 0);
         lv_obj_set_style_border_width(btn_cam_mode, 1, 0);
         lv_obj_set_style_radius(btn_cam_mode, 50, 0);
+        lv_obj_set_style_shadow_color(btn_cam_mode, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_cam_mode, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_cam_mode, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_cam_mode, 120, 0);
         lv_obj_remove_theme(btn_cam_mode, LV_PART_MAIN);
         lv_obj_remove_theme(btn_cam_mode, LV_STATE_PRESSED);
         lv_obj_add_style(btn_cam_mode, &cam_btn_press, LV_STATE_PRESSED);
@@ -361,6 +390,8 @@ lv_obj_t * camera_create(void)
         lv_label_set_text(lbl_cam_mode, " Video");
         lv_obj_set_align(lbl_cam_mode, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lbl_cam_mode, lv_color_hex(0x54dfff), 0);
+        lv_obj_set_clickable(lbl_cam_mode, false);
+        lv_obj_set_scrollable(lbl_cam_mode, false);
 
         lv_obj_t * lv_tabview_tab_1 = lv_tabview_add_tab(camera_tabview, " Sensor");
         lv_obj_set_scrollable(lv_tabview_tab_1, false);
@@ -401,13 +432,22 @@ lv_obj_t * camera_create(void)
         lv_obj_set_style_flex_grow(btn_res_720, 1, 0);
         lv_obj_set_style_bg_color(btn_res_720, lv_color_hex(0x54dfff), 0);
         lv_obj_set_style_bg_opa(btn_res_720, 255, 0);
-        lv_obj_set_style_border_width(btn_res_720, 0, 0);
+        lv_obj_set_style_border_width(btn_res_720, 1, 0);
         lv_obj_set_style_radius(btn_res_720, 50, 0);
+        lv_obj_set_style_shadow_color(btn_res_720, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_res_720, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_res_720, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_res_720, 120, 0);
+        lv_obj_set_style_border_color(btn_res_720, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_res_720, 85, 0);
+        lv_obj_add_style(btn_res_720, &cam_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(btn_res_720, LV_PART_MAIN);
         lv_obj_t * lv_label_5 = lv_label_create(btn_res_720);
         lv_label_set_text(lv_label_5, "720 x 720");
         lv_obj_set_align(lv_label_5, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_5, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_5, false);
+        lv_obj_set_scrollable(lv_label_5, false);
 
         lv_obj_t * btn_res_hd = lv_button_create(lv_obj_12);
         lv_obj_set_name(btn_res_hd, "btn_res_hd");
@@ -418,11 +458,18 @@ lv_obj_t * camera_create(void)
         lv_obj_set_style_border_color(btn_res_hd, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(btn_res_hd, 1, 0);
         lv_obj_set_style_radius(btn_res_hd, 50, 0);
+        lv_obj_set_style_shadow_color(btn_res_hd, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_res_hd, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_res_hd, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_res_hd, 120, 0);
+        lv_obj_add_style(btn_res_hd, &cam_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(btn_res_hd, LV_PART_MAIN);
         lv_obj_t * lv_label_6 = lv_label_create(btn_res_hd);
         lv_label_set_text(lv_label_6, "1280 x 720");
         lv_obj_set_align(lv_label_6, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_6, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_6, false);
+        lv_obj_set_scrollable(lv_label_6, false);
 
         lv_obj_t * btn_res_fhd = lv_button_create(lv_obj_12);
         lv_obj_set_name(btn_res_fhd, "btn_res_fhd");
@@ -433,11 +480,18 @@ lv_obj_t * camera_create(void)
         lv_obj_set_style_border_color(btn_res_fhd, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(btn_res_fhd, 1, 0);
         lv_obj_set_style_radius(btn_res_fhd, 50, 0);
+        lv_obj_set_style_shadow_color(btn_res_fhd, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_res_fhd, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_res_fhd, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_res_fhd, 120, 0);
+        lv_obj_add_style(btn_res_fhd, &cam_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(btn_res_fhd, LV_PART_MAIN);
         lv_obj_t * lv_label_7 = lv_label_create(btn_res_fhd);
         lv_label_set_text(lv_label_7, "1920 x 1080");
         lv_obj_set_align(lv_label_7, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_7, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_7, false);
+        lv_obj_set_scrollable(lv_label_7, false);
 
         lv_obj_t * lv_obj_13 = lv_obj_create(lv_tabview_tab_1);
         lv_obj_set_width(lv_obj_13, lv_pct(100));

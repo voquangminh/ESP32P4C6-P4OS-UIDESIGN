@@ -36,7 +36,7 @@ static void trigger_radar_pulse(lv_obj_t * screen)
 }
 
 /* Sự kiện khi bấm nút Refresh trên Tab Radar */
-static void radar_refresh_event(lv_event_t * e)
+void radar_refresh_event(lv_event_t * e)
 {
     lv_obj_t * screen = lv_screen_active();
     trigger_radar_pulse(screen);

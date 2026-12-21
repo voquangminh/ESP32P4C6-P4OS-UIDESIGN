@@ -42,7 +42,8 @@ lv_obj_t * scope_pin_create(lv_obj_t * parent, const char * pin, const char * lv
         /*Init all styles*/
         lv_style_init(&scope_pin_press);
 
-        lv_style_set_opa(&scope_pin_press, 180);
+        lv_style_set_opa(&scope_pin_press, 210);
+        lv_style_set_translate_y(&scope_pin_press, 2);
 
         style_inited = true;
     }
@@ -78,6 +79,8 @@ lv_obj_t * scope_pin_create(lv_obj_t * parent, const char * pin, const char * lv
         lv_label_set_text(lv_label_0, pin);
         lv_obj_set_style_text_align(lv_label_0, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_0, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_0, false);
+        lv_obj_set_scrollable(lv_label_0, false);
 
         lv_obj_t * lv_label_1 = lv_label_create(pin_obj);
         lv_obj_set_width(lv_label_1, lv_pct(100));
@@ -85,6 +88,8 @@ lv_obj_t * scope_pin_create(lv_obj_t * parent, const char * pin, const char * lv
         lv_label_set_text(lv_label_1, lvl);
         lv_obj_set_style_text_align(lv_label_1, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_1, col, 0);
+        lv_obj_set_clickable(lv_label_1, false);
+        lv_obj_set_scrollable(lv_label_1, false);
 
         the_root = pin_obj;
     }

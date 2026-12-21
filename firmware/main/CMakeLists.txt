@@ -9,6 +9,8 @@
 #    the canvas engine in mydesign.c are the live scope implementation.
 file(GLOB COMPONENT_GEN_SRCS "../../components/*_gen.c")
 file(GLOB SCREEN_GEN_SRCS "../../screens/*_gen.c")
+file(GLOB IMAGE_DATA_SRCS "../../images/*_data.c")
+file(GLOB FONT_DATA_SRCS "../../fonts/*.c")
 
 idf_component_register(
     SRCS
@@ -22,11 +24,18 @@ idf_component_register(
         "drivers_camera.c"
         "drivers_system.c"
         "ui_runtime.c"
+        "ui_screen_keepalive.c"
+        # Project-level generated UI globals (images, fonts, styles, callbacks)
+        "../../myuidesign.c"
+        "../../myuidesign_gen.c"
         "ui_fragments.c"
         "../../screens/mydesign.c"
         "../../screens/control_center.c"
         "../../screens/display_ui.c"
         "../../screens/pin_scope.c"
+        "../../screens/calendar_logic.c"
+        ${IMAGE_DATA_SRCS}
+        ${FONT_DATA_SRCS}
         # components/*_gen.c are editor-exported; their $var / {'expr'}
         # identifier placeholders were sanitized to plain C identifiers in
         # place (see components/*_gen.c) so they compile as-is.

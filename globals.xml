@@ -47,6 +47,9 @@
 	<!-- MDI icon assets referenced by the screens (ARGB8888 keeps the white glyph + alpha;
 	     only used assets are registered to keep flash small). Runtime C mirrors these
 	     in screens/icons_gen.c for the firmware build. -->
+	<!-- MDI icon assets referenced by the screens (ARGB8888 keeps the white glyph + alpha;
+	     only used assets are registered to keep flash small). Runtime C mirrors these
+	     in screens/icons_gen.c for the firmware build. -->
 	<images>
 		<data name="arrow_left" src_path="images/arrow-left.png" color_format="argb8888" />
 		<data name="battery_high" src_path="images/battery-high.png" color_format="argb8888" />
@@ -56,6 +59,7 @@
 		<data name="bluetooth_28" src_path="images/bluetooth_28.png" color_format="argb8888" />
 		<data name="brightness_6" src_path="images/brightness-6.png" color_format="argb8888" />
 		<data name="calculator" src_path="images/calculator.png" color_format="argb8888" />
+		<data name="calendar" src_path="images/calendar.png" color_format="argb8888" />
 		<data name="camera" src_path="images/camera.png" color_format="argb8888" />
 		<data name="cog" src_path="images/cog.png" color_format="argb8888" />
 		<data name="folder" src_path="images/folder.png" color_format="argb8888" />
@@ -74,6 +78,10 @@
 		<data name="wifi" src_path="images/wifi.png" color_format="argb8888" />
 		<data name="wifi_28" src_path="images/wifi_28.png" color_format="argb8888" />
 	</images>
+	<fonts>
+		<!-- Vietnamese-capable UI font (Be Vietnam Pro, OFL). Weak fallback C in fonts/vi_font_14.c -->
+		<bin name="vi_14" src_path="fonts/BeVietnamPro-Regular.ttf" size="14" bpp="4" as_file="false" />
+	</fonts>
 	<styles>
 		<style
 			name="panel"

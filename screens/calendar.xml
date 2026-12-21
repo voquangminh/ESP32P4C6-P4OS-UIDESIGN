@@ -1,0 +1,523 @@
+<screen>
+	<styles>
+		<style name="cal_press" opa="210" translate_y="2" />
+		<style name="cal_cell" bg_color="0x14212e" bg_opa="220" border_color="0x2b4360" border_width="1" radius="12" pad_all="4" shadow_color="0x02060a" shadow_width="8" shadow_offset_y="3" shadow_opa="90" />
+		<style name="cal_card" bg_color="0x0b1726" bg_opa="240" border_color="0x263852" border_width="1" radius="16" pad_all="10" pad_row="2" shadow_color="0x02060a" shadow_width="10" shadow_offset_y="4" shadow_opa="110" />
+		<style name="cal_nav" bg_color="0x14212e" bg_opa="255" border_color="0x2b4360" border_width="1" radius="10" shadow_color="0x02060a" shadow_width="6" shadow_offset_y="2" shadow_opa="120" />
+	</styles>
+
+	<view
+		name="cal_keepdark_root"
+		scrollbar_mode="off"
+		scrollable="false"
+		style_bg_color="0x071224"
+		style_bg_opa="255"
+		style_flex_flow="column"
+		style_layout="flex"
+		style_pad_all="10"
+		style_pad_row="6"
+		style_text_color="0xe8f2f8"
+		style_text_font="vi_14"
+	>
+		<remove_theme selector="main" />
+		<remove_theme selector="scrollbar" />
+
+		<!-- HEADER (defaults = today, C refreshes) -->
+		<lv_obj width="100%" height="52" scrollable="false" style_bg_opa="0" style_border_width="0" style_pad_all="0" style_pad_column="6" style_layout="flex" style_flex_flow="row" style_flex_cross_place="center">
+			<remove_theme selector="main" />
+			<lv_button name="btn_cal_back" width="40" height="40">
+				<remove_theme selector="main" /><remove_theme selector="pressed" />
+				<style name="cal_nav" /><style name="cal_press" selector="pressed" />
+				<event_cb callback="cal_back_cb" trigger="clicked" />
+				<lv_image name="img_cal_back" src="arrow_left" width="28" height="28" align="center" style_image_recolor="0xffffff" style_image_recolor_opa="255" clickable="false" scrollable="false" />
+			</lv_button>
+			<lv_obj width="230" height="44" scrollable="false" style_bg_opa="0" style_border_width="0" style_pad_all="0">
+				<remove_theme selector="main" />
+				<lv_label name="cal_title_month" text="Tháng 12, 2026" align="top_left" style_text_color="0xffffff" clickable="false" scrollable="false" />
+				<lv_label name="cal_title_year" text="Năm Bính Ngọ" align="bottom_left" style_text_color="0x54dfff" clickable="false" scrollable="false" />
+			</lv_obj>
+			<lv_button name="btn_cal_prev" width="34" height="34">
+				<remove_theme selector="main" /><remove_theme selector="pressed" />
+				<style name="cal_nav" /><style name="cal_press" selector="pressed" />
+				<event_cb callback="cal_prev_cb" trigger="clicked" />
+				<lv_label text="&lt;" align="center" style_text_color="0xe8f2f8" clickable="false" scrollable="false" />
+			</lv_button>
+			<lv_button name="btn_cal_next" width="34" height="34">
+				<remove_theme selector="main" /><remove_theme selector="pressed" />
+				<style name="cal_nav" /><style name="cal_press" selector="pressed" />
+				<event_cb callback="cal_next_cb" trigger="clicked" />
+				<lv_label text="&gt;" align="center" style_text_color="0xe8f2f8" clickable="false" scrollable="false" />
+			</lv_button>
+			<lv_button name="btn_cal_today" width="70" height="34">
+				<remove_theme selector="main" /><remove_theme selector="pressed" />
+				<style name="cal_nav" /><style name="cal_press" selector="pressed" />
+				<event_cb callback="cal_today_cb" trigger="clicked" />
+				<lv_label text="Hôm nay" align="center" style_text_color="0xe8f2f8" clickable="false" scrollable="false" />
+			</lv_button>
+			<lv_button name="btn_cal_toggle" width="62" height="34">
+				<remove_theme selector="main" /><remove_theme selector="pressed" />
+				<style name="cal_nav" /><style name="cal_press" selector="pressed" />
+				<event_cb callback="cal_toggle_cb" trigger="clicked" />
+				<lv_label name="cal_toggle_lbl" text="Tuần" align="center" style_text_color="0xe8f2f8" clickable="false" scrollable="false" />
+			</lv_button>
+		</lv_obj>
+
+		<lv_obj width="100%" style_flex_grow="1" scrollable="false" style_bg_opa="0" style_border_width="0" style_pad_all="0" style_layout="flex" style_flex_flow="column" style_flex_cross_place="center" style_flex_main_place="center">
+			<remove_theme selector="main" />
+			<!-- KHUNG GIỮA: bao header T2..CN + lưới ngày, nội dung căn giữa và giãn đều -->
+			<lv_obj name="cal_frame" width="100%" height="content" scrollable="false" style_bg_color="0x0b1726" style_bg_opa="240" style_border_color="0x263852" style_border_width="1" style_radius="16" style_pad_all="8" style_pad_row="4" style_layout="flex" style_flex_flow="column" style_flex_cross_place="center">
+				<remove_theme selector="main" />
+				<lv_obj name="cal_wd_row" width="100%" height="24" scrollable="false" style_bg_opa="0" style_border_width="0" style_pad_all="0" style_pad_column="4" style_layout="flex" style_flex_flow="row" style_flex_main_place="center">
+					<remove_theme selector="main" />
+					<lv_label text="T2" width="92" style_flex_grow="1" style_text_align="center" style_text_color="0x54dfff" clickable="false" scrollable="false" />
+					<lv_label text="T3" width="92" style_flex_grow="1" style_text_align="center" style_text_color="0x54dfff" clickable="false" scrollable="false" />
+					<lv_label text="T4" width="92" style_flex_grow="1" style_text_align="center" style_text_color="0x54dfff" clickable="false" scrollable="false" />
+					<lv_label text="T5" width="92" style_flex_grow="1" style_text_align="center" style_text_color="0x54dfff" clickable="false" scrollable="false" />
+					<lv_label text="T6" width="92" style_flex_grow="1" style_text_align="center" style_text_color="0x54dfff" clickable="false" scrollable="false" />
+					<lv_label text="T7" width="92" style_flex_grow="1" style_text_align="center" style_text_color="0x54dfff" clickable="false" scrollable="false" />
+					<lv_label text="CN" width="92" style_flex_grow="1" style_text_align="center" style_text_color="0xfb7185" clickable="false" scrollable="false" />
+				</lv_obj>
+			<lv_obj name="cal_month_grid" width="100%" height="content" scrollable="false" style_bg_opa="0" style_border_width="0" style_pad_all="0" style_pad_row="4" style_layout="flex" style_flex_flow="column">
+				<remove_theme selector="main" />
+				<lv_obj name="cal_row_0" width="100%" height="66" scrollable="false" style_bg_opa="0" style_border_width="0" style_pad_all="0" style_pad_column="4" style_layout="flex" style_flex_flow="row">
+					<remove_theme selector="main" />
+					<lv_button name="cal_cell_0" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_0" text="30" align="top_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_0" text="22" align="bottom_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_0" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="0" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_1" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_1" text="1" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_1" text="23" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_1" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_2" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_2" text="2" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_2" text="24" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_2" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_3" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_3" text="3" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_3" text="25" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_3" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_4" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_4" text="4" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_4" text="26" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_4" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_5" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_5" text="5" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_5" text="27" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_5" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_6" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_6" text="6" align="top_mid" style_text_color="0xfb7185" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_6" text="28" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_6" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+				</lv_obj>
+				<lv_obj name="cal_row_1" width="100%" height="66" scrollable="false" style_bg_opa="0" style_border_width="0" style_pad_all="0" style_pad_column="4" style_layout="flex" style_flex_flow="row">
+					<remove_theme selector="main" />
+					<lv_button name="cal_cell_7" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_7" text="7" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_7" text="29" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_7" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_8" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_8" text="8" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_8" text="30" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_8" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_9" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_9" text="9" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_9" text="1/11" align="bottom_mid" style_text_color="0x54dfff" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_9" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_10" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_10" text="10" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_10" text="2" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_10" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_11" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_11" text="11" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_11" text="3" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_11" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_12" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_12" text="12" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_12" text="4" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_12" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_13" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_13" text="13" align="top_mid" style_text_color="0xfb7185" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_13" text="5" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_13" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+				</lv_obj>
+				<lv_obj name="cal_row_2" width="100%" height="66" scrollable="false" style_bg_opa="0" style_border_width="0" style_pad_all="0" style_pad_column="4" style_layout="flex" style_flex_flow="row">
+					<remove_theme selector="main" />
+					<lv_button name="cal_cell_14" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_14" text="14" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_14" text="6" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_14" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_15" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_15" text="15" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_15" text="7" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_15" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_16" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_16" text="16" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_16" text="8" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_16" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_17" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_17" text="17" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_17" text="9" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_17" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_18" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_18" text="18" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_18" text="10" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_18" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_19" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_19" text="19" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_19" text="11" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_19" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_20" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_20" text="20" align="top_mid" style_text_color="0xfb7185" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_20" text="12" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_20" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+				</lv_obj>
+				<lv_obj name="cal_row_3" width="100%" height="66" scrollable="false" style_bg_opa="0" style_border_width="0" style_pad_all="0" style_pad_column="4" style_layout="flex" style_flex_flow="row">
+					<remove_theme selector="main" />
+					<lv_button name="cal_cell_21" width="92" height="66" style_flex_grow="1" style_bg_color="0x1ee3cf" style_bg_grad_color="0x0284c7" style_bg_grad_dir="ver" style_border_width="2" style_border_color="0x54dfff">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_21" text="21" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_21" text="13" align="bottom_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_21" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_22" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_22" text="22" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_22" text="14" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_22" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_23" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_23" text="23" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_23" text="15" align="bottom_mid" style_text_color="0x54dfff" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_23" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_24" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_24" text="24" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_24" text="16" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_24" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_25" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_25" text="25" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_25" text="17" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_25" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_26" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_26" text="26" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_26" text="18" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_26" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_27" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_27" text="27" align="top_mid" style_text_color="0xfb7185" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_27" text="19" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_27" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+				</lv_obj>
+				<lv_obj name="cal_row_4" width="100%" height="66" scrollable="false" style_bg_opa="0" style_border_width="0" style_pad_all="0" style_pad_column="4" style_layout="flex" style_flex_flow="row">
+					<remove_theme selector="main" />
+					<lv_button name="cal_cell_28" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_28" text="28" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_28" text="20" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_28" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_29" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_29" text="29" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_29" text="21" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_29" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_30" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_30" text="30" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_30" text="22" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_30" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_31" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_31" text="31" align="top_mid" style_text_color="0xffffff" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_31" text="23" align="bottom_mid" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_31" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="255" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_32" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_32" text="1" align="top_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_32" text="24" align="bottom_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_32" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="0" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_33" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_33" text="2" align="top_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_33" text="25" align="bottom_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_33" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="0" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_34" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_34" text="3" align="top_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_34" text="26" align="bottom_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_34" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="0" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+				</lv_obj>
+				<lv_obj name="cal_row_5" width="100%" height="66" scrollable="false" style_bg_opa="0" style_border_width="0" style_pad_all="0" style_pad_column="4" style_layout="flex" style_flex_flow="row">
+					<remove_theme selector="main" />
+					<lv_button name="cal_cell_35" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_35" text="4" align="top_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_35" text="27" align="bottom_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_35" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="0" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_36" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_36" text="5" align="top_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_36" text="28" align="bottom_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_36" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="0" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_37" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_37" text="6" align="top_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_37" text="29" align="bottom_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_37" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="0" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_38" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_38" text="7" align="top_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_38" text="30" align="bottom_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_38" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="0" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_39" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_39" text="8" align="top_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_39" text="1/12" align="bottom_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_39" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="0" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_40" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_40" text="9" align="top_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_40" text="2" align="bottom_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_40" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0x75e3b0" style_bg_opa="0" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+					<lv_button name="cal_cell_41" width="92" height="66" style_flex_grow="1">
+						<remove_theme selector="main" /><remove_theme selector="pressed" />
+						<style name="cal_cell" /><style name="cal_press" selector="pressed" />
+						<event_cb callback="cal_day_cb" trigger="clicked" />
+						<lv_label name="cal_s_41" text="10" align="top_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_label name="cal_l_41" text="3" align="bottom_mid" style_text_color="0x475569" clickable="false" scrollable="false" />
+						<lv_obj name="cal_dot_41" width="6" height="6" align="top_right" x="0" y="2" scrollable="false" style_bg_color="0xfb7185" style_bg_opa="0" style_border_width="0" style_radius="3" clickable="false"><remove_theme selector="main" /></lv_obj>
+					</lv_button>
+				</lv_obj>
+			</lv_obj>
+			<lv_obj name="cal_week_view" width="100%" height="content" hidden="true" scrollable="false" style_bg_opa="0" style_border_width="0" style_pad_all="0" style_pad_row="4" style_layout="flex" style_flex_flow="column">
+				<remove_theme selector="main" />
+				<lv_button name="cal_wk_0" width="100%" height="62">
+					<remove_theme selector="main" /><remove_theme selector="pressed" />
+					<style name="cal_card" /><style name="cal_press" selector="pressed" />
+					<event_cb callback="cal_week_row_cb" trigger="clicked" />
+					<lv_label name="cal_wk_date_0" width="150" text="Thứ Hai  21/12" style_text_color="0xffffff" clickable="false" scrollable="false" />
+					<lv_label name="cal_wk_lunar_0" width="90" text="13/11" style_text_color="0x54dfff" clickable="false" scrollable="false" />
+					<lv_label name="cal_wk_note_0" style_flex_grow="1" text="Kỷ Tỵ • Hoàng đạo" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+				</lv_button>
+				<lv_button name="cal_wk_1" width="100%" height="62">
+					<remove_theme selector="main" /><remove_theme selector="pressed" />
+					<style name="cal_card" /><style name="cal_press" selector="pressed" />
+					<event_cb callback="cal_week_row_cb" trigger="clicked" />
+					<lv_label name="cal_wk_date_1" width="150" text="Thứ Ba  22/12" style_text_color="0xffffff" clickable="false" scrollable="false" />
+					<lv_label name="cal_wk_lunar_1" width="90" text="14/11" style_text_color="0x54dfff" clickable="false" scrollable="false" />
+					<lv_label name="cal_wk_note_1" style_flex_grow="1" text="Canh Ngọ • Hắc đạo" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+				</lv_button>
+				<lv_button name="cal_wk_2" width="100%" height="62">
+					<remove_theme selector="main" /><remove_theme selector="pressed" />
+					<style name="cal_card" /><style name="cal_press" selector="pressed" />
+					<event_cb callback="cal_week_row_cb" trigger="clicked" />
+					<lv_label name="cal_wk_date_2" width="150" text="Thứ Tư  23/12" style_text_color="0xffffff" clickable="false" scrollable="false" />
+					<lv_label name="cal_wk_lunar_2" width="90" text="15/11" style_text_color="0x54dfff" clickable="false" scrollable="false" />
+					<lv_label name="cal_wk_note_2" style_flex_grow="1" text="Tân Mùi • Hắc đạo" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+				</lv_button>
+				<lv_button name="cal_wk_3" width="100%" height="62">
+					<remove_theme selector="main" /><remove_theme selector="pressed" />
+					<style name="cal_card" /><style name="cal_press" selector="pressed" />
+					<event_cb callback="cal_week_row_cb" trigger="clicked" />
+					<lv_label name="cal_wk_date_3" width="150" text="Thứ Năm  24/12" style_text_color="0xffffff" clickable="false" scrollable="false" />
+					<lv_label name="cal_wk_lunar_3" width="90" text="16/11" style_text_color="0x54dfff" clickable="false" scrollable="false" />
+					<lv_label name="cal_wk_note_3" style_flex_grow="1" text="Nhâm Thân • Hoàng đạo" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+				</lv_button>
+				<lv_button name="cal_wk_4" width="100%" height="62">
+					<remove_theme selector="main" /><remove_theme selector="pressed" />
+					<style name="cal_card" /><style name="cal_press" selector="pressed" />
+					<event_cb callback="cal_week_row_cb" trigger="clicked" />
+					<lv_label name="cal_wk_date_4" width="150" text="Thứ Sáu  25/12" style_text_color="0xffffff" clickable="false" scrollable="false" />
+					<lv_label name="cal_wk_lunar_4" width="90" text="17/11" style_text_color="0x54dfff" clickable="false" scrollable="false" />
+					<lv_label name="cal_wk_note_4" style_flex_grow="1" text="Quý Dậu • Hắc đạo" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+				</lv_button>
+				<lv_button name="cal_wk_5" width="100%" height="62">
+					<remove_theme selector="main" /><remove_theme selector="pressed" />
+					<style name="cal_card" /><style name="cal_press" selector="pressed" />
+					<event_cb callback="cal_week_row_cb" trigger="clicked" />
+					<lv_label name="cal_wk_date_5" width="150" text="Thứ Bảy  26/12" style_text_color="0xffffff" clickable="false" scrollable="false" />
+					<lv_label name="cal_wk_lunar_5" width="90" text="18/11" style_text_color="0x54dfff" clickable="false" scrollable="false" />
+					<lv_label name="cal_wk_note_5" style_flex_grow="1" text="Giáp Tuất • Hoàng đạo" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+				</lv_button>
+				<lv_button name="cal_wk_6" width="100%" height="62">
+					<remove_theme selector="main" /><remove_theme selector="pressed" />
+					<style name="cal_card" /><style name="cal_press" selector="pressed" />
+					<event_cb callback="cal_week_row_cb" trigger="clicked" />
+					<lv_label name="cal_wk_date_6" width="150" text="Chủ Nhật  27/12" style_text_color="0xffffff" clickable="false" scrollable="false" />
+					<lv_label name="cal_wk_lunar_6" width="90" text="19/11" style_text_color="0x54dfff" clickable="false" scrollable="false" />
+					<lv_label name="cal_wk_note_6" style_flex_grow="1" text="Ất Hợi • Hoàng đạo" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+				</lv_button>
+			</lv_obj>
+			</lv_obj>
+		</lv_obj>
+
+		<!-- DETAIL CARD (defaults = today; C updates on tap) -->
+		<lv_obj width="100%" height="178" scrollable="false" style_layout="flex" style_flex_flow="column" style_pad_row="2">
+			<remove_theme selector="main" />
+			<style name="cal_card" />
+			<lv_label name="cal_det_solar" text="Dương lịch: Thứ Hai, 21/12/2026" width="100%" style_text_color="0xffffff" clickable="false" scrollable="false" />
+			<lv_label name="cal_det_lunar" text="Âm lịch: 13/11 năm 2026" width="100%" style_text_color="0x54dfff" clickable="false" scrollable="false" />
+			<lv_label name="cal_det_canchi" text="Ngày Kỷ Tỵ • Tháng Canh Tý • Năm Bính Ngọ" width="100%" style_text_color="0x94a3b8" clickable="false" scrollable="false" />
+			<lv_label name="cal_det_status" text="Hoàng đạo (Ngọc Đường)" width="100%" style_text_color="0x75e3b0" clickable="false" scrollable="false" />
+			<lv_label name="cal_det_holiday" text="Không có ngày lễ" width="100%" style_text_color="0xffc16e" clickable="false" scrollable="false" />
+			<lv_obj width="100%" height="30" scrollable="false" style_bg_opa="0" style_border_width="0" style_pad_all="0" style_flex_main_place="space_between" style_layout="flex" style_flex_flow="row" style_flex_cross_place="center">
+				<remove_theme selector="main" />
+				<lv_label name="cal_det_event" text="" style_flex_grow="1" style_text_color="0x75e3b0" clickable="false" scrollable="false" />
+				<lv_button name="btn_cal_add" width="92" height="26">
+					<remove_theme selector="main" /><remove_theme selector="pressed" />
+					<style name="cal_nav" /><style name="cal_press" selector="pressed" />
+					<event_cb callback="cal_add_cb" trigger="clicked" />
+					<lv_label text="+ Sự kiện" align="center" style_text_color="0xffffff" clickable="false" scrollable="false" />
+				</lv_button>
+			</lv_obj>
+		</lv_obj>
+
+		<event_cb callback="cal_init_cb" trigger="{true}" />
+		<event_cb callback="ui_theme_screen_loaded" trigger="screen_loaded" />
+	</view>
+</screen>

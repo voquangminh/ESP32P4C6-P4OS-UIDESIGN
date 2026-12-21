@@ -19,14 +19,6 @@
  **********************/
 
 typedef struct {
-    /* <subjects>: one per instance, not settable from outside */
-    lv_subject_t * eq_spk_bass_subj;
-    lv_subject_t * eq_spk_mid_subj;
-    lv_subject_t * eq_spk_treble_subj;
-    lv_subject_t * eq_mic_bass_subj;
-    lv_subject_t * eq_mic_mid_subj;
-    lv_subject_t * eq_mic_treble_subj;
-
     /* Index is the <COMP>_TIMELINE_* enum. Kept here rather than the root's
      * user_data, which stays free for the user. */
     lv_anim_timeline_t ** timelines;
@@ -76,7 +68,8 @@ lv_obj_t * sound_create(void)
         lv_style_init(&sound_slider_ind);
         lv_style_init(&sound_tab_checked);
 
-        lv_style_set_opa(&sound_btn_press, 180);
+        lv_style_set_opa(&sound_btn_press, 210);
+        lv_style_set_translate_y(&sound_btn_press, 2);
         lv_style_set_bg_color(&sound_slider_knob, lv_color_hex(0xffffff));
         lv_style_set_bg_opa(&sound_slider_knob, 255);
         lv_style_set_border_color(&sound_slider_knob, lv_color_hex(0x54dfff));
@@ -100,30 +93,6 @@ lv_obj_t * sound_create(void)
     if(sound_get_instance_event == 0) sound_get_instance_event = lv_event_register_id();
     sound_t * inst = lv_malloc(sizeof(sound_t));
     lv_memzero(inst, sizeof(sound_t));
-    inst->eq_spk_bass_subj = lv_subject_create(LV_SUBJECT_TYPE_INT);
-    lv_subject_set_min_value_int(inst->eq_spk_bass_subj, 0);
-    lv_subject_set_max_value_int(inst->eq_spk_bass_subj, 100);
-    lv_subject_set_int(inst->eq_spk_bass_subj, 60);
-    inst->eq_spk_mid_subj = lv_subject_create(LV_SUBJECT_TYPE_INT);
-    lv_subject_set_min_value_int(inst->eq_spk_mid_subj, 0);
-    lv_subject_set_max_value_int(inst->eq_spk_mid_subj, 100);
-    lv_subject_set_int(inst->eq_spk_mid_subj, 50);
-    inst->eq_spk_treble_subj = lv_subject_create(LV_SUBJECT_TYPE_INT);
-    lv_subject_set_min_value_int(inst->eq_spk_treble_subj, 0);
-    lv_subject_set_max_value_int(inst->eq_spk_treble_subj, 100);
-    lv_subject_set_int(inst->eq_spk_treble_subj, 40);
-    inst->eq_mic_bass_subj = lv_subject_create(LV_SUBJECT_TYPE_INT);
-    lv_subject_set_min_value_int(inst->eq_mic_bass_subj, 0);
-    lv_subject_set_max_value_int(inst->eq_mic_bass_subj, 100);
-    lv_subject_set_int(inst->eq_mic_bass_subj, 50);
-    inst->eq_mic_mid_subj = lv_subject_create(LV_SUBJECT_TYPE_INT);
-    lv_subject_set_min_value_int(inst->eq_mic_mid_subj, 0);
-    lv_subject_set_max_value_int(inst->eq_mic_mid_subj, 100);
-    lv_subject_set_int(inst->eq_mic_mid_subj, 55);
-    inst->eq_mic_treble_subj = lv_subject_create(LV_SUBJECT_TYPE_INT);
-    lv_subject_set_min_value_int(inst->eq_mic_treble_subj, 0);
-    lv_subject_set_max_value_int(inst->eq_mic_treble_subj, 100);
-    lv_subject_set_int(inst->eq_mic_treble_subj, 45);
 
     #if MYUIDESIGN_CHECK_COMPILE_TARGET(MYUIDESIGN_TARGET_ALL)
     if (myuidesign_check_target(MYUIDESIGN_TARGET_ALL)) {
@@ -183,10 +152,16 @@ lv_obj_t * sound_create(void)
         lv_obj_set_style_flex_grow(btn_mode_ring, 1, 0);
         lv_obj_set_style_bg_color(btn_mode_ring, lv_color_hex(0x54dfff), 0);
         lv_obj_set_style_bg_opa(btn_mode_ring, 255, 0);
-        lv_obj_set_style_border_width(btn_mode_ring, 0, 0);
+        lv_obj_set_style_border_width(btn_mode_ring, 1, 0);
         lv_obj_set_style_radius(btn_mode_ring, 10, 0);
         lv_obj_set_style_pad_top(btn_mode_ring, 8, 0);
         lv_obj_set_style_pad_bottom(btn_mode_ring, 8, 0);
+        lv_obj_set_style_shadow_color(btn_mode_ring, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_mode_ring, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_mode_ring, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_mode_ring, 120, 0);
+        lv_obj_set_style_border_color(btn_mode_ring, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_mode_ring, 85, 0);
         lv_obj_remove_theme(btn_mode_ring, LV_PART_MAIN);
         lv_obj_remove_theme(btn_mode_ring, LV_STATE_PRESSED);
         lv_obj_add_style(btn_mode_ring, &sound_btn_press, LV_STATE_PRESSED);
@@ -196,6 +171,8 @@ lv_obj_t * sound_create(void)
         lv_label_set_text(lv_label_0, "");
         lv_obj_set_style_text_align(lv_label_0, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_0, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_0, false);
+        lv_obj_set_scrollable(lv_label_0, false);
 
         lv_obj_t * lv_label_1 = lv_label_create(btn_mode_ring);
         lv_obj_set_width(lv_label_1, lv_pct(100));
@@ -203,6 +180,8 @@ lv_obj_t * sound_create(void)
         lv_label_set_text(lv_label_1, "Ring");
         lv_obj_set_style_text_align(lv_label_1, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_1, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_1, false);
+        lv_obj_set_scrollable(lv_label_1, false);
 
         lv_obj_t * btn_mode_vibrate = lv_button_create(lv_obj_1);
         lv_obj_set_name(btn_mode_vibrate, "btn_mode_vibrate");
@@ -215,6 +194,10 @@ lv_obj_t * sound_create(void)
         lv_obj_set_style_radius(btn_mode_vibrate, 10, 0);
         lv_obj_set_style_pad_top(btn_mode_vibrate, 8, 0);
         lv_obj_set_style_pad_bottom(btn_mode_vibrate, 8, 0);
+        lv_obj_set_style_shadow_color(btn_mode_vibrate, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_mode_vibrate, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_mode_vibrate, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_mode_vibrate, 120, 0);
         lv_obj_remove_theme(btn_mode_vibrate, LV_PART_MAIN);
         lv_obj_remove_theme(btn_mode_vibrate, LV_STATE_PRESSED);
         lv_obj_add_style(btn_mode_vibrate, &sound_btn_press, LV_STATE_PRESSED);
@@ -224,6 +207,8 @@ lv_obj_t * sound_create(void)
         lv_label_set_text(lv_label_2, "");
         lv_obj_set_style_text_align(lv_label_2, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_2, lv_color_hex(0x8ea4b8), 0);
+        lv_obj_set_clickable(lv_label_2, false);
+        lv_obj_set_scrollable(lv_label_2, false);
 
         lv_obj_t * lv_label_3 = lv_label_create(btn_mode_vibrate);
         lv_obj_set_width(lv_label_3, lv_pct(100));
@@ -231,6 +216,8 @@ lv_obj_t * sound_create(void)
         lv_label_set_text(lv_label_3, "Vibration");
         lv_obj_set_style_text_align(lv_label_3, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_3, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_3, false);
+        lv_obj_set_scrollable(lv_label_3, false);
 
         lv_obj_t * btn_mode_silent = lv_button_create(lv_obj_1);
         lv_obj_set_name(btn_mode_silent, "btn_mode_silent");
@@ -243,6 +230,10 @@ lv_obj_t * sound_create(void)
         lv_obj_set_style_radius(btn_mode_silent, 10, 0);
         lv_obj_set_style_pad_top(btn_mode_silent, 8, 0);
         lv_obj_set_style_pad_bottom(btn_mode_silent, 8, 0);
+        lv_obj_set_style_shadow_color(btn_mode_silent, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_mode_silent, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_mode_silent, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_mode_silent, 120, 0);
         lv_obj_remove_theme(btn_mode_silent, LV_PART_MAIN);
         lv_obj_remove_theme(btn_mode_silent, LV_STATE_PRESSED);
         lv_obj_add_style(btn_mode_silent, &sound_btn_press, LV_STATE_PRESSED);
@@ -254,10 +245,13 @@ lv_obj_t * sound_create(void)
         lv_obj_set_style_bg_opa(lv_obj_2, 0, 0);
         lv_obj_set_style_border_width(lv_obj_2, 0, 0);
         lv_obj_set_style_pad_all(lv_obj_2, 0, 0);
+        lv_obj_set_clickable(lv_obj_2, false);
         lv_obj_t * lv_label_4 = lv_label_create(lv_obj_2);
         lv_obj_set_align(lv_label_4, LV_ALIGN_CENTER);
         lv_label_set_text(lv_label_4, "");
         lv_obj_set_style_text_color(lv_label_4, lv_color_hex(0x8ea4b8), 0);
+        lv_obj_set_clickable(lv_label_4, false);
+        lv_obj_set_scrollable(lv_label_4, false);
 
         lv_obj_t * lv_obj_3 = lv_obj_create(lv_obj_2);
         lv_obj_set_width(lv_obj_3, 22);
@@ -268,6 +262,8 @@ lv_obj_t * sound_create(void)
         lv_obj_set_style_transform_rotation(lv_obj_3, 450, 0);
         lv_obj_set_style_transform_pivot_x(lv_obj_3, lv_pct(50), 0);
         lv_obj_set_style_transform_pivot_y(lv_obj_3, lv_pct(50), 0);
+        lv_obj_set_clickable(lv_obj_3, false);
+        lv_obj_set_scrollable(lv_obj_3, false);
 
         lv_obj_t * lv_label_5 = lv_label_create(btn_mode_silent);
         lv_obj_set_width(lv_label_5, lv_pct(100));
@@ -275,6 +271,8 @@ lv_obj_t * sound_create(void)
         lv_label_set_text(lv_label_5, "Silent");
         lv_obj_set_style_text_align(lv_label_5, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_set_style_text_color(lv_label_5, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_5, false);
+        lv_obj_set_scrollable(lv_label_5, false);
 
         lv_obj_t * lv_obj_4 = lv_obj_create(lv_tabview_tab_0);
         lv_obj_set_width(lv_obj_4, lv_pct(100));
@@ -344,6 +342,10 @@ lv_obj_t * sound_create(void)
         lv_obj_set_style_border_color(btn_vol_minus, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(btn_vol_minus, 1, 0);
         lv_obj_set_style_radius(btn_vol_minus, 21, 0);
+        lv_obj_set_style_shadow_color(btn_vol_minus, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_vol_minus, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_vol_minus, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_vol_minus, 120, 0);
         lv_obj_remove_theme(btn_vol_minus, LV_PART_MAIN);
         lv_obj_remove_theme(btn_vol_minus, LV_STATE_PRESSED);
         lv_obj_add_style(btn_vol_minus, &sound_btn_press, LV_STATE_PRESSED);
@@ -351,6 +353,8 @@ lv_obj_t * sound_create(void)
         lv_label_set_text(lv_label_8, "");
         lv_obj_set_align(lv_label_8, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_8, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_8, false);
+        lv_obj_set_scrollable(lv_label_8, false);
 
         lv_obj_t * slider_volume = lv_slider_create(lv_obj_7);
         lv_obj_set_name(slider_volume, "slider_volume");
@@ -374,6 +378,10 @@ lv_obj_t * sound_create(void)
         lv_obj_set_style_border_color(btn_vol_plus, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(btn_vol_plus, 1, 0);
         lv_obj_set_style_radius(btn_vol_plus, 21, 0);
+        lv_obj_set_style_shadow_color(btn_vol_plus, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_vol_plus, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_vol_plus, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_vol_plus, 120, 0);
         lv_obj_remove_theme(btn_vol_plus, LV_PART_MAIN);
         lv_obj_remove_theme(btn_vol_plus, LV_STATE_PRESSED);
         lv_obj_add_style(btn_vol_plus, &sound_btn_press, LV_STATE_PRESSED);
@@ -381,6 +389,8 @@ lv_obj_t * sound_create(void)
         lv_label_set_text(lv_label_9, "");
         lv_obj_set_align(lv_label_9, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_9, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_9, false);
+        lv_obj_set_scrollable(lv_label_9, false);
 
         lv_obj_t * lv_obj_8 = lv_obj_create(lv_tabview_tab_0);
         lv_obj_set_width(lv_obj_8, lv_pct(100));
@@ -447,8 +457,14 @@ lv_obj_t * sound_create(void)
         lv_obj_set_style_flex_grow(btn_vib_1, 1, 0);
         lv_obj_set_style_bg_color(btn_vib_1, lv_color_hex(0x54dfff), 0);
         lv_obj_set_style_bg_opa(btn_vib_1, 255, 0);
-        lv_obj_set_style_border_width(btn_vib_1, 0, 0);
+        lv_obj_set_style_border_width(btn_vib_1, 1, 0);
         lv_obj_set_style_radius(btn_vib_1, 10, 0);
+        lv_obj_set_style_shadow_color(btn_vib_1, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_vib_1, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_vib_1, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_vib_1, 120, 0);
+        lv_obj_set_style_border_color(btn_vib_1, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_vib_1, 85, 0);
         lv_obj_remove_theme(btn_vib_1, LV_PART_MAIN);
         lv_obj_remove_theme(btn_vib_1, LV_STATE_PRESSED);
         lv_obj_add_style(btn_vib_1, &sound_btn_press, LV_STATE_PRESSED);
@@ -456,6 +472,8 @@ lv_obj_t * sound_create(void)
         lv_label_set_text(lv_label_12, "1");
         lv_obj_set_align(lv_label_12, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_12, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_12, false);
+        lv_obj_set_scrollable(lv_label_12, false);
 
         lv_obj_t * btn_vib_2 = lv_button_create(box_vib_levels);
         lv_obj_set_name(btn_vib_2, "btn_vib_2");
@@ -463,8 +481,14 @@ lv_obj_t * sound_create(void)
         lv_obj_set_style_flex_grow(btn_vib_2, 1, 0);
         lv_obj_set_style_bg_color(btn_vib_2, lv_color_hex(0x54dfff), 0);
         lv_obj_set_style_bg_opa(btn_vib_2, 255, 0);
-        lv_obj_set_style_border_width(btn_vib_2, 0, 0);
+        lv_obj_set_style_border_width(btn_vib_2, 1, 0);
         lv_obj_set_style_radius(btn_vib_2, 10, 0);
+        lv_obj_set_style_shadow_color(btn_vib_2, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_vib_2, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_vib_2, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_vib_2, 120, 0);
+        lv_obj_set_style_border_color(btn_vib_2, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_vib_2, 85, 0);
         lv_obj_remove_theme(btn_vib_2, LV_PART_MAIN);
         lv_obj_remove_theme(btn_vib_2, LV_STATE_PRESSED);
         lv_obj_add_style(btn_vib_2, &sound_btn_press, LV_STATE_PRESSED);
@@ -472,6 +496,8 @@ lv_obj_t * sound_create(void)
         lv_label_set_text(lv_label_13, "2");
         lv_obj_set_align(lv_label_13, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_13, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_13, false);
+        lv_obj_set_scrollable(lv_label_13, false);
 
         lv_obj_t * btn_vib_3 = lv_button_create(box_vib_levels);
         lv_obj_set_name(btn_vib_3, "btn_vib_3");
@@ -479,8 +505,14 @@ lv_obj_t * sound_create(void)
         lv_obj_set_style_flex_grow(btn_vib_3, 1, 0);
         lv_obj_set_style_bg_color(btn_vib_3, lv_color_hex(0x54dfff), 0);
         lv_obj_set_style_bg_opa(btn_vib_3, 255, 0);
-        lv_obj_set_style_border_width(btn_vib_3, 0, 0);
+        lv_obj_set_style_border_width(btn_vib_3, 1, 0);
         lv_obj_set_style_radius(btn_vib_3, 10, 0);
+        lv_obj_set_style_shadow_color(btn_vib_3, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_vib_3, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_vib_3, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_vib_3, 120, 0);
+        lv_obj_set_style_border_color(btn_vib_3, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_vib_3, 85, 0);
         lv_obj_remove_theme(btn_vib_3, LV_PART_MAIN);
         lv_obj_remove_theme(btn_vib_3, LV_STATE_PRESSED);
         lv_obj_add_style(btn_vib_3, &sound_btn_press, LV_STATE_PRESSED);
@@ -488,6 +520,8 @@ lv_obj_t * sound_create(void)
         lv_label_set_text(lv_label_14, "3");
         lv_obj_set_align(lv_label_14, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_14, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_14, false);
+        lv_obj_set_scrollable(lv_label_14, false);
 
         lv_obj_t * btn_vib_4 = lv_button_create(box_vib_levels);
         lv_obj_set_name(btn_vib_4, "btn_vib_4");
@@ -498,6 +532,10 @@ lv_obj_t * sound_create(void)
         lv_obj_set_style_border_color(btn_vib_4, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(btn_vib_4, 1, 0);
         lv_obj_set_style_radius(btn_vib_4, 10, 0);
+        lv_obj_set_style_shadow_color(btn_vib_4, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_vib_4, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_vib_4, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_vib_4, 120, 0);
         lv_obj_remove_theme(btn_vib_4, LV_PART_MAIN);
         lv_obj_remove_theme(btn_vib_4, LV_STATE_PRESSED);
         lv_obj_add_style(btn_vib_4, &sound_btn_press, LV_STATE_PRESSED);
@@ -505,6 +543,8 @@ lv_obj_t * sound_create(void)
         lv_label_set_text(lv_label_15, "4");
         lv_obj_set_align(lv_label_15, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_15, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_15, false);
+        lv_obj_set_scrollable(lv_label_15, false);
 
         lv_obj_t * btn_vib_5 = lv_button_create(box_vib_levels);
         lv_obj_set_name(btn_vib_5, "btn_vib_5");
@@ -515,6 +555,10 @@ lv_obj_t * sound_create(void)
         lv_obj_set_style_border_color(btn_vib_5, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(btn_vib_5, 1, 0);
         lv_obj_set_style_radius(btn_vib_5, 10, 0);
+        lv_obj_set_style_shadow_color(btn_vib_5, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_vib_5, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_vib_5, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_vib_5, 120, 0);
         lv_obj_remove_theme(btn_vib_5, LV_PART_MAIN);
         lv_obj_remove_theme(btn_vib_5, LV_STATE_PRESSED);
         lv_obj_add_style(btn_vib_5, &sound_btn_press, LV_STATE_PRESSED);
@@ -522,6 +566,8 @@ lv_obj_t * sound_create(void)
         lv_label_set_text(lv_label_16, "5");
         lv_obj_set_align(lv_label_16, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_16, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_16, false);
+        lv_obj_set_scrollable(lv_label_16, false);
 
         lv_obj_t * lv_obj_11 = lv_obj_create(lv_tabview_tab_0);
         lv_obj_set_width(lv_obj_11, lv_pct(100));
@@ -670,6 +716,10 @@ lv_obj_t * sound_create(void)
         lv_obj_set_style_border_color(btn_mic_minus, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(btn_mic_minus, 1, 0);
         lv_obj_set_style_radius(btn_mic_minus, 20, 0);
+        lv_obj_set_style_shadow_color(btn_mic_minus, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_mic_minus, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_mic_minus, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_mic_minus, 120, 0);
         lv_obj_remove_theme(btn_mic_minus, LV_PART_MAIN);
         lv_obj_remove_theme(btn_mic_minus, LV_STATE_PRESSED);
         lv_obj_add_style(btn_mic_minus, &sound_btn_press, LV_STATE_PRESSED);
@@ -677,6 +727,8 @@ lv_obj_t * sound_create(void)
         lv_label_set_text(lv_label_21, "");
         lv_obj_set_align(lv_label_21, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_21, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_21, false);
+        lv_obj_set_scrollable(lv_label_21, false);
 
         lv_obj_t * slider_mic_gain = lv_slider_create(lv_obj_18);
         lv_obj_set_name(slider_mic_gain, "slider_mic_gain");
@@ -700,6 +752,10 @@ lv_obj_t * sound_create(void)
         lv_obj_set_style_border_color(btn_mic_plus, lv_color_hex(0x263852), 0);
         lv_obj_set_style_border_width(btn_mic_plus, 1, 0);
         lv_obj_set_style_radius(btn_mic_plus, 20, 0);
+        lv_obj_set_style_shadow_color(btn_mic_plus, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_mic_plus, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_mic_plus, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_mic_plus, 120, 0);
         lv_obj_remove_theme(btn_mic_plus, LV_PART_MAIN);
         lv_obj_remove_theme(btn_mic_plus, LV_STATE_PRESSED);
         lv_obj_add_style(btn_mic_plus, &sound_btn_press, LV_STATE_PRESSED);
@@ -707,6 +763,8 @@ lv_obj_t * sound_create(void)
         lv_label_set_text(lv_label_22, "");
         lv_obj_set_align(lv_label_22, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_22, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_22, false);
+        lv_obj_set_scrollable(lv_label_22, false);
 
         lv_obj_t * lv_tabview_tab_1 = lv_tabview_add_tab(sound_tabview, " Equalizer");
         lv_obj_set_scrollable(lv_tabview_tab_1, false);
@@ -4814,7 +4872,7 @@ lv_obj_t * sound_create(void)
         lv_obj_set_height(eq_spk_bass, 10);
         lv_slider_set_min_value(eq_spk_bass, 0);
         lv_slider_set_max_value(eq_spk_bass, 100);
-        lv_slider_bind_value(eq_spk_bass, inst->eq_spk_bass_subj);
+        lv_slider_bind_value(eq_spk_bass, eq_spk_bass_subj);
         lv_obj_set_style_bg_color(eq_spk_bass, lv_color_hex(0x14212e), 0);
         lv_obj_set_style_bg_opa(eq_spk_bass, 255, 0);
         lv_obj_set_style_radius(eq_spk_bass, 5, 0);
@@ -4824,7 +4882,7 @@ lv_obj_t * sound_create(void)
         lv_obj_t * eq_spk_bass_val = lv_label_create(lv_obj_21);
         lv_obj_set_name(eq_spk_bass_val, "eq_spk_bass_val");
         lv_obj_set_width(eq_spk_bass_val, 44);
-        lv_label_bind_text(eq_spk_bass_val, inst->eq_spk_bass_subj, "%d %%");
+        lv_label_bind_text(eq_spk_bass_val, eq_spk_bass_subj, "%d %%");
         lv_obj_set_style_text_color(eq_spk_bass_val, lv_color_hex(0x54dfff), 0);
 
         lv_obj_t * lv_obj_22 = lv_obj_create(lv_obj_19);
@@ -4850,7 +4908,7 @@ lv_obj_t * sound_create(void)
         lv_obj_set_height(eq_spk_mid, 10);
         lv_slider_set_min_value(eq_spk_mid, 0);
         lv_slider_set_max_value(eq_spk_mid, 100);
-        lv_slider_bind_value(eq_spk_mid, inst->eq_spk_mid_subj);
+        lv_slider_bind_value(eq_spk_mid, eq_spk_mid_subj);
         lv_obj_set_style_bg_color(eq_spk_mid, lv_color_hex(0x14212e), 0);
         lv_obj_set_style_bg_opa(eq_spk_mid, 255, 0);
         lv_obj_set_style_radius(eq_spk_mid, 5, 0);
@@ -4860,7 +4918,7 @@ lv_obj_t * sound_create(void)
         lv_obj_t * eq_spk_mid_val = lv_label_create(lv_obj_22);
         lv_obj_set_name(eq_spk_mid_val, "eq_spk_mid_val");
         lv_obj_set_width(eq_spk_mid_val, 44);
-        lv_label_bind_text(eq_spk_mid_val, inst->eq_spk_mid_subj, "%d %%");
+        lv_label_bind_text(eq_spk_mid_val, eq_spk_mid_subj, "%d %%");
         lv_obj_set_style_text_color(eq_spk_mid_val, lv_color_hex(0x3b82f6), 0);
 
         lv_obj_t * lv_obj_23 = lv_obj_create(lv_obj_19);
@@ -4886,7 +4944,7 @@ lv_obj_t * sound_create(void)
         lv_obj_set_height(eq_spk_treble, 10);
         lv_slider_set_min_value(eq_spk_treble, 0);
         lv_slider_set_max_value(eq_spk_treble, 100);
-        lv_slider_bind_value(eq_spk_treble, inst->eq_spk_treble_subj);
+        lv_slider_bind_value(eq_spk_treble, eq_spk_treble_subj);
         lv_obj_set_style_bg_color(eq_spk_treble, lv_color_hex(0x14212e), 0);
         lv_obj_set_style_bg_opa(eq_spk_treble, 255, 0);
         lv_obj_set_style_radius(eq_spk_treble, 5, 0);
@@ -4896,7 +4954,7 @@ lv_obj_t * sound_create(void)
         lv_obj_t * eq_spk_treble_val = lv_label_create(lv_obj_23);
         lv_obj_set_name(eq_spk_treble_val, "eq_spk_treble_val");
         lv_obj_set_width(eq_spk_treble_val, 44);
-        lv_label_bind_text(eq_spk_treble_val, inst->eq_spk_treble_subj, "%d %%");
+        lv_label_bind_text(eq_spk_treble_val, eq_spk_treble_subj, "%d %%");
         lv_obj_set_style_text_color(eq_spk_treble_val, lv_color_hex(0x2dd4bf), 0);
 
         lv_obj_t * lv_obj_24 = lv_obj_create(lv_tabview_tab_1);
@@ -8999,7 +9057,7 @@ lv_obj_t * sound_create(void)
         lv_obj_set_height(eq_mic_bass, 10);
         lv_slider_set_min_value(eq_mic_bass, 0);
         lv_slider_set_max_value(eq_mic_bass, 100);
-        lv_slider_bind_value(eq_mic_bass, inst->eq_mic_bass_subj);
+        lv_slider_bind_value(eq_mic_bass, eq_mic_bass_subj);
         lv_obj_set_style_bg_color(eq_mic_bass, lv_color_hex(0x14212e), 0);
         lv_obj_set_style_bg_opa(eq_mic_bass, 255, 0);
         lv_obj_set_style_radius(eq_mic_bass, 5, 0);
@@ -9009,7 +9067,7 @@ lv_obj_t * sound_create(void)
         lv_obj_t * eq_mic_bass_val = lv_label_create(lv_obj_26);
         lv_obj_set_name(eq_mic_bass_val, "eq_mic_bass_val");
         lv_obj_set_width(eq_mic_bass_val, 44);
-        lv_label_bind_text(eq_mic_bass_val, inst->eq_mic_bass_subj, "%d %%");
+        lv_label_bind_text(eq_mic_bass_val, eq_mic_bass_subj, "%d %%");
         lv_obj_set_style_text_color(eq_mic_bass_val, lv_color_hex(0x54dfff), 0);
 
         lv_obj_t * lv_obj_27 = lv_obj_create(lv_obj_24);
@@ -9035,7 +9093,7 @@ lv_obj_t * sound_create(void)
         lv_obj_set_height(eq_mic_mid, 10);
         lv_slider_set_min_value(eq_mic_mid, 0);
         lv_slider_set_max_value(eq_mic_mid, 100);
-        lv_slider_bind_value(eq_mic_mid, inst->eq_mic_mid_subj);
+        lv_slider_bind_value(eq_mic_mid, eq_mic_mid_subj);
         lv_obj_set_style_bg_color(eq_mic_mid, lv_color_hex(0x14212e), 0);
         lv_obj_set_style_bg_opa(eq_mic_mid, 255, 0);
         lv_obj_set_style_radius(eq_mic_mid, 5, 0);
@@ -9045,7 +9103,7 @@ lv_obj_t * sound_create(void)
         lv_obj_t * eq_mic_mid_val = lv_label_create(lv_obj_27);
         lv_obj_set_name(eq_mic_mid_val, "eq_mic_mid_val");
         lv_obj_set_width(eq_mic_mid_val, 44);
-        lv_label_bind_text(eq_mic_mid_val, inst->eq_mic_mid_subj, "%d %%");
+        lv_label_bind_text(eq_mic_mid_val, eq_mic_mid_subj, "%d %%");
         lv_obj_set_style_text_color(eq_mic_mid_val, lv_color_hex(0x3b82f6), 0);
 
         lv_obj_t * lv_obj_28 = lv_obj_create(lv_obj_24);
@@ -9071,7 +9129,7 @@ lv_obj_t * sound_create(void)
         lv_obj_set_height(eq_mic_treble, 10);
         lv_slider_set_min_value(eq_mic_treble, 0);
         lv_slider_set_max_value(eq_mic_treble, 100);
-        lv_slider_bind_value(eq_mic_treble, inst->eq_mic_treble_subj);
+        lv_slider_bind_value(eq_mic_treble, eq_mic_treble_subj);
         lv_obj_set_style_bg_color(eq_mic_treble, lv_color_hex(0x14212e), 0);
         lv_obj_set_style_bg_opa(eq_mic_treble, 255, 0);
         lv_obj_set_style_radius(eq_mic_treble, 5, 0);
@@ -9081,7 +9139,7 @@ lv_obj_t * sound_create(void)
         lv_obj_t * eq_mic_treble_val = lv_label_create(lv_obj_28);
         lv_obj_set_name(eq_mic_treble_val, "eq_mic_treble_val");
         lv_obj_set_width(eq_mic_treble_val, 44);
-        lv_label_bind_text(eq_mic_treble_val, inst->eq_mic_treble_subj, "%d %%");
+        lv_label_bind_text(eq_mic_treble_val, eq_mic_treble_subj, "%d %%");
         lv_obj_set_style_text_color(eq_mic_treble_val, lv_color_hex(0x2dd4bf), 0);
 
         if(sound_play_timeline_event_trigger_code == 0) sound_play_timeline_event_trigger_code = lv_event_register_id();
@@ -9186,12 +9244,6 @@ static sound_t * sound_get_instance(lv_obj_t * obj)
 
 static void sound_destroy_instance(sound_t * inst)
 {
-    lv_subject_delete(inst->eq_spk_bass_subj);
-    lv_subject_delete(inst->eq_spk_mid_subj);
-    lv_subject_delete(inst->eq_spk_treble_subj);
-    lv_subject_delete(inst->eq_mic_bass_subj);
-    lv_subject_delete(inst->eq_mic_mid_subj);
-    lv_subject_delete(inst->eq_mic_treble_subj);
     if(inst->timelines) {
         for(uint32_t i = 0; i < 1; i++) lv_anim_timeline_delete(inst->timelines[i]);
         lv_free(inst->timelines);

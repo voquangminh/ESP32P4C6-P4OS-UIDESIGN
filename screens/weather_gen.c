@@ -46,7 +46,8 @@ lv_obj_t * weather_create(void)
         lv_style_init(&arc_sec_ind);
         lv_style_init(&arc_sec_knob);
 
-        lv_style_set_opa(&weather_btn_press, 180);
+        lv_style_set_opa(&weather_btn_press, 210);
+        lv_style_set_translate_y(&weather_btn_press, 2);
         lv_style_set_arc_color(&arc_sec_ind, lv_color_hex(0x54dfff));
         lv_style_set_arc_width(&arc_sec_ind, 2);
         lv_style_set_bg_color(&arc_sec_knob, lv_color_hex(0x75e3b0));
@@ -56,7 +57,8 @@ lv_obj_t * weather_create(void)
         lv_style_set_pad_all(&arc_sec_knob, 4);
         lv_style_set_radius(&arc_sec_knob, 10);
 
-        lv_style_set_opa(&weather_btn_press, 180);
+        lv_style_set_opa(&weather_btn_press, 210);
+        lv_style_set_translate_y(&weather_btn_press, 2);
 
         style_inited = true;
     }

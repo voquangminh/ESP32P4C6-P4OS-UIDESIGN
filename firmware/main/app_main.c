@@ -61,6 +61,10 @@ void app_main(void)
     ESP_ERROR_CHECK(camera_init());
     ESP_ERROR_CHECK(system_init());
 
+    /* Project-level UI globals: styles, fonts, image descriptors, subjects. */
+    extern void myuidesign_init(const char *asset_path);
+    myuidesign_init(NULL);
+
     ui_runtime_register_all();
     ui_load_home();
 

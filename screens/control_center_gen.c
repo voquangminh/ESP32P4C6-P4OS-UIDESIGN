@@ -242,6 +242,13 @@ lv_obj_t * control_center_create(void)
         lv_obj_set_style_bg_color(btn_cc_close, lv_color_hex(0x14212e), 0);
         lv_obj_set_style_bg_opa(btn_cc_close, 255, 0);
         lv_obj_set_style_radius(btn_cc_close, 50, 0);
+        lv_obj_set_style_border_color(btn_cc_close, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_cc_close, 85, 0);
+        lv_obj_set_style_border_width(btn_cc_close, 1, 0);
+        lv_obj_set_style_shadow_color(btn_cc_close, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_cc_close, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_cc_close, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_cc_close, 120, 0);
         lv_obj_remove_theme(btn_cc_close, LV_PART_MAIN);
         lv_obj_remove_theme(btn_cc_close, LV_STATE_PRESSED);
         lv_obj_add_style(btn_cc_close, &cc_btn_off, 0);
@@ -250,6 +257,8 @@ lv_obj_t * control_center_create(void)
         lv_label_set_text(lv_label_4, "");
         lv_obj_set_align(lv_label_4, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_4, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_4, false);
+        lv_obj_set_scrollable(lv_label_4, false);
 
         lv_obj_t * btn_cc_theme = lv_button_create(lv_obj_0);
         lv_obj_set_name(btn_cc_theme, "btn_cc_theme");
@@ -268,6 +277,8 @@ lv_obj_t * control_center_create(void)
         lv_label_set_text(lbl_cc_theme, "Light");
         lv_obj_set_align(lbl_cc_theme, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lbl_cc_theme, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lbl_cc_theme, false);
+        lv_obj_set_scrollable(lbl_cc_theme, false);
 
         lv_obj_t * lv_obj_2 = lv_obj_create(cc_panel);
         lv_obj_set_width(lv_obj_2, lv_pct(100));
@@ -322,11 +333,15 @@ lv_obj_t * control_center_create(void)
         lv_obj_t * lv_label_5 = lv_label_create(cc_tgl_wifi);
         lv_obj_set_align(lv_label_5, LV_ALIGN_LEFT_MID);
         lv_label_set_text(lv_label_5, "");
+        lv_obj_set_clickable(lv_label_5, false);
+        lv_obj_set_scrollable(lv_label_5, false);
 
         lv_obj_t * lv_label_6 = lv_label_create(cc_tgl_wifi);
         lv_obj_set_align(lv_label_6, LV_ALIGN_CENTER);
         lv_obj_set_x(lv_label_6, 8);
         lv_label_set_text(lv_label_6, "Wi-Fi");
+        lv_obj_set_clickable(lv_label_6, false);
+        lv_obj_set_scrollable(lv_label_6, false);
 
         lv_obj_t * cc_tgl_bt = lv_button_create(lv_obj_3);
         lv_obj_set_name(cc_tgl_bt, "cc_tgl_bt");
@@ -358,11 +373,15 @@ lv_obj_t * control_center_create(void)
         lv_obj_t * lv_label_7 = lv_label_create(cc_tgl_bt);
         lv_obj_set_align(lv_label_7, LV_ALIGN_LEFT_MID);
         lv_label_set_text(lv_label_7, "");
+        lv_obj_set_clickable(lv_label_7, false);
+        lv_obj_set_scrollable(lv_label_7, false);
 
         lv_obj_t * lv_label_8 = lv_label_create(cc_tgl_bt);
         lv_obj_set_align(lv_label_8, LV_ALIGN_CENTER);
         lv_obj_set_x(lv_label_8, 8);
         lv_label_set_text(lv_label_8, "Bluetooth");
+        lv_obj_set_clickable(lv_label_8, false);
+        lv_obj_set_scrollable(lv_label_8, false);
 
         lv_obj_t * cc_tgl_autobright = lv_button_create(lv_obj_3);
         lv_obj_set_name(cc_tgl_autobright, "cc_tgl_autobright");
@@ -382,11 +401,15 @@ lv_obj_t * control_center_create(void)
         lv_obj_t * lv_label_9 = lv_label_create(cc_tgl_autobright);
         lv_obj_set_align(lv_label_9, LV_ALIGN_LEFT_MID);
         lv_label_set_text(lv_label_9, "");
+        lv_obj_set_clickable(lv_label_9, false);
+        lv_obj_set_scrollable(lv_label_9, false);
 
         lv_obj_t * lv_label_10 = lv_label_create(cc_tgl_autobright);
         lv_obj_set_align(lv_label_10, LV_ALIGN_CENTER);
         lv_obj_set_x(lv_label_10, 8);
         lv_label_set_text(lv_label_10, "Auto Bright");
+        lv_obj_set_clickable(lv_label_10, false);
+        lv_obj_set_scrollable(lv_label_10, false);
 
         lv_obj_t * lv_obj_4 = lv_obj_create(lv_obj_2);
         lv_obj_set_width(lv_obj_4, lv_pct(100));
@@ -416,11 +439,15 @@ lv_obj_t * control_center_create(void)
         lv_obj_t * lv_label_11 = lv_label_create(cc_tgl_eyecare);
         lv_obj_set_align(lv_label_11, LV_ALIGN_LEFT_MID);
         lv_label_set_text(lv_label_11, "");
+        lv_obj_set_clickable(lv_label_11, false);
+        lv_obj_set_scrollable(lv_label_11, false);
 
         lv_obj_t * lv_label_12 = lv_label_create(cc_tgl_eyecare);
         lv_obj_set_align(lv_label_12, LV_ALIGN_CENTER);
         lv_obj_set_x(lv_label_12, 8);
         lv_label_set_text(lv_label_12, "Eye Care");
+        lv_obj_set_clickable(lv_label_12, false);
+        lv_obj_set_scrollable(lv_label_12, false);
 
         lv_obj_t * cc_tgl_silent = lv_button_create(lv_obj_4);
         lv_obj_set_name(cc_tgl_silent, "cc_tgl_silent");
@@ -440,11 +467,15 @@ lv_obj_t * control_center_create(void)
         lv_obj_t * lv_label_13 = lv_label_create(cc_tgl_silent);
         lv_obj_set_align(lv_label_13, LV_ALIGN_LEFT_MID);
         lv_label_set_text(lv_label_13, "");
+        lv_obj_set_clickable(lv_label_13, false);
+        lv_obj_set_scrollable(lv_label_13, false);
 
         lv_obj_t * lv_label_14 = lv_label_create(cc_tgl_silent);
         lv_obj_set_align(lv_label_14, LV_ALIGN_CENTER);
         lv_obj_set_x(lv_label_14, 8);
         lv_label_set_text(lv_label_14, "Silent");
+        lv_obj_set_clickable(lv_label_14, false);
+        lv_obj_set_scrollable(lv_label_14, false);
 
         lv_obj_t * cc_tgl_eco = lv_button_create(lv_obj_4);
         lv_obj_set_name(cc_tgl_eco, "cc_tgl_eco");
@@ -464,11 +495,15 @@ lv_obj_t * control_center_create(void)
         lv_obj_t * lv_label_15 = lv_label_create(cc_tgl_eco);
         lv_obj_set_align(lv_label_15, LV_ALIGN_LEFT_MID);
         lv_label_set_text(lv_label_15, "");
+        lv_obj_set_clickable(lv_label_15, false);
+        lv_obj_set_scrollable(lv_label_15, false);
 
         lv_obj_t * lv_label_16 = lv_label_create(cc_tgl_eco);
         lv_obj_set_align(lv_label_16, LV_ALIGN_CENTER);
         lv_obj_set_x(lv_label_16, 8);
         lv_label_set_text(lv_label_16, "Eco Mode");
+        lv_obj_set_clickable(lv_label_16, false);
+        lv_obj_set_scrollable(lv_label_16, false);
 
         lv_obj_t * lv_obj_5 = lv_obj_create(cc_panel);
         lv_obj_set_width(lv_obj_5, lv_pct(100));
@@ -645,12 +680,22 @@ lv_obj_t * control_center_create(void)
         lv_obj_set_style_bg_color(cc_btn_shot, lv_color_hex(0x14212e), 0);
         lv_obj_set_style_bg_opa(cc_btn_shot, 255, 0);
         lv_obj_set_style_radius(cc_btn_shot, 50, 0);
+        lv_obj_set_style_border_color(cc_btn_shot, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(cc_btn_shot, 85, 0);
+        lv_obj_set_style_border_width(cc_btn_shot, 1, 0);
+        lv_obj_set_style_shadow_color(cc_btn_shot, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(cc_btn_shot, 12, 0);
+        lv_obj_set_style_shadow_offset_y(cc_btn_shot, 4, 0);
+        lv_obj_set_style_shadow_opa(cc_btn_shot, 120, 0);
+        lv_obj_add_style(cc_btn_shot, &cc_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(cc_btn_shot, LV_PART_MAIN);
         lv_obj_remove_theme(cc_btn_shot, LV_STATE_PRESSED);
         lv_obj_t * lv_label_19 = lv_label_create(cc_btn_shot);
         lv_label_set_text(lv_label_19, "  Screenshot");
         lv_obj_set_align(lv_label_19, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_19, lv_color_hex(0xe8f2f8), 0);
+        lv_obj_set_clickable(lv_label_19, false);
+        lv_obj_set_scrollable(lv_label_19, false);
 
         lv_obj_t * cc_btn_sleep = lv_button_create(lv_obj_8);
         lv_obj_set_name(cc_btn_sleep, "cc_btn_sleep");
@@ -659,12 +704,22 @@ lv_obj_t * control_center_create(void)
         lv_obj_set_style_bg_color(cc_btn_sleep, lv_color_hex(0x14212e), 0);
         lv_obj_set_style_bg_opa(cc_btn_sleep, 255, 0);
         lv_obj_set_style_radius(cc_btn_sleep, 50, 0);
+        lv_obj_set_style_border_color(cc_btn_sleep, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(cc_btn_sleep, 85, 0);
+        lv_obj_set_style_border_width(cc_btn_sleep, 1, 0);
+        lv_obj_set_style_shadow_color(cc_btn_sleep, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(cc_btn_sleep, 12, 0);
+        lv_obj_set_style_shadow_offset_y(cc_btn_sleep, 4, 0);
+        lv_obj_set_style_shadow_opa(cc_btn_sleep, 120, 0);
+        lv_obj_add_style(cc_btn_sleep, &cc_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(cc_btn_sleep, LV_PART_MAIN);
         lv_obj_remove_theme(cc_btn_sleep, LV_STATE_PRESSED);
         lv_obj_t * lv_label_20 = lv_label_create(cc_btn_sleep);
         lv_label_set_text(lv_label_20, "  Sleep");
         lv_obj_set_align(lv_label_20, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_20, lv_color_hex(0x54dfff), 0);
+        lv_obj_set_clickable(lv_label_20, false);
+        lv_obj_set_scrollable(lv_label_20, false);
 
         lv_obj_t * cc_btn_reboot = lv_button_create(lv_obj_8);
         lv_obj_set_name(cc_btn_reboot, "cc_btn_reboot");
@@ -673,12 +728,22 @@ lv_obj_t * control_center_create(void)
         lv_obj_set_style_bg_color(cc_btn_reboot, lv_color_hex(0x14212e), 0);
         lv_obj_set_style_bg_opa(cc_btn_reboot, 255, 0);
         lv_obj_set_style_radius(cc_btn_reboot, 50, 0);
+        lv_obj_set_style_border_color(cc_btn_reboot, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(cc_btn_reboot, 85, 0);
+        lv_obj_set_style_border_width(cc_btn_reboot, 1, 0);
+        lv_obj_set_style_shadow_color(cc_btn_reboot, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(cc_btn_reboot, 12, 0);
+        lv_obj_set_style_shadow_offset_y(cc_btn_reboot, 4, 0);
+        lv_obj_set_style_shadow_opa(cc_btn_reboot, 120, 0);
+        lv_obj_add_style(cc_btn_reboot, &cc_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(cc_btn_reboot, LV_PART_MAIN);
         lv_obj_remove_theme(cc_btn_reboot, LV_STATE_PRESSED);
         lv_obj_t * lv_label_21 = lv_label_create(cc_btn_reboot);
         lv_label_set_text(lv_label_21, "  Restart");
         lv_obj_set_align(lv_label_21, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_21, lv_color_hex(0xf07178), 0);
+        lv_obj_set_clickable(lv_label_21, false);
+        lv_obj_set_scrollable(lv_label_21, false);
 
         lv_obj_t * lv_obj_9 = lv_obj_create(cc_panel);
         lv_obj_set_width(lv_obj_9, lv_pct(100));

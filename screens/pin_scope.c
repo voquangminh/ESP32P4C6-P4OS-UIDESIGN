@@ -42,7 +42,7 @@ static void clear_chart_wave(lv_obj_t * chart)
 /* ========================================================================= */
 /* 1. SỰ KIỆN KHI BẤM CHỌN MỘT CHÂN TRÊN LƯỚI 36 CHÂN (LUÂN PHIÊN CH1-CH4)   */
 /* ========================================================================= */
-static void scope_pin_clicked_event(lv_event_t * e)
+void scope_pin_clicked_event(lv_event_t * e)
 {
     lv_obj_t * btn = lv_event_get_target(e);
     const char * pin_name = lv_obj_get_name(btn); /* Chuỗi dạng "IO7", "IO17"... */

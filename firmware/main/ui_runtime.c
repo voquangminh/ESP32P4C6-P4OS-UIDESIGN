@@ -29,6 +29,15 @@ extern void settings_open_sound_cb(lv_event_t *e);
 extern void settings_open_battery_cb(lv_event_t *e);
 extern void settings_open_pinout_cb(lv_event_t *e);
 extern void settings_open_about_cb(lv_event_t *e);
+extern void cal_init_cb(lv_event_t *e);
+extern void cal_back_cb(lv_event_t *e);
+extern void cal_prev_cb(lv_event_t *e);
+extern void cal_next_cb(lv_event_t *e);
+extern void cal_today_cb(lv_event_t *e);
+extern void cal_toggle_cb(lv_event_t *e);
+extern void cal_day_cb(lv_event_t *e);
+extern void cal_week_row_cb(lv_event_t *e);
+extern void cal_add_cb(lv_event_t *e);
 
 extern void control_center_init_runtime(lv_obj_t *screen);
 extern void display_init_runtime(lv_obj_t *screen);
@@ -50,6 +59,7 @@ typedef lv_obj_t *(*ui_screen_create_fn)(void);
     X(filemanager) \
     X(pinout) \
     X(settings) \
+    X(calendar) \
     X(control_center) \
     X(display_ui) \
     X(battery) \
@@ -124,6 +134,7 @@ static const ui_tile_map_t s_tile_map[] = {
     { "app_display", "display_ui" },
     { "app_battery", "battery" },
     { "app_calculator", "calculator" },
+    { "app_calendar", "calendar" },
     { "app_music", "music" },
     { "app_weather", "weather" },
     { "app_settings", "settings" },
@@ -347,9 +358,26 @@ void ui_runtime_register_all(void)
     lv_xml_register_event_cb(NULL, "settings_open_battery_cb", settings_open_battery_cb);
     lv_xml_register_event_cb(NULL, "settings_open_pinout_cb", settings_open_pinout_cb);
     lv_xml_register_event_cb(NULL, "settings_open_about_cb", settings_open_about_cb);
+    lv_xml_register_event_cb(NULL, "cal_init_cb", cal_init_cb);
+    lv_xml_register_event_cb(NULL, "cal_back_cb", cal_back_cb);
+    lv_xml_register_event_cb(NULL, "cal_prev_cb", cal_prev_cb);
+    lv_xml_register_event_cb(NULL, "cal_next_cb", cal_next_cb);
+    lv_xml_register_event_cb(NULL, "cal_today_cb", cal_today_cb);
+    lv_xml_register_event_cb(NULL, "cal_toggle_cb", cal_toggle_cb);
+    lv_xml_register_event_cb(NULL, "cal_day_cb", cal_day_cb);
+    lv_xml_register_event_cb(NULL, "cal_week_row_cb", cal_week_row_cb);
+    lv_xml_register_event_cb(NULL, "cal_add_cb", cal_add_cb);
 
     scope_register_callbacks(); /* scope_pin_clicked_event */
     ui_fragments_register();    /* radar_refresh_event + header_pin_clicked_event */
+
+    /* Strong reference so the keepalive TU (and the exported screens it
+     * references) is pulled out of the component archive: the s_screens
+     * table below uses weak refs, which do not pull archive members. */
+    extern void * const ui_screen_keepalive[];
+    if (ui_screen_keepalive[0] == NULL) {
+        ESP_LOGW(TAG, "screen keepalive TU empty");
+    }
 
     ESP_LOGI(TAG, "UI callbacks registered");
 }

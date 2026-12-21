@@ -9,12 +9,39 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/pin_label_pair_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/pin_pair_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/scope_pin_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/arrow_left_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/battery_high_28_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/battery_high_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/bell_off_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/bluetooth_28_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/bluetooth_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/brightness_6_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/calculator_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/calendar_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/camera_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/cog_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/folder_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/information_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/monitor_28_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/monitor_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/music_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/play_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/sine_wave_28_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/sine_wave_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/stop_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/theme_light_dark_28_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/volume_high_28_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/volume_high_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/weather_partly_cloudy_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/wifi_28_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/wifi_data.c
   ${CMAKE_CURRENT_LIST_DIR}/myuidesign_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/myuidesign.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/about_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/battery_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/bluetooth_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/calculator_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/calendar_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/camera_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/control_center_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/display_ui_gen.c

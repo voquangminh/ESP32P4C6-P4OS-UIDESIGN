@@ -10,12 +10,14 @@
 		<prop name="col" type="color" default="0x54dfff" />
 		<prop name="sub" type="string" default="" />
 		<prop name="col2" type="color" default="0x0284c7" />
+		<prop name="w" type="int" default="222" />
+		<prop name="h" type="int" default="130" />
 	</api>
 
 	<view
 		name="$app_id"
-		width="222"
-		height="130"
+		width="$w"
+		height="$h"
 		scrollable="false"
 		style_bg_color="$col"
 		style_bg_opa="255"

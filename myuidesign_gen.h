@@ -132,11 +132,44 @@ extern lv_style_t muted;
  * Images
  *----------------*/
 
-
+/* Targets: any */
+extern const void * arrow_left;
+extern const void * battery_high;
+extern const void * battery_high_28;
+extern const void * bell_off;
+extern const void * bluetooth;
+extern const void * bluetooth_28;
+extern const void * brightness_6;
+extern const void * calculator;
+extern const void * calendar;
+extern const void * camera;
+extern const void * cog;
+extern const void * folder;
+extern const void * information;
+extern const void * monitor;
+extern const void * monitor_28;
+extern const void * music;
+extern const void * play;
+extern const void * sine_wave;
+extern const void * sine_wave_28;
+extern const void * stop;
+extern const void * theme_light_dark_28;
+extern const void * volume_high;
+extern const void * volume_high_28;
+extern const void * weather_partly_cloudy;
+extern const void * wifi;
+extern const void * wifi_28;
 
 /*----------------
  * Subjects
  *----------------*/
+
+extern lv_subject_t * eq_spk_bass_subj;
+extern lv_subject_t * eq_spk_mid_subj;
+extern lv_subject_t * eq_spk_treble_subj;
+extern lv_subject_t * eq_mic_bass_subj;
+extern lv_subject_t * eq_mic_mid_subj;
+extern lv_subject_t * eq_mic_treble_subj;
 
 /**********************
  * GLOBAL PROTOTYPES
@@ -150,12 +183,30 @@ void header_pin_clicked_event(lv_event_t * e);
 void pad_clicked_event(lv_event_t * e);
 void scope_pin_clicked_event(lv_event_t * e);
 void ui_theme_screen_loaded(lv_event_t * e);
+void cal_back_cb(lv_event_t * e);
+void cal_prev_cb(lv_event_t * e);
+void cal_next_cb(lv_event_t * e);
+void cal_today_cb(lv_event_t * e);
+void cal_toggle_cb(lv_event_t * e);
+void cal_day_cb(lv_event_t * e);
+void cal_week_row_cb(lv_event_t * e);
+void cal_add_cb(lv_event_t * e);
+void cal_init_cb(lv_event_t * e);
 void ui_toggle_theme_cb(lv_event_t * e);
 void cc_slider_init(lv_event_t * e);
 void scope_start_clicked(lv_event_t * e);
 void scope_canvas_init(lv_event_t * e);
 void scope_pause_clicked(lv_event_t * e);
 void scope_clear_clicked(lv_event_t * e);
+void settings_back_cb(lv_event_t * e);
+void settings_open_wifi_cb(lv_event_t * e);
+void settings_open_bt_cb(lv_event_t * e);
+void settings_open_display_cb(lv_event_t * e);
+void settings_open_sound_cb(lv_event_t * e);
+void settings_open_battery_cb(lv_event_t * e);
+void settings_open_pinout_cb(lv_event_t * e);
+void settings_open_about_cb(lv_event_t * e);
+void settings_init_cb(lv_event_t * e);
 void eq_init(lv_event_t * e);
 void radar_refresh_event(lv_event_t * e);
 void wifi_speed_canvas_init(lv_event_t * e);
@@ -193,6 +244,7 @@ void myuidesign_init_gen(const char * asset_path);
 #include "screens/battery_gen.h"
 #include "screens/bluetooth_gen.h"
 #include "screens/calculator_gen.h"
+#include "screens/calendar_gen.h"
 #include "screens/camera_gen.h"
 #include "screens/control_center_gen.h"
 #include "screens/display_ui_gen.h"
@@ -200,6 +252,7 @@ void myuidesign_init_gen(const char * asset_path);
 #include "screens/home_gen.h"
 #include "screens/music_gen.h"
 #include "screens/pinout_gen.h"
+#include "screens/settings_gen.h"
 #include "screens/sound_gen.h"
 #include "screens/weather_gen.h"
 #include "screens/wifi_gen.h"

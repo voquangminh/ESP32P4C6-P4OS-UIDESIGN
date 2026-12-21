@@ -44,7 +44,8 @@ lv_obj_t * about_create(void)
         lv_style_init(&about_btn_press);
         lv_style_init(&about_tab_checked);
 
-        lv_style_set_opa(&about_btn_press, 180);
+        lv_style_set_opa(&about_btn_press, 210);
+        lv_style_set_translate_y(&about_btn_press, 2);
         lv_style_set_text_color(&about_tab_checked, lv_color_hex(0x54dfff));
         lv_style_set_border_color(&about_tab_checked, lv_color_hex(0x54dfff));
         lv_style_set_border_width(&about_tab_checked, 3);
@@ -303,8 +304,14 @@ lv_obj_t * about_create(void)
         lv_obj_set_style_flex_grow(btn_check_update, 1, 0);
         lv_obj_set_style_bg_color(btn_check_update, lv_color_hex(0x54dfff), 0);
         lv_obj_set_style_bg_opa(btn_check_update, 255, 0);
-        lv_obj_set_style_border_width(btn_check_update, 0, 0);
+        lv_obj_set_style_border_width(btn_check_update, 1, 0);
         lv_obj_set_style_radius(btn_check_update, 50, 0);
+        lv_obj_set_style_shadow_color(btn_check_update, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_check_update, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_check_update, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_check_update, 120, 0);
+        lv_obj_set_style_border_color(btn_check_update, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_check_update, 85, 0);
         lv_obj_remove_theme(btn_check_update, LV_PART_MAIN);
         lv_obj_remove_theme(btn_check_update, LV_STATE_PRESSED);
         lv_obj_add_style(btn_check_update, &about_btn_press, LV_STATE_PRESSED);
@@ -312,6 +319,8 @@ lv_obj_t * about_create(void)
         lv_label_set_text(lv_label_6, "Check Update");
         lv_obj_set_align(lv_label_6, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_6, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_6, false);
+        lv_obj_set_scrollable(lv_label_6, false);
 
         lv_obj_t * btn_export_log = lv_button_create(lv_obj_11);
         lv_obj_set_name(btn_export_log, "btn_export_log");
@@ -322,6 +331,10 @@ lv_obj_t * about_create(void)
         lv_obj_set_style_border_color(btn_export_log, lv_color_hex(0x54dfff), 0);
         lv_obj_set_style_border_width(btn_export_log, 1, 0);
         lv_obj_set_style_radius(btn_export_log, 50, 0);
+        lv_obj_set_style_shadow_color(btn_export_log, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_export_log, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_export_log, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_export_log, 120, 0);
         lv_obj_remove_theme(btn_export_log, LV_PART_MAIN);
         lv_obj_remove_theme(btn_export_log, LV_STATE_PRESSED);
         lv_obj_add_style(btn_export_log, &about_btn_press, LV_STATE_PRESSED);
@@ -329,6 +342,8 @@ lv_obj_t * about_create(void)
         lv_label_set_text(lv_label_7, "System Diagnostics");
         lv_obj_set_align(lv_label_7, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_7, lv_color_hex(0x54dfff), 0);
+        lv_obj_set_clickable(lv_label_7, false);
+        lv_obj_set_scrollable(lv_label_7, false);
 
         lv_obj_t * lv_tabview_tab_1 = lv_tabview_add_tab(about_tabview, " Hardware");
         lv_obj_set_scrollable(lv_tabview_tab_1, false);
@@ -498,14 +513,23 @@ lv_obj_t * about_create(void)
         lv_obj_set_style_flex_grow(btn_factory_reset, 1, 0);
         lv_obj_set_style_bg_color(btn_factory_reset, lv_color_hex(0xf07178), 0);
         lv_obj_set_style_bg_opa(btn_factory_reset, 255, 0);
-        lv_obj_set_style_border_width(btn_factory_reset, 0, 0);
+        lv_obj_set_style_border_width(btn_factory_reset, 1, 0);
         lv_obj_set_style_radius(btn_factory_reset, 50, 0);
+        lv_obj_set_style_shadow_color(btn_factory_reset, lv_color_hex(0x000000), 0);
+        lv_obj_set_style_shadow_width(btn_factory_reset, 12, 0);
+        lv_obj_set_style_shadow_offset_y(btn_factory_reset, 4, 0);
+        lv_obj_set_style_shadow_opa(btn_factory_reset, 120, 0);
+        lv_obj_set_style_border_color(btn_factory_reset, lv_color_hex(0xffffff), 0);
+        lv_obj_set_style_border_opa(btn_factory_reset, 85, 0);
+        lv_obj_add_style(btn_factory_reset, &about_btn_press, LV_STATE_PRESSED);
         lv_obj_remove_theme(btn_factory_reset, LV_PART_MAIN);
         lv_obj_remove_theme(btn_factory_reset, LV_STATE_PRESSED);
         lv_obj_t * lv_label_20 = lv_label_create(btn_factory_reset);
         lv_label_set_text(lv_label_20, "Factory Reset Settings");
         lv_obj_set_align(lv_label_20, LV_ALIGN_CENTER);
         lv_obj_set_style_text_color(lv_label_20, lv_color_hex(0x07131d), 0);
+        lv_obj_set_clickable(lv_label_20, false);
+        lv_obj_set_scrollable(lv_label_20, false);
 
         lv_obj_add_event_cb(lv_obj_0, ui_theme_screen_loaded, LV_EVENT_SCREEN_LOADED, NULL);
 
